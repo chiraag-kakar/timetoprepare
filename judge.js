@@ -16,9 +16,9 @@ const JS_RUN=`onmessage=e=>{const {S,code,heap}=e.data,say=[];console.log=(...a)
   const put=(v,t,first)=>t==='ListNode*'?mk.L(v):t==='TreeNode*'?typeof v==='number'?mk.find(first,v):mk.T(v):t==='vector<ListNode*>'?v.map(mk.L):v;
   const get=(o,t)=>S.mode.includes('nodeval')?o&&o.val:t==='ListNode*'?dl(o):t==='TreeNode*'?dt(o):o;
   if(S.xjs){postMessage({at:0});try{const R=new Function('$F',S.fn,'mk','ListNode','TreeNode','Node','dl','dt',S.xjs)(F,F,mk,ListNode,TreeNode,Node,dl,dt);R.forEach((v,i)=>postMessage({i,v:v===undefined?null:v,say}))}catch(x){postMessage({i:0,err:words(x),say})}return postMessage({end:1})}
-  for(let i=0;i<S.tests.length;i++){postMessage({at:i});say.length=0;const a=S.tests[i][0];const t0=performance.now();try{let v;
+  for(let i=0;i<S.tests.length;i++){postMessage({at:i});say.length=0;const a=S.tests[i][0];let seen=0;const t0=performance.now();try{let v;
     if(S.mode.startsWith('class')){let o;v=a[0].map((k,j)=>{if(!j){o=new F(...a[1][0]);return null}const z=o[k](...a[1][j]);return z===undefined?null:z})}
-    else{let f;const b=a.map((x,j)=>{const y=put(x,S.types[j],f);if(!j)f=y;return y}),z=F(...b);v=S.mode.includes('arg0')?get(b[0],S.types[0]):get(z,S.ret)}
+    else{let f;const b=a.map((x,j)=>{let y=put(x,S.types[j],f);if(!j)f=y;if(S.big&&!i&&j<(S.reads||0))y=new Proxy(y,{get(t,k){if(typeof k==='string'&&k>='0'&&k<=':')seen++;return Reflect.get(t,k)}});return y}),z=F(...b);if(seen>2000)postMessage({many:seen});v=S.mode.includes('arg0')?get(b[0],S.types[0]):get(z,S.ret)}
     postMessage({i,v:v===undefined?null:v,ms:performance.now()-t0,say:[...say]})}catch(x){postMessage({i,err:words(x),say:[...say]})}}
   postMessage({end:1})}`;
 /* the large test: build a big input, and let the best solution of this site say what is right */
@@ -32,7 +32,7 @@ const BIG=`onmessage=e=>{const {S,code,heap,help,g,c,n}=e.data;console.log=()=>{
   return [make(),v===undefined?null:v]})})}catch(x){postMessage({err:String(x).slice(0,120)})}}`;
 const big=(js,e,heap,help,g,n)=>g.x?Promise.resolve({...e,big:1,xjs:`const N=${n};`+g.x[0],xpy:`N = ${n}\n`+g.x[1],tests:(g.want||[true]).map(w=>[[],w])}):new Promise(ok=>{
   const u=URL.createObjectURL(new Blob([JS_BASE+BIG],{type:'text/javascript'})),w=new Worker(u),end=r=>{clearTimeout(k);w.terminate();URL.revokeObjectURL(u);ok(r)},k=setTimeout(()=>end(null),15000);
-  w.onerror=()=>end(null);w.onmessage=m=>end(m.data.err?null:{...e,big:1,free:g.free,tests:m.data.tests});
+  w.onerror=()=>end(null);w.onmessage=m=>end(m.data.err?null:{...e,big:1,free:g.free,reads:g.reads,tests:m.data.tests});
   w.postMessage({S:{fn:e.fn,mode:e.mode,types:e.types||[],ret:e.ret},code:js,heap,help,g:g.g,c:g.c,n})});
 /* the same frame in Python */
 const PY_BASE=`from typing import List, Dict, Set, Tuple, Optional, Any, Union, Callable, Iterator, Iterable, Deque, DefaultDict, Counter as _C
@@ -87,6 +87,24 @@ def _js(v):
     if isinstance(v, dict): return _js(list(v))
     if isinstance(v, (list, tuple, set, frozenset, collections.deque)) or hasattr(v, '__iter__'): return '[' + ','.join(_js(x) for x in v) + ']'
     return _host.JSON.stringify('<' + type(v).__name__ + '>')
+class _Seen(list):
+    n = 0
+    def _add(self, k): _Seen.n += k
+    def __getitem__(self, k):
+        _Seen.n += len(range(*k.indices(len(self)))) if isinstance(k, slice) else 1
+        return list.__getitem__(self, k)
+    def __iter__(self):
+        _Seen.n += len(self)
+        return list.__iter__(self)
+    def __contains__(self, x):
+        _Seen.n += len(self)
+        return list.__contains__(self, x)
+    def index(self, *a):
+        _Seen.n += len(self)
+        return list.index(self, *a)
+    def __add__(self, o):
+        _Seen.n += len(self)
+        return list(list.__iter__(self)) + list(o)
 def _put(v, t, first): return mkL(v) if t == 'ListNode*' else (find(first, v) if isinstance(v, int) else mkT(v)) if t == 'TreeNode*' else [mkL(x) for x in v] if t == 'vector<ListNode*>' else v
 def _get(o, t): return (o.val if o else None) if 'nodeval' in _mode else dl(o) if t == 'ListNode*' else dt(o) if t == 'TreeNode*' else o
 def _frame(G):
@@ -110,7 +128,10 @@ def _frame(G):
         else:
             b = []
             for j, x in enumerate(a): b.append(_put(x, _types[j], b[0] if b else None))
+            if i == 0:
+                for j in range(_reads): b[j] = _Seen(b[j])
             z = F(*b)
+            if _Seen.n > 2000 and i == 0: _host.many(_Seen.n)
             v = _get(b[0], _types[0]) if 'arg0' in _mode else _get(z, _ret)
         _host.emit(i, _js(v), _host.performance.now() - t0)
 `;
@@ -129,12 +150,12 @@ function judge(lang,code,S,heap,tell=()=>{},lim=lang==='py'?8000:4000){
   runner?.terminate();const py=lang==='py';
   const w=runner=py?new Worker('py/worker.js'):new Worker(URL.createObjectURL(new Blob([JS_BASE+JS_RUN],{type:'text/javascript'})));
   return new Promise(done=>{const rows=[];let at=0,t=0;const n=S.tests.length;
-    const end=x=>{clearTimeout(t);w.terminate();if(runner===w)runner=null;done({rows,...x})},arm=ms=>{clearTimeout(t);t=setTimeout(()=>end({late:at}),ms)};
-    w.onmessage=e=>{const d=e.data;if(d.ready)return arm(S.big?lim+2000:8000);if(d.fatal)return end({fatal:d.fatal,say:d.say});if(d.end)return end({});if('at' in d){at=d.at;return arm(lim)}
+    let many=0;const end=x=>{clearTimeout(t);w.terminate();if(runner===w)runner=null;done({rows,many,...x})},arm=ms=>{clearTimeout(t);t=setTimeout(()=>end({late:at}),ms)};
+    w.onmessage=e=>{const d=e.data;if(d.ready)return arm(S.big?lim+2000:8000);if(d.fatal)return end({fatal:d.fatal,say:d.say});if(d.end)return end({});if('many' in d){many=d.many;return}if('at' in d){at=d.at;return arm(lim)}
       const g=typeof d.j==='string'?JSON.parse(d.j):d.v;rows.push({i:d.i,ok:!d.err&&right(S,d.i,g),got:g,err:d.err,ms:d.ms,say:d.say});tell(rows.length,n);if(d.err&&py)end({})};
     w.onerror=e=>{e.preventDefault?.();end({fatal:e.message||'The code could not be started.'})};
-    if(py){arm(40000);w.postMessage({base:PY_BASE,tail:`_tests = ${S.big?'_host.data_()':pyLit(S.tests.map(x=>x[0]))}\n_types = ${pyLit(S.types||[])}\n_ret = ${pyLit(S.ret)}\n_mode = ${pyLit(S.mode)}\n_fn = ${pyLit(S.fn)}\n_custom = ${pyLit(S.xpy?S.xpy.replaceAll('$F','F'):null)}\n`+PY_TAIL,code,data:S.big?S.tests.map(x=>x[0]):null})}
-    else{arm(S.big?15000:5000);w.postMessage({S:{fn:S.fn,mode:S.mode,types:S.types,ret:S.ret,xjs:S.xjs,tests:S.tests.map(x=>[x[0]])},code,heap})}
+    if(py){arm(40000);w.postMessage({base:PY_BASE,tail:`_reads = ${S.big&&S.reads||0}\n_tests = ${S.big?'_host.data_()':pyLit(S.tests.map(x=>x[0]))}\n_types = ${pyLit(S.types||[])}\n_ret = ${pyLit(S.ret)}\n_mode = ${pyLit(S.mode)}\n_fn = ${pyLit(S.fn)}\n_custom = ${pyLit(S.xpy?S.xpy.replaceAll('$F','F'):null)}\n`+PY_TAIL,code,data:S.big?S.tests.map(x=>x[0]):null})}
+    else{arm(S.big?15000:5000);w.postMessage({S:{big:S.big,reads:S.reads,fn:S.fn,mode:S.mode,types:S.types,ret:S.ret,xjs:S.xjs,tests:S.tests.map(x=>[x[0]])},code,heap})}
   });
 }
 /* C++ cannot run here. This makes a whole program with the tests, and a link that opens it in Compiler Explorer. */

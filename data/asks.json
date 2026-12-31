@@ -272,5 +272,12 @@
 "q_reason":["When is a thinking model worth it, how do you control its cost, and how do you read 10,000 scanned pages reliably?","thinking tokens, test-time compute, vision, document extraction"],
 "g_seg":["How do you add a value to 100,000 neighbouring elements without touching them?","lazy propagation, range update, invariant"],
 "g_graph":["How do you find groups of services that depend on each other in a circle, and how do you assign people to tasks optimally?","SCC, Tarjan, max flow, min cut, matching"],
-"g_hash":["How do you find the longest text that appears twice in a string with 30,000 letters?","rolling hash, modulus, collision, binary search"]
+"g_hash":["How do you find the longest text that appears twice in a string with 30,000 letters?","rolling hash, modulus, collision, binary search"],
+"dt_norm":["Which facts stand in your table twice, what goes wrong because of it, and when is a copy the right decision?","normal forms, redundancy, denormalisation, constraint"],
+"dt_cte":["How do you find all employees below a manager, at any depth, with one query, and what stops it from running for ever?","CTE, recursive, subquery, EXISTS"],
+"dt_index":["For five queries, which index fits each, and why would the usual one not help?","GIN, BRIN, partial index, covering index, write cost"],
+"s_privacy":["A customer demands: \"Delete everything about me.\" Where is their data, how do you delete it from backups and logs, and what may you keep?","GDPR, data minimisation, retention, crypto-shredding"],
+"a_anti":["You are shown a slow system. Which eight causes do you check, and which measurement proves each one?","chatty calls, retry storm, extraneous fetching, antipattern"],
+"b_iac":["What does Terraform compare when you run a plan, and what happens if two people run it at the same time?","Terraform, state, drift, module, plan"],
+"f_arch":["Why does your app load 2 MB, how do you get it to work in a tunnel, and when is it worth dividing a front end among teams?","bundler, tree shaking, service worker, micro front ends"]
 }

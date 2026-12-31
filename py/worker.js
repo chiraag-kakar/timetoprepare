@@ -2,7 +2,7 @@
 self.window=self;let say=[];
 console.log=(...a)=>{const t=a.join(' ').replace(/\n$/,'');if(say.length<40)say.push(t)};const quiet=()=>{};console.error=quiet;console.warn=quiet;console.info=quiet;console.debug=quiet;
 importScripts('brython.js','stdlib.js');
-self.at=i=>{say=[];postMessage({at:i})};self.now=0;self.emit=(i,j,ms)=>postMessage({i,j,ms,say:[...say]});
+self.at=i=>{say=[];postMessage({at:i})};self.now=0;self.many=n=>postMessage({many:n});self.emit=(i,j,ms)=>postMessage({i,j,ms,say:[...say]});
 const words=x=>{let s;try{s=__BRYTHON__.error_trace(__BRYTHON__.exception(x))}catch{s=String(x?.message||x)}
   const l=s.trim().split('\n'),k=l.map((y,i)=>/solution\.py/.test(y)?i:-1).filter(i=>i>=0).pop();
   const n=k>=0?(l[k].match(/line (\d+)/)||[])[1]:0,last=l.filter(y=>/^\w[\w.]*(Error|Exception|Interrupt|Iteration)?\b.*/.test(y)).pop()||l.at(-1);return (n?'Line '+n+': ':'')+last};

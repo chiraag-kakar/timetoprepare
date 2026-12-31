@@ -1,9 +1,11 @@
 # Time to prepare is a plain static site: index.html sits at the repo root and
-# nothing needs installing or compiling, so there is no build command.
+# nothing needs installing or compiling. The build command only checks the content:
+# if a link, a source, a test or a stored solution is broken, nothing is published.
 # Settings here override the matching fields in the Netlify UI.
 
 [build]
   publish = "."
+  command = "node tools/check.mjs"
 
 [[headers]]
   for = "/*"
