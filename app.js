@@ -393,20 +393,21 @@ function vProblem(s){
   return frame({x,where:x&&group(x),whereH:back(x),t:p.t,key:s,tags:`<p class="tags"><span class="d${p.d}">${DN3[p.d]}</span>${(p.g||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`,body,prev:nb(x,-1),next:nb(x,1)});
 }
 const spec=p=>got['data/t'+p.st+'.json']?.[p.s];
-/* one large input after the normal tests. It checks only the time, because some problems have several right answers */
-async function speed_(s,code,e,heap,o){
-  let d;try{d=await getJ('data/speed.json')}catch{return null}const g=d.s[s];if(!g)return null;
+/* one large input after the normal tests: is it still right, and fast enough? */
+async function speed_(p,code,e,heap,o){
+  let d;try{d=await getJ('data/speed.json')}catch{return null}const g=d.s[p.s],py=lang==='py',n=g&&(py?g.m:g.n),js=detail(p)?.js;if(!n||!js)return null;
   if(o.isConnected)o.innerHTML='<p class="mute">The answers are right. Now one large input…</p>';
-  const r=await pace(code,e,heap,d.help,g),n=g[1].toLocaleString('en');
-  return r.late?[0,`Correct, but too slow. A large input (size ${n}) was stopped after 3 seconds. Which work do you repeat?`]:r.err?[0,`Correct on small inputs, but a large one (size ${n}) ended with an error: ${r.err}`]:r.ms===undefined?null:[1,`Fast enough, too: a large input (size ${n}) took ${r.ms<1?'less than 1':Math.round(r.ms)} ms.`];
+  const B=await big(js,e,heap,d.help,g,n);if(!B||!o.isConnected)return null;
+  const lim=py?6000:3000,R=await judge(lang,code,B,heap,()=>{},lim),z=R.rows.find(x=>!x.ok)||R.rows[0],N=(z&&z.i&&!z.ok?800:n).toLocaleString('en');
+  return R.fatal?null:R.late!==undefined?[0,`Correct, but too slow. A large input (size ${N}) was stopped after ${lim/1000} seconds. Which work do you repeat?`]:z?.err?[0,`Correct on small inputs, but a large one (size ${N}) ended with an error: ${z.err}`]:!z?null:!z.ok?[0,`Right on the small tests, but wrong on a ${z.i?'random':'large'} input (size about ${N}). Look for limits, equal values and positions near the end.`]:[1,`A large input (size ${N}) is ${g.free?'fast enough':'right and fast enough'}, too${z.ms>=1?`: ${Math.round(z.ms)} ms`:''}.`];
 }
 async function goJudge(p){
   const say_=t=>{const e=$('#js');if(e)e.textContent=t};say_('The tests are running.');
   const o=$('#jo'),e=spec(p),code=$('#jd').value,b=$('[data-judge]');b.disabled=true;o.innerHTML=`<p class="mute">${lang==='py'?'Starting Python…':'Running…'}</p>`;
   try{await script('judge.js');const heap=(await getJ('data/kit.json')).heap,R=await judge(lang,code,e,heap,(d,n)=>{if(o.isConnected)o.innerHTML=`<p class="mute">${d} of ${n}</p>`});if(!o.isConnected)return;
-    const n=e.tests.length,ok=R.rows.filter(z=>z.ok).length,Z=!R.fatal&&ok===n&&lang==='js'?await speed_(p.s,code,e,heap,o):null,bad=R.rows.find(z=>!z.ok),t=bad&&e.tests[bad.i],says=(bad||R.rows[0])?.say;
-    say_(R.fatal?'The code could not run. '+R.fatal:ok===n?`All ${n} tests passed.${Z?' '+Z[1]:''}`:`${ok} of ${n} tests passed.${bad?` Test ${bad.i+1} failed. ${bad.err?'Error: '+bad.err:`Expected ${show_(t[1])}, but got ${show_(bad.got)}.`}`:''}${R.late!==undefined?` Test ${R.late+1} took too long.`:''}`);
-    o.innerHTML=R.fatal?`<p class="oops">${esc(R.fatal)}</p>`:`<p class="out2 ${ok===n?'ok':''}">${ok===n?'All '+n+' tests passed':ok+' of '+n+' passed'}</p><div class="cl dots2">${e.tests.map((_,i)=>{const z=R.rows.find(y=>y.i===i);return `<span class="${!z?'':z.ok?'on':'hot'}">${i+1}</span>`}).join('')}</div>${R.late!==undefined?`<p>Test ${R.late+1} took too long and was stopped. Is there an endless loop, or too much work?</p>`:''}${bad?`<div><b>Test ${bad.i+1}</b><pre>${esc(SIG(e,t[0])||'a prepared structure')}\n<i>expected</i> ${esc(show_(t[1]))}\n<i>${bad.err?'error':'yours'}</i> ${esc(bad.err||show_(bad.got))}</pre></div>`:ok===n?(Z?`<p class="${Z[0]?'':'oops'}">${esc(Z[1])}</p>`:'')+'<p>Now say out loud what it costs in time and memory, then read the solution above again and compare.</p>':''}${says?.length?`<div><b>Printed</b><pre>${esc(says.join('\n'))}</pre></div>`:''}`;
+    const n=e.tests.length,ok=R.rows.filter(z=>z.ok).length,Z=!R.fatal&&ok===n&&lang!=='cpp'?await speed_(p,code,e,heap,o):null,bad=R.rows.find(z=>!z.ok),t=bad&&e.tests[bad.i],says=(bad||R.rows[0])?.say;
+    say_(R.fatal?'The code could not run. '+R.fatal:ok===n?`${n===1?'The test':'All '+n+' tests'} passed.${Z?' '+Z[1]:''}`:`${ok} of ${n} tests passed.${bad?` Test ${bad.i+1} failed. ${bad.err?'Error: '+bad.err:`Expected ${show_(t[1])}, but got ${show_(bad.got)}.`}`:''}${R.late!==undefined?` Test ${R.late+1} took too long.`:''}`);
+    o.innerHTML=R.fatal?`<p class="oops">${esc(R.fatal)}</p>`:`<p class="out2 ${ok===n?'ok':''}">${ok===n?(n===1?'The test':'All '+n+' tests')+' passed':ok+' of '+n+' passed'}</p><div class="cl dots2">${e.tests.map((_,i)=>{const z=R.rows.find(y=>y.i===i);return `<span class="${!z?'':z.ok?'on':'hot'}">${i+1}</span>`}).join('')}</div>${R.late!==undefined?`<p>Test ${R.late+1} took too long and was stopped. Is there an endless loop, or too much work?</p>`:''}${bad?`<div><b>Test ${bad.i+1}</b><pre>${esc(SIG(e,t[0])||'a prepared structure')}\n<i>expected</i> ${esc(show_(t[1]))}\n<i>${bad.err?'error':'yours'}</i> ${esc(bad.err||show_(bad.got))}</pre></div>`:ok===n?(Z?`<p class="${Z[0]?'':'oops'}">${esc(Z[1])}</p>`:'')+'<p>Now say out loud what it costs in time and memory, then read the solution above again and compare.</p>':''}${says?.length?`<div><b>Printed</b><pre>${esc(says.join('\n'))}</pre></div>`:''}`;
   }catch{o.innerHTML='<p class="oops">The tests could not be loaded. Please try again.</p>';say_('The tests could not be loaded.')}
   b.disabled=false;
 }
