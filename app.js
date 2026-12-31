@@ -124,8 +124,8 @@ function lay(){
 }
 const LVN={m:'Mid',s:'Senior',a:'Architect'},tagOf=z=>z.puzzle?DN3[z.d]:z.tr==='dsa'?'Concept':z.id.startsWith('t_')?'Case study':LVN[z.l]||(z.lld?'LLD':'');
 /* four areas. The plan still counts AI and FDE as parts of engineering */
-const AREAS=[['dsa','DSA','Every core problem, fully explained'],['sys','System design','From the basics to architect level, and full stack'],['ai','AI engineering','Models, retrieval, agents, and twelve interview questions'],['fde','Forward deployed engineer','Discovery, integration and launch with a customer']];
-const areaOf=x=>x.tr==='dsa'?'dsa':G.days[x.g][3]===5?'ai':G.days[x.g][3]===6?'fde':'sys',AN=Object.fromEntries(AREAS.map(x=>[x[0],x[1]])),inArea=k=>STEPS.filter(x=>areaOf(x)===k);
+const AREAS=[['dsa','DSA','Every core problem, fully explained'],['sys','System design','From the basics to architect level, plus full stack, AWS, security and data'],['ai','AI engineering','Models, retrieval, agents, and twelve interview questions'],['fde','Forward deployed engineer','Discovery, integration and launch with a customer']];
+const areaOf=x=>x.tr==='dsa'?'dsa':G.days[x.g][3]===5?'ai':G.days[x.g][3]===6?'fde':G.days[x.g][3]===10?'dsa':'sys',AN=Object.fromEntries(AREAS.map(x=>[x[0],x[1]])),inArea=k=>STEPS.filter(x=>areaOf(x)===k);
 /* how long a page takes: reading, plus writing the code or trying the design yourself */
 const metaOf=x=>G.meta[x.puzzle?x.h:x.id]||[10,'',[],[]],mins=x=>metaOf(x)[0],hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const group=x=>x.tr==='dsa'?'DSA level '+(x.g+1)+': '+G.stages[x.g][0]:G.tracks[G.days[x.g][3]]+': '+G.days[x.g][0];
@@ -200,11 +200,11 @@ function vToday(){
 const jumps=a=>`<div class="chs jp">${a.map(([id,t])=>`<button data-jump="${id}">${esc(t)}</button>`).join('')}</div>`;
 const module=(m,lvl='h2')=>`<section class="mod" id="m-${m.id}"><div class="mh"><${lvl}>${esc(m.t)}</${lvl}>${meter('mod-'+m.id,m.a.map(z=>z.k))}</div>${m.x?`<p class="mute">${esc(m.x)}</p>`:''}<div>${m.a.map(line).join('')}</div></section>`;
 function vDsa(){
-  const M=MODS().filter(m=>m.tr==='dsa');
+  const M=MODS().filter(m=>m.tr==='dsa'||m.a.length&&areaOf(m.a[0])==='dsa');
   return `<section class="v"><h1>DSA</h1><p class="lead">${P.length} problems and the concepts behind them, from easy to hard. Read the concept first, then go down the list. Tick the box when you have covered something.</p>${toFilter('dsa')}${jumps(M.map(m=>[m.id,m.t]))}</section>${M.map(m=>module(m)).join('')}
   <section class="v"><h2>More to practise</h2><ul class="txt"><li><a href="#library">Library</a>: all other LeetCode problems by level, and the whole CSES set. These are short references with the idea and the code, not full lessons.</li><li><a href="#toolkit">Toolkit</a>: which pattern fits which question, code templates and syntax.</li><li><a href="#learn">Data structures and algorithms at a glance</a></li></ul></section>`;
 }
-const LEAD={sys:'In order, from the basics to architect questions. Every page explains its topic from the start and ends with interview questions and full answers.',ai:'From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system.',fde:'How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement.'};
+const LEAD={sys:'In order, from the basics to architect questions. After the architect level come full stack, AWS, security and data engineering. Every page explains its topic from the start and ends with interview questions and full answers.',ai:'From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system.',fde:'How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement.'};
 const toFilter=k=>`<p><button class="tx" data-tofilter="${k}">Filter these pages by topic, level or progress</button></p>`;
 function vArea(k){
   const M=MODS().filter(m=>m.tr==='days'&&areaOf(m.a[0])===k),T=[...new Set(M.map(m=>m.l))];
@@ -393,13 +393,20 @@ function vProblem(s){
   return frame({x,where:x&&group(x),whereH:back(x),t:p.t,key:s,tags:`<p class="tags"><span class="d${p.d}">${DN3[p.d]}</span>${(p.g||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`,body,prev:nb(x,-1),next:nb(x,1)});
 }
 const spec=p=>got['data/t'+p.st+'.json']?.[p.s];
+/* one large input after the normal tests. It checks only the time, because some problems have several right answers */
+async function speed_(s,code,e,heap,o){
+  let d;try{d=await getJ('data/speed.json')}catch{return null}const g=d.s[s];if(!g)return null;
+  if(o.isConnected)o.innerHTML='<p class="mute">The answers are right. Now one large input…</p>';
+  const r=await pace(code,e,heap,d.help,g),n=g[1].toLocaleString('en');
+  return r.late?[0,`Correct, but too slow. A large input (size ${n}) was stopped after 3 seconds. Which work do you repeat?`]:r.err?[0,`Correct on small inputs, but a large one (size ${n}) ended with an error: ${r.err}`]:r.ms===undefined?null:[1,`Fast enough, too: a large input (size ${n}) took ${r.ms<1?'less than 1':Math.round(r.ms)} ms.`];
+}
 async function goJudge(p){
   const say_=t=>{const e=$('#js');if(e)e.textContent=t};say_('The tests are running.');
   const o=$('#jo'),e=spec(p),code=$('#jd').value,b=$('[data-judge]');b.disabled=true;o.innerHTML=`<p class="mute">${lang==='py'?'Starting Python…':'Running…'}</p>`;
   try{await script('judge.js');const heap=(await getJ('data/kit.json')).heap,R=await judge(lang,code,e,heap,(d,n)=>{if(o.isConnected)o.innerHTML=`<p class="mute">${d} of ${n}</p>`});if(!o.isConnected)return;
-    const n=e.tests.length,ok=R.rows.filter(z=>z.ok).length,bad=R.rows.find(z=>!z.ok),t=bad&&e.tests[bad.i],says=(bad||R.rows[0])?.say;
-    say_(R.fatal?'The code could not run. '+R.fatal:ok===n?`All ${n} tests passed.`:`${ok} of ${n} tests passed.${bad?` Test ${bad.i+1} failed. ${bad.err?'Error: '+bad.err:`Expected ${show_(t[1])}, but got ${show_(bad.got)}.`}`:''}${R.late!==undefined?` Test ${R.late+1} took too long.`:''}`);
-    o.innerHTML=R.fatal?`<p class="oops">${esc(R.fatal)}</p>`:`<p class="out2 ${ok===n?'ok':''}">${ok===n?'All '+n+' tests passed':ok+' of '+n+' passed'}</p><div class="cl dots2">${e.tests.map((_,i)=>{const z=R.rows.find(y=>y.i===i);return `<span class="${!z?'':z.ok?'on':'hot'}">${i+1}</span>`}).join('')}</div>${R.late!==undefined?`<p>Test ${R.late+1} took too long and was stopped. Is there an endless loop, or too much work?</p>`:''}${bad?`<div><b>Test ${bad.i+1}</b><pre>${esc(SIG(e,t[0])||'a prepared structure')}\n<i>expected</i> ${esc(show_(t[1]))}\n<i>${bad.err?'error':'yours'}</i> ${esc(bad.err||show_(bad.got))}</pre></div>`:ok===n?'<p>Now say out loud what it costs in time and memory, then read the solution above again and compare.</p>':''}${says?.length?`<div><b>Printed</b><pre>${esc(says.join('\n'))}</pre></div>`:''}`;
+    const n=e.tests.length,ok=R.rows.filter(z=>z.ok).length,Z=!R.fatal&&ok===n&&lang==='js'?await speed_(p.s,code,e,heap,o):null,bad=R.rows.find(z=>!z.ok),t=bad&&e.tests[bad.i],says=(bad||R.rows[0])?.say;
+    say_(R.fatal?'The code could not run. '+R.fatal:ok===n?`All ${n} tests passed.${Z?' '+Z[1]:''}`:`${ok} of ${n} tests passed.${bad?` Test ${bad.i+1} failed. ${bad.err?'Error: '+bad.err:`Expected ${show_(t[1])}, but got ${show_(bad.got)}.`}`:''}${R.late!==undefined?` Test ${R.late+1} took too long.`:''}`);
+    o.innerHTML=R.fatal?`<p class="oops">${esc(R.fatal)}</p>`:`<p class="out2 ${ok===n?'ok':''}">${ok===n?'All '+n+' tests passed':ok+' of '+n+' passed'}</p><div class="cl dots2">${e.tests.map((_,i)=>{const z=R.rows.find(y=>y.i===i);return `<span class="${!z?'':z.ok?'on':'hot'}">${i+1}</span>`}).join('')}</div>${R.late!==undefined?`<p>Test ${R.late+1} took too long and was stopped. Is there an endless loop, or too much work?</p>`:''}${bad?`<div><b>Test ${bad.i+1}</b><pre>${esc(SIG(e,t[0])||'a prepared structure')}\n<i>expected</i> ${esc(show_(t[1]))}\n<i>${bad.err?'error':'yours'}</i> ${esc(bad.err||show_(bad.got))}</pre></div>`:ok===n?(Z?`<p class="${Z[0]?'':'oops'}">${esc(Z[1])}</p>`:'')+'<p>Now say out loud what it costs in time and memory, then read the solution above again and compare.</p>':''}${says?.length?`<div><b>Printed</b><pre>${esc(says.join('\n'))}</pre></div>`:''}`;
   }catch{o.innerHTML='<p class="oops">The tests could not be loaded. Please try again.</p>';say_('The tests could not be loaded.')}
   b.disabled=false;
 }

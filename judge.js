@@ -21,6 +21,22 @@ const JS_RUN=`onmessage=e=>{const {S,code,heap}=e.data,say=[];console.log=(...a)
     else{let f;const b=a.map((x,j)=>{const y=put(x,S.types[j],f);if(!j)f=y;return y}),z=F(...b);v=S.mode.includes('arg0')?get(b[0],S.types[0]):get(z,S.ret)}
     postMessage({i,v:v===undefined?null:v,ms:performance.now()-t0,say:[...say]})}catch(x){postMessage({i,err:words(x),say:[...say]})}}
   postMessage({end:1})}`;
+/* the speed test: build a large input, start the clock, run once */
+const PACE=`onmessage=e=>{const {S,code,heap,help,g}=e.data;console.log=()=>{};try{
+  const a=new Function('n',help+'return '+g[0])(g[1]),cls=S.mode.startsWith('class');
+  const F=new Function('mk','ListNode','TreeNode','Node','dl','dt',(/class Heap\\b/.test(code)?'':heap+'\\n')+code+'\\n;return '+(cls?S.fn:'typeof '+S.fn+'==="function"?'+S.fn+':typeof Solution==="function"?(...a)=>new Solution().'+S.fn+'(...a):null'))(mk,ListNode,TreeNode,Node,dl,dt);
+  const b=cls?0:a.map((x,j)=>S.types[j]==='ListNode*'?mk.L(x):S.types[j]==='TreeNode*'?mk.T(x):x);
+  postMessage({go:1});const t=performance.now();
+  if(cls){const o=new F(...a[1][0]);for(let j=1;j<a[0].length;j++)o[a[0][j]](...a[1][j])}else F(...b);
+  postMessage({ms:performance.now()-t})}catch(x){postMessage({err:String(x).slice(0,120)})}}`;
+window.pace=(code,e,heap,help,g,limit=3000)=>new Promise(ok=>{
+  const u=URL.createObjectURL(new Blob([JS_BASE+PACE],{type:'text/javascript'})),w=new Worker(u);let k;
+  const end=r=>{clearTimeout(k);w.terminate();URL.revokeObjectURL(u);ok(r)};
+  k=setTimeout(()=>end({}),15000);
+  w.onerror=()=>end({});
+  w.onmessage=m=>{if(m.data.go){clearTimeout(k);k=setTimeout(()=>end({late:1}),limit)}else end(m.data)};
+  w.postMessage({S:{mode:e.mode,fn:e.fn,types:e.types||[]},code,heap,help,g});
+});
 /* the same frame in Python */
 const PY_BASE=`from typing import List, Dict, Set, Tuple, Optional, Any, Union, Callable, Iterator, Iterable, Deque, DefaultDict, Counter as _C
 from collections import *
