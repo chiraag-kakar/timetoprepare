@@ -482,7 +482,7 @@ function find_(){
   const q=pq.value.trim().toLowerCase(),R=[],put=(t,h,k,key=t,b=0)=>{const s=key.toLowerCase(),i=s.indexOf(q);if(i<0)return;R.push([(i===0?0:/[ .]/.test(s[i-1]||'')?1:2)+b,t,h,k])};
   if(!q){for(const [t,h] of PAGES.slice(1,6))R.push([0,t,h,'Page']);const n=nextStep();if(n)R.unshift([0,n.n,'#'+n.h,'Next'])}
   else{
-    PAGES.forEach(([t,h])=>put(t,h,'Page'));for(const x of STEPS)if(!x.puzzle){const k=AN[areaOf(x)];put(x.n,'#'+x.h,k);if(q.length>3)put(x.q,'#'+x.h,k,x.q,3)}for(const c of G.con)put(c.n,'#c-'+c.i,'Topic');for(const p of P)put(p.t,'#p-'+p.s,'Problem');
+    PAGES.forEach(([t,h])=>put(t,h,'Page'));for(const x of STEPS)if(!x.puzzle){const k=AN[areaOf(x)];put(x.n,'#'+x.h,k);if(q.length>3){put(x.q,'#'+x.h,k,x.q,3);const w=got['data/asks.json']?.[x.id]?.[1];if(w)put(x.n,'#'+x.h,k,w,6)}}for(const c of G.con)put(c.n,'#c-'+c.i,'Topic');for(const p of P)put(p.t,'#p-'+p.s,'Problem');
     for(const k in LISTS)put(LISTS[k][0],'#f-'+k,'List');G.cos?.forEach((c,i)=>put(c,'#f-'+i,'Company'));
 
     R.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length);
@@ -495,7 +495,7 @@ function find_(){
 }
 /* closing the search puts the focus back where it came from. Choosing a result moves it to the new page */
 let opener=null;pal.addEventListener('close',()=>{const o=opener;opener=null;if(o&&o!==document.body&&o.isConnected)o.focus({preventScroll:true})});
-function openPal(){if(pal.open||!P.length)return;opener=document.activeElement;pq.value='';find_();pal.showModal();pq.focus();getJ('data/lists.json').then(()=>{lists();find_()},()=>{})}
+function openPal(){if(pal.open||!P.length)return;opener=document.activeElement;pq.value='';find_();pal.showModal();pq.focus();getJ('data/lists.json').then(()=>{lists();find_()},()=>{});getJ('data/asks.json').then(x=>{got['data/asks.json']=x;find_()},()=>{})}
 /* own history, so that the buttons know when there is nowhere to go */
 let H=[],at=-1,jump=false,leftY=0;try{const x=JSON.parse(sessionStorage.getItem('dsa-h2'));if(x&&x.H[x.at]?.[0]===location.pathname)({H,at}=x)}catch{}
 const keepH=()=>{try{sessionStorage.setItem('dsa-h2',JSON.stringify({H:H.slice(-60),at:at-Math.max(0,H.length-60)}))}catch{}};
