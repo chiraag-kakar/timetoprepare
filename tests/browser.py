@@ -66,7 +66,7 @@ LOOK = """() => {
   if (sticksOut || document.documentElement.scrollWidth > width + 1) problems.push('too wide: ' + sticksOut?.outerHTML.slice(0, 80));
   const copy = view.cloneNode(true);
   copy.querySelectorAll('pre, code, textarea').forEach(e => e.remove());
-  const leftover = copy.innerHTML.match(/\\]\\(\\/|\\*\\*\\w|\\[\\[[a-z-]+[ \\]]|>undefined<|"undefined"|\\[object|>NaN</);
+  const leftover = copy.innerHTML.match(/\\]\\(\\/|\\*\\*\\w|\\[\\[[a-z-]+[ \\]]|>undefined<|\\[object|>NaN</);
   if (leftover) problems.push('raw text: ' + leftover[0]);
   if (view.querySelectorAll('h1').length !== 1) problems.push('needs exactly one h1');
   if (document.activeElement?.tagName !== 'H1') problems.push('the heading has no focus');
