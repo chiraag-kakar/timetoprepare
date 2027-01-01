@@ -31,6 +31,7 @@ for(const [id,e] of row){
   need('msa'.includes(e[4])&&e[4],'lesson '+id,'has no level');need([1,2,3].includes(e[5]),'lesson '+id,'has no importance');
   for(const q of G.meta[id]?.[2]||[]){const a=inOrder.get(id),b=inOrder.get(q);need(!a||!b||a[0]!==b[0]||b[1]<a[1],'lesson '+id,`asks for ${q}, which comes later`)}
   const b=json(`data/b-${lessons.find(x=>x.id===id).part}.json`)[id];
+  need(e[5]!==1||b.md.split(/\s+/).length>=600,'lesson '+id,'is Core, but shorter than 600 words');
   if(e[5]===1&&/^Design /.test(e[2])){need(b.box?.length&&b.md.includes('[[diagram]]'),'design '+id,'has no diagram');need(b.lm&&b.ls&&b.la&&b.md.includes('[[levels]]'),'design '+id,'does not say what each level expects');need(b.md.includes('## Common wrong answers'),'design '+id,'has no common wrong answers')}
 }
 const stageOf=new Map(G.levels.flatMap(([i,c])=>c.map(x=>[x,i])));
@@ -62,7 +63,7 @@ let tests=0,large=0;
 for(const p of G.p){
   const s=json(`data/s${p.st||0}.json`)[p.s],t=json(`data/t${p.st||0}.json`)[p.s],where='problem '+p.s;
   if(!s||!t){need(0,where,'has no solution or no tests');continue}
-  need(s.x?.V&&s.x?.F,where,'does not say why it is right and what breaks a shortcut');
+  need(s.x?.V&&s.x?.F,where,'does not say why it is right and what breaks a shortcut');need(s.x?.L&&s.x?.N,where,'has no deciding limit or no follow-up questions');
   need(t.tests?.length||t.xjs,where,'has no tests');for(const l of p.only?[p.only]:['js','py','cpp'])need(s[l],where,'has no solution in '+l);
   const r=await globalThis.judge('js',s.js,t,kit.heap);tests+=r.rows.length;
   need(!r.fatal&&r.late===undefined&&r.rows.length&&r.rows.every(x=>x.ok),where,'the stored solution fails its own tests');
