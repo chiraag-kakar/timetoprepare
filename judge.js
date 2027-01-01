@@ -15,7 +15,7 @@ const JS_RUN=`onmessage=e=>{const {S,code,heap}=e.data,say=[];console.log=(...a)
   let F;try{const cls=S.mode.startsWith('class');F=new Function('mk','ListNode','TreeNode','Node','dl','dt',(/class Heap\\b/.test(code)?'':heap+'\\n')+code+'\\n;return '+(cls?S.fn:'typeof '+S.fn+'==="function"?'+S.fn+':typeof Solution==="function"?(...a)=>new Solution().'+S.fn+'(...a):null'))(mk,ListNode,TreeNode,Node,dl,dt);if(!F)throw new Error('There is no function called '+S.fn)}catch(x){return postMessage({fatal:words(x)})}
   const put=(v,t,first)=>t==='ListNode*'?mk.L(v):t==='TreeNode*'?typeof v==='number'?mk.find(first,v):mk.T(v):t==='vector<ListNode*>'?v.map(mk.L):v;
   const get=(o,t)=>S.mode.includes('nodeval')?o&&o.val:t==='ListNode*'?dl(o):t==='TreeNode*'?dt(o):o;
-  if(S.xjs){postMessage({at:0});try{const R=new Function('$F',S.fn,'mk','ListNode','TreeNode','Node','dl','dt',S.xjs)(F,F,mk,ListNode,TreeNode,Node,dl,dt);R.forEach((v,i)=>postMessage({i,v:v===undefined?null:v,say}))}catch(x){postMessage({i:0,err:words(x),say})}return postMessage({end:1})}
+  if(S.xjs){postMessage({at:0});try{const R=new Function('$F',S.fn,'mk','ListNode','TreeNode','Node','dl','dt',S.xjs)(F,F,mk,ListNode,TreeNode,Node,dl,dt);const out=r=>{r.forEach((v,i)=>postMessage({i,v:v===undefined?null:v,say}));postMessage({end:1})},no=x=>{postMessage({i:0,err:words(x),say});postMessage({end:1})};if(R&&R.then)R.then(out,no);else out(R)}catch(x){postMessage({i:0,err:words(x),say});postMessage({end:1})}return}
   for(let i=0;i<S.tests.length;i++){postMessage({at:i});say.length=0;const a=S.tests[i][0];let seen=0;const t0=performance.now();try{let v;
     if(S.mode.startsWith('class')){let o;v=a[0].map((k,j)=>{if(!j){o=new F(...a[1][0]);return null}const z=o[k](...a[1][j]);return z===undefined?null:z})}
     else{let f;const b=a.map((x,j)=>{let y=put(x,S.types[j],f);if(!j)f=y;if(S.big&&!i&&j<(S.reads||0))y=new Proxy(y,{get(t,k){if(typeof k==='string'&&k>='0'&&k<=':')seen++;return Reflect.get(t,k)}});return y}),z=F(...b);if(seen>2000)postMessage({many:seen});v=S.mode.includes('arg0')?get(b[0],S.types[0]):get(z,S.ret)}
@@ -140,7 +140,10 @@ const pyLit=v=>v===null||v===undefined?'None':v===true?'True':v===false?'False':
 const key_=x=>JSON.stringify(x),by_=(a,b)=>key_(a)<key_(b)?-1:1;
 const tidy_=(v,m)=>!Array.isArray(v)?v:m.includes('sort2')?v.map(x=>Array.isArray(x)?[...x].sort(by_):x).sort(by_):m.includes('sort')?[...v].sort(by_):v;
 const same_=(a,b)=>typeof a==='number'&&typeof b==='number'?Math.abs(a-b)<1e-5:Array.isArray(a)&&Array.isArray(b)?a.length===b.length&&a.every((x,i)=>same_(x,b[i])):a===b;
-const ALSO={longestPalindrome:(a,w,g)=>typeof g==='string'&&g.length===w.length&&a[0].includes(g)&&g===[...g].reverse().join(''),
+const ALSO={reorganizeString:(a,w,g)=>typeof g==='string'&&g.length===w.length&&[...g].sort().join()===[...a[0]].sort().join()&&[...g].every((c,i)=>c!==g[i-1]),
+  longestDupSubstring:(a,w,g)=>typeof g==='string'&&g.length===w.length&&a[0].indexOf(g)!==a[0].lastIndexOf(g),
+  minRemoveToMakeValid:(a,w,g)=>{if(typeof g!=='string'||g.length!==w.length)return false;let n=0,i=0;for(const c of g){n+=c==='('?1:c===')'?-1:0;if(n<0)return false}for(const c of a[0])if(c===g[i])i++;return !n&&i===g.length&&g.replace(/[()]/g,'')===a[0].replace(/[()]/g,'')},
+  longestPalindrome:(a,w,g)=>typeof g==='string'&&g.length===w.length&&a[0].includes(g)&&g===[...g].reverse().join(''),
   findOrder:(a,w,g)=>{if(!Array.isArray(g)||g.length!==w.length||new Set(g).size!==g.length)return false;const p=new Map(g.map((x,i)=>[x,i]));return a[1].every(([x,y])=>p.get(y)<p.get(x))},
   alienOrder:(a,w,g)=>{if(typeof g!=='string'||[...g].sort().join('')!==[...w].sort().join(''))return false;return a[0].every((x,i,A)=>{if(!i)return true;const u=A[i-1];for(let k=0;k<Math.min(u.length,x.length);k++)if(u[k]!==x[k])return g.indexOf(u[k])<g.indexOf(x[k]);return u.length<=x.length})}};
 const right=(S,i,g)=>{if(S.free)return true;const w=S.tests[i][1];return same_(tidy_(g,S.mode),tidy_(w,S.mode))||!!ALSO[S.fn]?.(S.tests[i][0],w,g)};

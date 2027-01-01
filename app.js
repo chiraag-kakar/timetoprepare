@@ -4,7 +4,7 @@ const LN={js:'JavaScript',cpp:'C++',py:'Python'},DN3={E:'Easy',M:'Medium',H:'Har
 /* what a mark means. Older versions stored 1, 2 and 3 as "Not yet", "Almost" and "Yes" */
 const SN=['Not started','In progress','Needs revision','Covered'];
 const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('dsa-'+k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('dsa-'+k,JSON.stringify(v))}catch{}}};
-let P=[],G={},by={},ids={},KIT=null,store=null,lang=ls.get('lang','js'),form=ls.get('form','fn'),prog=ls.get('prog',{}),plan=ls.get('plan',null),chosen=ls.get('chosen',false),fastPlan=ls.get('fast',false),plans=ls.get('plans',{}),openG={};
+let keepL=null,P=[],G={},by={},ids={},KIT=null,store=null,lang=ls.get('lang','js'),form=ls.get('form','fn'),prog=ls.get('prog',{}),plan=ls.get('plan',null),chosen=ls.get('chosen',false),fastPlan=ls.get('fast',false),plans=ls.get('plans',{}),openG={};
 const mine=ls.get('mine',{}),num=n=>n.toLocaleString('en');
 
 /* Dates and times are Indian time, or the time of this device if the reader chose that in the settings.
@@ -75,7 +75,7 @@ function paint(code,l){
 const copies=[],isHeap=(c,l)=>l==='js'&&/new Heap\(/.test(c)&&!/class Heap/.test(c);
 const block=(code,l,pick='<span></span>',copy='')=>{copies.push([copy||code,isHeap(code,l)]);return `<div class="cb"><div class="ch">${pick}<button class="tx" data-copy="${copies.length-1}">Copy</button></div><pre tabindex="0"><code>${paint(code,l)}</code></pre></div>${isHeap(code,l)?'<p class="sm mute">JavaScript has no heap of its own. Copy adds a small Heap class for you.</p>':''}`};
 const segs=(name,cur,list,label)=>`<div class="seg" role="group" aria-label="${label}">${list.map(([k,t])=>`<button data-${name}="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>`;
-const langPick=()=>segs('lang',lang,[['js','JS'],['py','Python'],['cpp','C++']],'Language for code');
+const langPick=()=>keepL!==null?'<span class="sm"><b>JavaScript only</b></span>':segs('lang',lang,[['js','JS'],['py','Python'],['cpp','C++']],'Language for code');
 const showCode=x=>block(x[lang],lang,langPick(),lang!=='js'&&!x.k&&!x.c?wrap(x[lang],lang,x.fn):'');
 const step_=(p,k)=>{const c=lang==='js'?p[k==='b'?'cb':'cm']:p[k+lang];return c?block(c,lang,langPick(),lang!=='js'&&!p.k?wrap(c,lang,p.fn):''):''};
 
@@ -113,19 +113,20 @@ function diagram(box,arrow,K){
 }
 
 /* the order of everything */
-const CH=[[1,49,128],[11,15,42],[3,424,76],[56,560,253],[20,739,84],[33,875,4],[206,143,25],[104,236,124],[215,23,295],[200,994,127],[207,721,743],[78,39,51],[70,322,300],[62,1143,72],[208,380,146]],KEYCODE=['p217','ttwo','tlongest','p1094','tnextgreater','tfirsttrue','tlinked','p102','ttopk','tbfs','tdsu','tbacktrack','tmemo','tknapsack','theapds'];
+const CH=[[1,49,128],[11,15,42],[3,424,76],[56,560,253],[20,739,84],[33,875,4],[206,143,25],[104,236,124],[215,23,295],[200,994,127],[207,721,743],[78,39,51],[70,322,300],[62,1143,72],[208,380,146]],KEYCODE=['p217','ttwo','tlongest','p1094','tnextgreater','tfirsttrue','tlinked','p102','ttopk','tbfs','tdsu','tbacktrack','tmemo','tknapsack','theapds','p56','p435','p136','p28'];
 let STEPS=[],stepOf={},byKey={},partOf={};
 const inStage=i=>P.filter(p=>(p.st||0)===i);
 function lay(){
-  const pg={};for(const [part,,,pages] of G.book)for(const [id,q,n,k,l] of pages){partOf[id]=part;pg[id]={h:'h-'+id,k:'bk-'+id,q,n,part,id,lld:k,l}}
-  for(const [i,ch] of G.levels){for(const c of ch)STEPS.push({...pg[c],tr:'dsa',g:i});for(const p of inStage(i))STEPS.push({h:'p-'+p.s,k:p.s,q:p.ask,n:p.t,tr:'dsa',g:i,puzzle:1,d:p.d})}
+  const pg={};for(const [part,,,pages] of G.book)for(const [id,q,n,k,l,pr] of pages){partOf[id]=part;pg[id]={h:'h-'+id,k:'bk-'+id,q,n,part,id,lld:k,l,pr}}
+  G.groups.forEach((gs,i)=>gs.forEach(([,ch],sg)=>{for(const c of ch)STEPS.push({...pg[c],tr:'dsa',g:i,sg});for(const p of inStage(i))if(p.sg===sg)STEPS.push({h:'p-'+p.s,k:p.s,q:p.ask,n:p.t,tr:'dsa',g:i,sg,puzzle:1,d:p.d,pr:p.pr})}));
   G.days.forEach(([,,ids_],i)=>{for(const c of ids_)STEPS.push({...pg[c],tr:'days',g:i})});
   STEPS.forEach((x,i)=>{x.i=i;stepOf[x.h]=x;byKey[x.k]=x});
 }
+const PRN=['','Core','Useful','Deep dive'],prTag=x=>x.pr?`<span class="p${x.pr}">${PRN[x.pr]}</span>`:'';
 const LVN={m:'Mid',s:'Senior',a:'Architect'},tagOf=z=>z.puzzle?DN3[z.d]:z.tr==='dsa'?'Concept':z.id.startsWith('t_')?'Case study':LVN[z.l]||(z.lld?'LLD':'');
 /* four areas. The plan still counts AI and FDE as parts of engineering */
-const AREAS=[['dsa','DSA','Every core problem, fully explained'],['sys','System design','From the basics to architect level, plus full stack, AWS, security and data'],['ai','AI engineering','Models, retrieval, agents, and twelve interview questions'],['fde','Forward deployed engineer','Discovery, integration and launch with a customer']];
-const areaOf=x=>x.tr==='dsa'?'dsa':G.days[x.g][3]===5?'ai':G.days[x.g][3]===6?'fde':G.days[x.g][3]===10?'dsa':'sys',AN=Object.fromEntries(AREAS.map(x=>[x[0],x[1]])),inArea=k=>STEPS.filter(x=>areaOf(x)===k);
+const AREAS=[['dsa','DSA','Every core problem, fully explained'],['sys','System design','From the basics to architect level, plus full stack, AWS, security and data'],['ai','AI engineering','Models, retrieval, agents, and twelve interview questions'],['fde','Forward deployed engineer','Discovery, integration and launch with a customer'],['beh','Behavioural','How the round is graded, and seven stories of your own']];
+const areaOf=x=>x.tr==='dsa'?'dsa':G.days[x.g][3]===5?'ai':G.days[x.g][3]===6?'fde':G.days[x.g][3]===11?'beh':G.days[x.g][3]===10?'dsa':'sys',AN=Object.fromEntries(AREAS.map(x=>[x[0],x[1]])),inArea=k=>STEPS.filter(x=>areaOf(x)===k);
 /* how long a page takes: reading, plus writing the code or trying the design yourself */
 const metaOf=x=>G.meta[x.puzzle?x.h:x.id]||[10,'',[],[]],mins=x=>metaOf(x)[0],hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const group=x=>x.tr==='dsa'?'DSA level '+(x.g+1)+': '+G.stages[x.g][0]:G.tracks[G.days[x.g][3]]+': '+G.days[x.g][0];
@@ -137,7 +138,7 @@ const data_=(k,kind,n)=>`data-mk="${esc(k)}" data-kind="${kind}"${n?` data-n="${
 const box_=(k,name,n)=>`<span class="bx" ${data_(k,'box',n)}><input type="checkbox" data-cov${cov(k)?' checked':''} aria-label="Covered: ${esc(name)}"></span>`;
 const flag=k=>`<span class="fl" ${data_(k,'flag')}>${[1,2].includes(st(k))?`<span class="s${st(k)}">${SN[st(k)]}</span>`:''}</span>`;
 const row_=(k,h,name,sub,tag,n)=>`<div class="it">${box_(k,name,n)}<a href="#${h}"><b>${esc(name)}</b>${sub?`<small>${tick(sub)}</small>`:''}</a><em>${flag(k)}${tag}</em></div>`;
-const line=z=>row_(z.k,z.h,z.n,z.q,tagOf(z)+`<small class="min">${mins(z)} min</small>`),item=p=>line(byKey[p.s]);
+const line=z=>row_(z.k,z.h,z.n,z.q,tagOf(z)+`<small class="min">${z.pr===1?'<b>Core</b> · ':z.pr===3?'Deep dive · ':''}${mins(z)} min</small>`),item=p=>line(byKey[p.s]);
 const panel=(k,name,n)=>{const s=st(k);return `<div class="mk" ${data_(k,'panel',n)}><p><b>Your progress on this page</b></p><div class="chs" role="group" aria-label="Your progress">${SN.map((t,i)=>`<button data-set="${i}" aria-pressed="${s===i}">${t}</button>`).join('')}</div>${s===3?`<p class="mute sm">Covered on <label><span class="vh">Day covered</span><input type="date" data-cday value="${cday(k)}" max="${today()}"></label></p>`:'<p class="mute sm">Only your click changes this. Opening or reading a page never marks it.</p>'}</div>`};
 const sets={},meter=(id,keys,bar)=>{sets[id]=[keys,bar];const d=keys.filter(cov).length;return `<span class="mt" data-set-of="${id}">${bar?`<i class="pb"><u style="width:${keys.length?d/keys.length*100:0}%"></u></i>`:''}<span class="cnt">${d} of ${keys.length} covered</span></span>`};
 function mark(k,s,n,day){
@@ -195,16 +196,18 @@ function vToday(){
   ${g?`<a class="go" href="#${g.h}"${g.again?` data-resume="${g.y||0}"`:''}><small>${g.again?'Continue where you left off':began?'Next for you':'Begin here'}</small><b>${esc(g.n)}</b><span>${g.s?`${esc(group(g.s))} · ${mins(g.s)} min`:'Library'}</span></a>`:'<p class="go">You have covered everything here.</p>'}</section>
   <section class="v"><h2>Choose an area</h2><div class="two2">${AREAS.map(([k,t,x])=>{const a=inArea(k);return `<a class="area" href="#${k}"><b>${t}</b><small>${x}</small>${meter('door-'+k,a.map(z=>z.k),1)}</a>`}).join('')}</div>
   <p class="mute sm">Code is shown in ${LN[lang]}. You can change it on every piece of code, or in the <a href="#me">settings</a>.</p></section>
+  <section class="v"><h2>Have an interview soon?</h2><div class="two2"><a class="area" href="#paths"><b>Follow a goal path</b><small>Five plans with hours: coding refresh, mid level, senior back end, AI engineer, front end</small></a><a class="area" href="#practice"><b>Practise</b><small>Mock interviews, module tests, SQL, JavaScript, estimation and behavioural questions</small></a></div></section>
   <section class="v"><h2>Your week</h2>${weekStrip()}<p class="row"><a class="tx" href="#plan">Open the tracker</a><a class="tx" href="#all">Find a page</a><a class="tx" href="#library">Library</a><a class="tx" href="#quality">How this site is checked</a></p><div class="hcal">${calendar(month||=today().slice(0,7))}</div></section>`;
 }
 const jumps=a=>`<div class="chs jp">${a.map(([id,t])=>`<button data-jump="${id}">${esc(t)}</button>`).join('')}</div>`;
-const module=(m,lvl='h2')=>`<section class="mod" id="m-${m.id}"><div class="mh"><${lvl}>${esc(m.t)}</${lvl}>${meter('mod-'+m.id,m.a.map(z=>z.k))}</div>${m.x?`<p class="mute">${esc(m.x)}</p>`:''}<div>${m.a.map(line).join('')}</div></section>`;
-function vDsa(){
+const module=(m,lvl='h2')=>`<section class="mod" id="m-${m.id}"><div class="mh"><${lvl}>${esc(m.t)}</${lvl}>${meter('mod-'+m.id,m.a.map(z=>z.k))}</div>${m.x?`<p class="mute">${esc(m.x)}</p>`:''}${m.tr==='dsa'&&G.groups[+m.id.slice(3)].length>1?G.groups[+m.id.slice(3)].map(([t],i)=>`<h3 class="gr">${esc(t)}</h3><div>${m.a.filter(z=>z.sg===i).map(line).join('')}</div>`).join(''):`<div>${m.a.map(line).join('')}</div>`}</section>`;
+function vDsa(only){
+  if(only>=0){const m=MODS().find(x=>x.id==='dsa'+only);return `<section class="v"><p class="mute"><a href="#practice">Practice</a></p><h1>${esc(G.stages[only][0])}</h1><p class="lead">${esc(G.stages[only][1])} The tests run here, in your browser.</p></section>${module(m)}`}
   const M=MODS().filter(m=>m.tr==='dsa'||m.a.length&&areaOf(m.a[0])==='dsa');
-  return `<section class="v"><h1>DSA</h1><p class="lead">${P.length} problems and the concepts behind them, from easy to hard. Read the concept first, then go down the list. Tick the box when you have covered something.</p>${toFilter('dsa')}${jumps(M.map(m=>[m.id,m.t]))}</section>${M.map(m=>module(m)).join('')}
+  return `<section class="v"><h1>DSA</h1><p class="lead">${P.length} problems and the concepts behind them, from easy to hard, in groups by pattern. Read the concept first, then go down the list. <b>Core</b> is what is asked most. Leave “Deep dive” for the end.</p>${toFilter('dsa')}${jumps(M.map(m=>[m.id,m.t]))}</section>${M.map(m=>module(m)).join('')}
   <section class="v"><h2>More to practise</h2><ul class="txt"><li><a href="#library">Library</a>: all other LeetCode problems by level, and the whole CSES set. These are short references with the idea and the code, not full lessons.</li><li><a href="#toolkit">Toolkit</a>: which pattern fits which question, code templates and syntax.</li><li><a href="#learn">Data structures and algorithms at a glance</a></li></ul></section>`;
 }
-const LEAD={sys:'In order, from the basics to architect questions. After the architect level come full stack, AWS, security and data engineering. Every page explains its topic from the start and ends with interview questions and full answers.',ai:'From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system.',fde:'How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement.'};
+const LEAD={sys:'In order, from the basics to architect questions. After the architect level come full stack, AWS, security and data engineering. Every page explains its topic from the start and ends with interview questions and full answers.',ai:'From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system.',fde:'How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement.',beh:'Technical rounds decide whether you can do the work. This one decides at which level, and whether they want to work with you. Read these five pages, then practise with the <a href="#r-beh">fifteen questions</a> and the <a href="#i-behavioural">mock interview</a>.'};
 const toFilter=k=>`<p><button class="tx" data-tofilter="${k}">Filter these pages by topic, level or progress</button></p>`;
 function vArea(k){
   const M=MODS().filter(m=>m.tr==='days'&&areaOf(m.a[0])===k),T=[...new Set(M.map(m=>m.l))];
@@ -215,7 +218,7 @@ function vArea(k){
 const units=tr=>tr==='dsa'?G.stages.map(([t],i)=>[i,'Level '+(i+1)+': '+t]):G.tracks.map((t,i)=>[i,t]),unitOf=x=>x.tr==='dsa'?x.g:G.days[x.g][3];
 const myPlan=tr=>plans[tr]||{lv:tr==='dsa'?[0,1,2,3]:[0,1],n:tr==='dsa'?3:2,per:'day',on:false},inPlan=(tr,p=myPlan(tr))=>STEPS.filter(x=>x.tr===tr&&p.lv.includes(unitOf(x)));
 const keepPlan=(tr,c)=>{plans={...plans,[tr]:{...myPlan(tr),start:today(),...plans[tr],...c,on:true}};ls.set('plans',plans);pushCfg();draw(true)};
-const TN={dsa:'DSA',days:'System design, AI and FDE'};
+const TN={dsa:'DSA',days:'System design, AI, FDE and behavioural'};
 const nameOf=k=>{const x=byKey[k];return x?[x.n,x.h]:prog[k]?.h?[prog[k].n,prog[k].h]:null};
 const rowOf=k=>{const x=byKey[k];if(x)return line(x);const n=nameOf(k);return n?row_(k,n[1],n[0],'','Library',{n:n[0],h:n[1]}):''};
 function planOf(tr){
@@ -274,11 +277,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 let jumpTo='';
 
 /* everything at a glance. The filters stay when you come back from a page */
-const NOF={q:'',ar:'',tp:'',lv:'',pr:''},LVS=[['c','Concept'],['E','Easy'],['M','Medium'],['H','Hard'],['m','Mid'],['s','Senior'],['a','Architect'],['t','Case study']],PRS=[['0','Not started'],['1','In progress'],['2','Needs revision'],['3','Covered'],['n','Not covered yet']];
+const NOF={q:'',ar:'',tp:'',im:'',lv:'',pr:''},IMS=[['1','Core'],['2','Useful'],['3','Deep dive']],LVS=[['c','Concept'],['E','Easy'],['M','Medium'],['H','Hard'],['m','Mid'],['s','Senior'],['a','Architect'],['t','Case study']],PRS=[['0','Not started'],['1','In progress'],['2','Needs revision'],['3','Covered'],['n','Not covered yet']];
 let seen_={...NOF};try{seen_={...NOF,...JSON.parse(sessionStorage.getItem('dsa-f')||'{}')}}catch{}
 const keepF=()=>{try{sessionStorage.setItem('dsa-f',JSON.stringify(seen_))}catch{}};
 const levelOf=x=>x.puzzle?x.d:x.tr!=='dsa'&&x.id.startsWith('t_')?'t':x.l||(x.lld?'m':'c'),modOf=x=>x.tr==='dsa'?'dsa'+x.g:'m'+x.g;
-const hit_=x=>{const {ar,tp,lv,pr}=seen_,q=seen_.q.trim().toLowerCase();if(ar&&areaOf(x)!==ar||tp&&modOf(x)!==tp||lv&&levelOf(x)!==lv||pr&&(pr==='n'?cov(x.k):st(x.k)!==+pr))return false;return !q||(x.n+' '+x.q+' '+(x.puzzle?(by[x.k].g||[]).join(' '):(got['data/asks.json']?.[x.id]||[]).join(' '))).toLowerCase().includes(q)};
+const hit_=x=>{const {ar,tp,lv,pr,im}=seen_,q=seen_.q.trim().toLowerCase();if(ar&&areaOf(x)!==ar||im&&x.pr!==+im||tp&&modOf(x)!==tp||lv&&levelOf(x)!==lv||pr&&(pr==='n'?cov(x.k):st(x.k)!==+pr))return false;return !q||(x.n+' '+x.q+' '+(x.puzzle?(by[x.k].g||[]).join(' '):(got['data/asks.json']?.[x.id]||[]).join(' '))).toLowerCase().includes(q)};
 const modName=m=>m.tr==='dsa'?'DSA level '+m.t.slice(6):m.t,isFree=()=>Object.values(seen_).every(x=>!x);
 function allRows(){
   const M=MODS().map(m=>({...m,t:modName(m),b:m.a.filter(hit_)})),n=M.reduce((s,m)=>s+m.b.length,0),t=M.reduce((s,m)=>s+m.b.reduce((s,x)=>s+mins(x),0),0);
@@ -286,7 +289,7 @@ function allRows(){
 }
 function filters(){
   const pick=(k,t,o)=>`<label><span>${t}</span><select data-f="${k}" id="f-${k}">${[['','All'],...o].map(([v,x])=>`<option value="${v}"${seen_[k]===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`,M=MODS().filter(m=>m.a.length&&(!seen_.ar||areaOf(m.a[0])===seen_.ar));
-  return pick('ar','Area',AREAS.map(x=>[x[0],x[1]]))+pick('tp','Topic',M.map(m=>[m.id,modName(m)]))+pick('lv','Level',LVS)+pick('pr','Progress',PRS);
+  return pick('ar','Area',AREAS.map(x=>[x[0],x[1]]))+pick('tp','Topic',M.map(m=>[m.id,modName(m)]))+pick('im','Importance',IMS)+pick('lv','Level',LVS)+pick('pr','Progress',PRS);
 }
 function vAll(){
   need('data/asks.json');
@@ -359,7 +362,7 @@ function vPage(id){
       key:()=>{const kc=KEYCODE[b.ch],isT=kc[0]==='t',q=ids[+kc.slice(1)],src=isT?kit():detail(q),t=src&&(isT?src.tpl.find(y=>y.k===kc.slice(1)):src);return t?(isT?`<p>${tick(t.note)}</p>`:`<p>This is the full solution of <a href="#p-${q.s}">${esc(q.t)}</a>.</p>`)+showCode(t):waits(isT?'data/kit.json':'data/s'+q.st+'.json')}};
     body=`<div class="txt">${quiz(b.md,slot)}${b.src?`<p class="mute">Read the original: ${b.src.map(([t,u,y])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${y?` (${esc(y)})`:''}`).join(', ')}.${id.startsWith('t_')?' Numbers and technologies are as described in these sources at the time. Sources without a year may have changed since.':''}${b.ck?` The main facts on this page were checked against published sources on ${fmt(noon(b.ck),{day:'numeric',month:'long',year:'numeric'})}.`:''}</p>`:''}</div>`;
   }
-  const g=(b?.g||[]),tags=x.l||g.length?`<p class="tags">${x.l?`<span class="d${{m:'E',s:'M',a:'H'}[x.l]}">${LVN[x.l]}</span>`:''}${g.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:'';
+  const g=(b?.g||[]),tags=x.l||g.length?`<p class="tags">${prTag(x)}${x.l?`<span class="d${{m:'E',s:'M',a:'H'}[x.l]}">${LVN[x.l]}</span>`:''}${g.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:'';
   return frame({x,where:group(x),whereH:back(x),t:x.n,key:x.k,tags,body,prev:nb(x,-1),next:nb(x,1)});
 }
 /* famous lists and companies: reachable from search, never in the way */
@@ -397,11 +400,12 @@ function vProblem(s){
       +sec('Common mistakes',text(T.T))
       +(T.F?sec('An input that breaks a tempting shortcut',text(T.F)):'')
       +(T.C?sec('Compare it with its neighbours',text(T.C)):'')
+      +(T.N?sec('What the interviewer asks next',text(T.N)):'')
       +`<section class="txt meet"><h2>Remember this</h2>${text(T.R)}</section>`
       +(p.v?.length?sec('Similar problems to practise',`<ul>${p.v.map(v=>`<li><a href="${by[v[0]]?'#p-'+v[0]:`https://leetcode.com/problems/${v[0]}/`}"${by[v[0]]?'':' target="_blank" rel="noopener"'}>${esc(v[2])}</a>${DN3[v[3]]?` (${DN3[v[3]].toLowerCase()})`:''}. ${tick(v[4])}</li>`).join('')}</ul>`):'')
       +`<section class="v lab" id="try"><h2>Now write it yourself</h2><p>Close your eyes, say the steps, then write the code from memory. ${e.tests.length} tests check it.</p><div class="row jh">${langPick()}<p class="sm" id="jcan">${lang==='cpp'?'<b>C++ does not run on this page.</b> “Run the tests” opens Compiler Explorer, a free online compiler, with the tests added. Your code is sent there.':`<b>${LN[lang]} runs right here</b>, in your browser. Nothing is sent anywhere.`}</p></div><textarea id="jd" aria-describedby="jcan" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your code" rows="${Math.max(9,lines(code)+2)}">${esc(code)}</textarea><div class="row">${lang==='cpp'?'<a class="btn" id="ce" target="_blank" rel="noopener" href="https://godbolt.org">Run the tests</a><button class="tx" data-cppcopy>Copy with tests</button>':'<button class="btn" data-judge>Run the tests</button>'}<button class="tx" data-jreset>Start over</button></div><p id="js" class="vh" role="status"></p><div id="jo"></div><p class="mute sm"><a href="https://leetcode.com/problems/${p.s}/" target="_blank" rel="noopener">The original on LeetCode</a></p></section>`;
   }
-  return frame({x,where:x&&group(x),whereH:back(x),t:p.t,key:s,tags:`<p class="tags"><span class="d${p.d}">${DN3[p.d]}</span>${(p.g||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`,body,prev:nb(x,-1),next:nb(x,1)});
+  return frame({x,where:x&&group(x),whereH:back(x),t:p.t,key:s,tags:`<p class="tags">${prTag(p)}<span class="d${p.d}">${DN3[p.d]}</span>${(p.g||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</p>`,body,prev:nb(x,-1),next:nb(x,1)});
 }
 const spec=p=>got['data/t'+p.st+'.json']?.[p.s];
 /* one large input after the normal tests: is it still right, and fast enough? */
@@ -467,8 +471,8 @@ function vToolkit(){
 function vQuality(){
   const n=STEPS.filter(x=>!x.puzzle).length,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<section class="v"><h1>How this site is checked</h1><p class="lead">A long list of topics proves nothing. This page says what was checked, how, and what was not.</p></section>
-  <section class="txt"><h2>What every page aims for</h2>${li(['One question that you can answer afterwards. It stands at the top.','A calculation, a table or code, and not only descriptions.','At least one way in which it goes wrong.','Interview questions whose answers stay hidden until you have tried.','A source to read on.'])}<p>Before each release, a program checks what can be counted: length, questions, sources, links, tests. If something is missing, a link leads nowhere or a stored solution fails its tests, the new version is not published.</p>
-  <h2>Code</h2>${li(['Every stored JavaScript solution runs through all tests before each release.','169 of 172 problems have a large input. The site compares your result with its best solution, in JavaScript and Python. 78 of them also have a random input.','For searches in sorted lists, it also counts how many values your code reads.','Where an example with numbers breaks a shortcut, the right answer was calculated by running the code.'])}
+  <section class="txt"><h2>What every page aims for</h2>${li(['One question that you can answer afterwards. It stands at the top.','A calculation, a table or code, and not only descriptions.','At least one way in which it goes wrong.','Interview questions whose answers stay hidden until you have tried.','A source to read on.','A mark that says how important it is: Core, Useful or Deep dive.'])}<p>Before each release, a program checks what can be counted: length, questions, sources, links, tests. If something is missing, a link leads nowhere or a stored solution fails its tests, the new version is not published.</p>
+  <h2>Code</h2>${li(['Every stored JavaScript solution runs through all tests before each release.','233 of 254 problems have a large input. The site compares your result with its best solution, in JavaScript and Python. 78 of them also have a random input.','For searches in sorted lists, it also counts how many values your code reads.','Every SQL problem has two data sets, and a typical wrong query was run to make sure that it fails.','The JavaScript problems run with a clock of their own, so a test of 300 milliseconds takes no time and gives the same result each time.','Where an example with numbers breaks a shortcut, the right answer was calculated by running the code.'])}
   <h2>Facts</h2>${li(['The main facts of twelve company case studies were checked against published sources, two of them against the full text and ten against excerpts. The page says so, with the date.','About 30 technical defaults, such as limits and time-outs, were compared with the documentation or source code of the project.','Numbers marked as an example are only that. They show the way of calculating.','<b>Not checked</b>: most other pages were written from general knowledge. The source at the end is for reading on and was not compared sentence by sentence. No outside expert has reviewed the site.'])}
   <h2>Is something missing?</h2><p>The topics were compared with a public list that others maintain, <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>: about 1,070 of 1,517 topics appear here by name, in eleven areas. This is a comparison of names and says nothing about depth. Most of what is missing is names of products. They change every year, and the ideas behind them are here. The aim is not more than ${n} lessons and ${P.length} problems. A new page should only be added if it closes a gap.</p>
   <h2>What this site cannot do</h2>${li(['It cannot listen to you. For system design, practise aloud with a person, at least five times.','It cannot tell you whether you are ready. Solving a problem that you have never seen, within the time, is the better test.'])}
@@ -483,7 +487,7 @@ function vAbout(){
 }
 
 /* search everything */
-const pal=$('#pal'),pq=$('#pq'),PAGES=[['Start','#today'],['DSA','#dsa'],['System design','#sys'],['AI engineering','#ai'],['Forward deployed engineer','#fde'],['Tracker and plan','#plan'],['Everything at a glance','#all'],['Settings and reset','#me'],['Library','#library'],['How things work','#learn'],['Toolkit','#toolkit'],['Which pattern is it?','#toolkit'],['How the core problems were chosen','#about'],['How the library was made','#about-library']];let pick=0,hits=[];
+const pal=$('#pal'),pq=$('#pq'),PAGES=[['Start','#today'],['DSA','#dsa'],['System design','#sys'],['AI engineering','#ai'],['Forward deployed engineer','#fde'],['Behavioural','#beh'],['Tracker and plan','#plan'],['Practice','#practice'],['Goal paths','#paths'],['Mock interviews','#mocks'],['Module tests','#tests'],['SQL problems','#sql'],['JavaScript coding','#jscode'],['Estimation drills','#r-est'],['Behavioural questions','#r-beh'],['API design drills','#r-api'],['Schema design drills','#r-schema'],['Everything at a glance','#all'],['Settings and reset','#me'],['Library','#library'],['How things work','#learn'],['Toolkit','#toolkit'],['Which pattern is it?','#toolkit'],['How the core problems were chosen','#about'],['How the library was made','#about-library']];let pick=0,hits=[];
 function find_(){
   const q=pq.value.trim().toLowerCase(),R=[],put=(t,h,k,key=t,b=0)=>{const s=key.toLowerCase(),i=s.indexOf(q);if(i<0)return;R.push([(i===0?0:/[ .]/.test(s[i-1]||'')?1:2)+b,t,h,k])};
   if(!q){for(const [t,h] of PAGES.slice(1,6))R.push([0,t,h,'Page']);const n=nextStep();if(n)R.unshift([0,n.n,'#'+n.h,'Next'])}
@@ -523,14 +527,16 @@ function moved(){ // returns where to scroll
 const go=n=>{if(!H[at+n])return;H[at][1]=leftY=scrollY;at+=n;jump=true;if(location.hash===H[at][0]){jump=false;draw()}else location.hash=H[at][0]||'#today'};
 
 /* routing and events */
-const V={today:vToday,dsa:vDsa,sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),all:vAll,me:vMe,plan:vTracker,library:()=>needLib()?vLib():hold(),learn:vLearn,toolkit:vToolkit,about:vAbout,quality:vQuality,'about-library':()=>needLib()?vAboutLib():hold()},OLD={home:'today',days:'sys',problems:'dsa',tracker:'plan',recognise:'toolkit',refresher:'toolkit',templates:'toolkit',drill:'today',language:'me'};
+const V={today:vToday,dsa:()=>vDsa(),sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),beh:()=>vArea('beh'),all:vAll,me:vMe,plan:vTracker,practice:()=>vPractice(),paths:()=>vPaths(),tests:()=>vTests(),mocks:()=>vMocks(),sql:()=>vSql(),jscode:()=>vDsa(11),library:()=>needLib()?vLib():hold(),learn:vLearn,toolkit:vToolkit,about:vAbout,quality:vQuality,'about-library':()=>needLib()?vAboutLib():hold()},OLD={home:'today',days:'sys',problems:'dsa',tracker:'plan',recognise:'toolkit',refresher:'toolkit',templates:'toolkit',drill:'today',language:'me'};
 const hold=()=>`<section class="v"><h1>Library</h1>${waits('lib')}</section>`;
-const PRE={p:vProblem,h:vPage,c:vConcept,l:r=>needLib()?vItem(lcBy[r]):hold(),f:vList,x:r=>needLib()?vItem(csBy[r]):hold(),k:r=>needLib()?vLike(r):hold()};
-const view=()=>{const h=OLD[location.hash.slice(1)]||location.hash.slice(1);return /^[pclxkfh]-/.test(h)||V[h]?h:'today'};
+const PRE={g:k=>vPath(k),e:k=>vExam(k),i:k=>vMock(k),r:k=>vDrill(k),q:k=>vSqlQ(k),p:vProblem,h:vPage,c:vConcept,l:r=>needLib()?vItem(lcBy[r]):hold(),f:vList,x:r=>needLib()?vItem(csBy[r]):hold(),k:r=>needLib()?vLike(r):hold()};
+const view=()=>{const h=OLD[location.hash.slice(1)]||location.hash.slice(1);return /^[pclxkfhgeirq]-/.test(h)||V[h]?h:'today'};
 /* the heading gets the focus, so that the keyboard and a screen reader begin at the right place */
 const land=h=>{if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 let last='',lastY=0;addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
+/* some problems exist only in JavaScript. Their pages use it, whatever the reader has chosen */
 function draw(keep,y=0){
+  const only=view().startsWith('p-')&&by[view().slice(2)]?.only;if(only&&keepL===null){keepL=lang;lang='js'}else if(!only&&keepL!==null){lang=keepL;keepL=null}
   const v=view(),same=v===last,here=scrollY,f=document.activeElement?.id,first=!last,onH=document.activeElement?.matches('#view h1');copies.length=0;
   if(!same&&/^[lx]-/.test(v)&&typeof ver!=='undefined')ver=-1;
   $('#view').innerHTML=v[1]==='-'?PRE[v[0]](v.slice(2)):V[v]();linkCE();
