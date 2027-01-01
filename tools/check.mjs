@@ -25,6 +25,10 @@ for(const {id,part} of lessons){
 }
 need(read('index.html').includes(`${lessons.length} pages`),'index.html',`does not say ${lessons.length} pages`);
 
+/* addresses: readable, unique, and served */
+const names=new Map();for(const p of G.book)for(const e of p[3]){need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e[6]||''),'lesson '+e[0],'has no readable address');need(!names.has(e[6]),'lesson '+e[0],'has the same address as '+names.get(e[6]));names.set(e[6],e[0])}
+need(/from = "\/\*"[\s\S]*status = 200/.test(fs.readFileSync(path.join(root,'netlify.toml'),'utf8')),'netlify.toml','does not serve the page addresses');
+
 /* structure: order, importance, level, and what each group of problems needs */
 const row=new Map(G.book.flatMap(p=>p[3]).map(e=>[e[0],e])),order=[G.levels.flatMap(l=>l[1]),G.days.flatMap(d=>d[2])],inOrder=new Map(order.flatMap((s,k)=>s.map((c,i)=>[c,[k,i]])));
 for(const [id,e] of row){

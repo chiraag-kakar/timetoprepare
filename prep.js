@@ -67,7 +67,7 @@ function vSqlQ(s){
   <nav class="pn" aria-label="Neighbouring pages">${pv?`<a href="#q-${pv.s}"><small>Before</small>${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a href="#q-${nx.s}"><small>Next</small>${esc(nx.t)}</a>`:''}</nav></article>`;
 }
 let sqlW=null;
-const sqlRun=d=>new Promise(done=>{sqlW?.terminate();const w=sqlW=new Worker('sqlw.js');let t=setTimeout(()=>end({fatal:'The SQL engine did not start. Check your connection.'}),30000);const end=x=>{clearTimeout(t);w.terminate();done(x)};w.onmessage=e=>{if(e.data.ready){clearTimeout(t);t=setTimeout(()=>end({fatal:'Stopped after 5 seconds. Does a recursive part never end, or is a join condition missing?'}),5000)}else end(e.data)};w.onerror=e=>end({fatal:e.message||'The SQL engine did not start.'});w.postMessage(d)});
+const sqlRun=d=>new Promise(done=>{sqlW?.terminate();const w=sqlW=new Worker('/sqlw.js');let t=setTimeout(()=>end({fatal:'The SQL engine did not start. Check your connection.'}),30000);const end=x=>{clearTimeout(t);w.terminate();done(x)};w.onmessage=e=>{if(e.data.ready){clearTimeout(t);t=setTimeout(()=>end({fatal:'Stopped after 5 seconds. Does a recursive part never end, or is a join condition missing?'}),5000)}else end(e.data)};w.onerror=e=>end({fatal:e.message||'The SQL engine did not start.'});w.postMessage(d)});
 const cellOf=v=>typeof v==='number'?String(Math.round(v*1e4)/1e4):v===null?'\u0000':String(v),sameRows=(a,b,ord)=>{const f=r=>{const x=r.rows.map(w=>w.map(cellOf).join('\u0001'));return ord?x:x.sort()};const x=f(a),y=f(b);return x.length===y.length&&x.every((v,i)=>v===y[i])};
 async function sqlCheck(s){
   const S=got['data/sql.json'],z=S.q.find(x=>x.s===s),D=S.sets[z.set],o=$('#so'),code=$('#sq').value.trim();if(!code){o.innerHTML='<p>Write a query first.</p>';return}

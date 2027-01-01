@@ -12,3 +12,10 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Every page has its own address, such as /problems/two-sum. There is only one
+# document behind them: real files are served as they are, all other addresses get index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

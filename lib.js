@@ -62,7 +62,7 @@ function vAboutLib(){
   <section class="two"><div class="v"><h2>The solutions</h2><table><tbody><tr><td>LeetCode, with code</td><td style="text-align:right"><b>${num(LC.length-nc)}</b></td></tr><tr><td>LeetCode, idea only</td><td style="text-align:right"><b>${nc}</b></td></tr><tr><td>CSES, code from open libraries</td><td style="text-align:right"><b>${l}</b></td></tr><tr><td>CSES, code by me, not tested yet</td><td style="text-align:right"><b>${m}</b></td></tr><tr><td>CSES, idea only</td><td style="text-align:right"><b>${CS.length-l-m}</b></td></tr></tbody></table><p>I have not run the library code. Submit it to be sure.</p></div>
   <div class="v"><h2>Thanks to</h2><p>${a(SRC.d[1],SRC.d[0])}, ${a('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}. JavaScript was made from its TypeScript by removing the types; that code stays under the same licence.</p><p>${a(SRC.w[1],SRC.w[0])}, MIT. ${a('https://github.com/zerotrac/leetcode_problem_rating','zerotrac ratings')}, MIT.</p><p>${a(SRC.a[1],SRC.a[0])}, public domain. ${a(SRC.z[1],SRC.z[0])}, Apache 2.0. ${a(SRC.e[1],SRC.e[0])}, MIT.</p><h3>Full licence texts</h3><pre id="lic" tabindex="0">${lic()}</pre></div></section>`;
 }
-const lic=()=>{if(got.lic)return esc(got.lic);fetch('lc/licenses.txt').then(r=>r.text()).then(t=>{got.lic=t;if($('#lic'))$('#lic').textContent=t},()=>{if($('#lic'))$('#lic').textContent='Did not load.'});return 'Loading…'};
+const lic=()=>{if(got.lic)return esc(got.lic);fetch('/lc/licenses.txt').then(r=>r.text()).then(t=>{got.lic=t;if($('#lic'))$('#lic').textContent=t},()=>{if($('#lic'))$('#lic').textContent='Did not load.'});return 'Loading…'};
 function libClick(d){
   if(d.path){B.o=d.path;ls.set('path',d.path);draw(true)}
   else if(d.ver){ver=+d.ver;draw(true)}

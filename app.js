@@ -24,7 +24,7 @@ const st=k=>prog[k]?.s||0,cov=k=>st(k)===3,cday=k=>cov(k)?prog[k].c||prog[k].l||
 
 /* loading: small files, each fetched once, only when a page needs it */
 const files={},failed=new Set();
-const getJ=f=>files[f]??=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete files[f];failed.add(f);throw e});
+const getJ=f=>files[f]??=fetch('/'+f).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete files[f];failed.add(f);throw e});
 const got={},need=(f,use)=>{ // returns the data if it is here; otherwise loads it and draws the page again
   if(got[f])return got[f];
   getJ(f).then(x=>{if(!got[f]){got[f]=use?use(x)||x:x;draw(true)}},()=>draw(true));return null;
@@ -32,7 +32,7 @@ const got={},need=(f,use)=>{ // returns the data if it is here; otherwise loads 
 const waits=f=>failed.has(f)?`<p>This part did not load. <button class="tx" data-retry>Try again</button></p>`:'<div class="v" aria-busy="true"><div class="sk" style="height:24px;width:70%"></div><div class="sk" style="height:170px"></div></div>';
 const detail=p=>{if(p.bo)return p;need('data/s'+p.st+'.json',x=>{for(const q of P)if(x[q.s])Object.assign(q,x[q.s])});return p.bo?p:null};
 const warmUp=f=>getJ(f).catch(()=>{});
-const scripts={},script=f=>scripts[f]??=new Promise((ok,no)=>{const e=document.createElement('script');e.src=f;e.onload=ok;e.onerror=()=>{delete scripts[f];e.remove();no()};document.body.append(e)});
+const scripts={},script=f=>scripts[f]??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='/'+f;e.onload=ok;e.onerror=()=>{delete scripts[f];e.remove();no()};document.body.append(e)});
 
 /* saving: in this browser at once, and in the viewer's private store when signed in */
 const queue={};
@@ -192,14 +192,12 @@ const HERO=`<svg viewBox="0 0 520 250" role="img" aria-label="A desk with a cloc
 const weekStrip=()=>{const {day,week}=totals(),n=s=>Object.keys(prog).filter(k=>st(k)===s&&nameOf(k)).length;return `<p>You covered <b>${day}</b> today and <b>${week}</b> this week. ${n(2)?`<b>${n(2)}</b> ${n(2)===1?'page needs':'pages need'} revision.`:'Nothing is waiting for revision.'}</p>`};
 function vToday(){
   const g=goOn(),began=recent.length||Object.keys(prog).length;
-  return `<section class="v home"><div class="hh"><div class="v"><h1>Time to prepare</h1><p class="lead">${began?'Welcome back.':'Prepare for senior engineering interviews, one page at a time.'}</p></div><div class="hero">${HERO}</div></div>
-  ${g?`<a class="go" href="#${g.h}"${g.again?` data-resume="${g.y||0}"`:''}><small>${g.again?'Continue where you left off':began?'Next for you':'Begin here'}</small><b>${esc(g.n)}</b><span>${g.s?`${esc(group(g.s))} · ${mins(g.s)} min`:'Library'}</span></a>`:'<p class="go">You have covered everything here.</p>'}</section>
-  <section class="v"><h2>Choose an area</h2><div class="two2">${AREAS.map(([k,t,x])=>{const a=inArea(k);return `<a class="area" href="#${k}"><b>${t}</b><small>${x}</small>${meter('door-'+k,a.map(z=>z.k),1)}</a>`}).join('')}</div>
-  <p class="mute sm">Code is shown in ${LN[lang]}. You can change it on every piece of code, or in the <a href="#me">settings</a>.</p></section>
-  <section class="v"><h2>Have an interview soon?</h2><div class="two2"><a class="area" href="#paths"><b>Follow a goal path</b><small>Five plans with hours: coding refresh, mid level, senior back end, AI engineer, front end</small></a><a class="area" href="#practice"><b>Practise</b><small>Mock interviews, module tests, SQL, JavaScript, estimation and behavioural questions</small></a></div></section>
-  <section class="v"><h2>Your week</h2>${weekStrip()}<p class="row"><a class="tx" href="#plan">Open the tracker</a><a class="tx" href="#all">Find a page</a><a class="tx" href="#library">Library</a><a class="tx" href="#quality">How this site is checked</a></p><div class="hcal">${calendar(month||=today().slice(0,7))}</div></section>`;
+  return `<section class="home"><div class="hh"><div><h1>Time to prepare</h1><p class="lead">${began?'Welcome back.':'For mid-level, senior and staff engineering interviews.'}</p></div><div class="hero">${HERO}</div></div>
+  ${g?`<a class="go" href="#${g.h}"${g.again?` data-resume="${g.y||0}"`:''}><small>${g.again?'Continue where you left off':began?'Next for you':'Begin here'}</small><b>${esc(g.n)}</b><span>${g.s?`${esc(group(g.s))} · ${mins(g.s)} min`:'Library'}</span></a>`:'<p class="go">You have covered everything here.</p>'}
+  <nav class="tiles" aria-label="Areas">${[...AREAS.map(([k,t])=>{const a=inArea(k).map(z=>z.k);return [k,k==='fde'?'Forward deployed':t,`${a.filter(cov).length} of ${a.length} covered`]}),['practice','Practice','SQL, drills, mocks']].map(([k,t,x])=>`<a class="area" href="#${k}"><b>${t}</b><small>${x}</small></a>`).join('')}</nav>
+  <div class="hf">${weekStrip()}<p class="row"><a class="tx" href="#paths">Choose a goal path</a><a class="tx" href="#all">Find a page</a><a class="tx" href="#library">Library</a><a class="tx" href="#me">Settings</a><a class="tx" href="#quality">How it is checked</a></p></div></section>`;
 }
-const jumps=a=>`<div class="chs jp">${a.map(([id,t])=>`<button data-jump="${id}">${esc(t)}</button>`).join('')}</div>`;
+const jumps=()=>'';
 const module=(m,lvl='h2')=>`<section class="mod" id="m-${m.id}"><div class="mh"><${lvl}>${esc(m.t)}</${lvl}>${meter('mod-'+m.id,m.a.map(z=>z.k))}</div>${m.x?`<p class="mute">${esc(m.x)}</p>`:''}${m.tr==='dsa'&&G.groups[+m.id.slice(3)].length>1?G.groups[+m.id.slice(3)].map(([t],i)=>`<h3 class="gr">${esc(t)}</h3><div>${m.a.filter(z=>z.sg===i).map(line).join('')}</div>`).join(''):`<div>${m.a.map(line).join('')}</div>`}</section>`;
 function vDsa(only){
   if(only>=0){const m=MODS().find(x=>x.id==='dsa'+only);return `<section class="v"><p class="mute"><a href="#practice">Practice</a></p><h1>${esc(G.stages[only][0])}</h1><p class="lead">${esc(G.stages[only][1])} The tests run here, in your browser.</p></section>${module(m)}`}
@@ -267,7 +265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,h=b.closest('[data-mk]');
   if('set' in d&&h){mark(h.dataset.mk,+d.set,h.dataset.h?{n:h.dataset.n,h:h.dataset.h}:{});return}
   if(d.month){const f=d.month,inV=b.closest('#view'),x=noon((month||today().slice(0,7))+'-15');x.setUTCMonth(x.getUTCMonth()+ +f);month=iso(x).slice(0,7);side();if(view()==='plan')draw(true);$(`${inV?'#view':'#sidecal'} [data-month="${f}"]`)?.focus({preventScroll:true});return}
-  if(d.goto){jumpTo='m-'+d.goto;location.hash=back(MODS().find(m=>m.id===d.goto).a[0]);return}
+  if(d.goto){jumpTo='m-'+d.goto;visit(back(MODS().find(m=>m.id===d.goto).a[0]).slice(1));return}
   if(d.hours){plans={...plans,week:{h:Math.min(40,Math.max(1,budget()+ +d.hours))}};ls.set('plans',plans);pushCfg();draw(true);$(`[data-hours="${d.hours}"]`)?.focus({preventScroll:true});return}
   if(!d.of)return;const tr=d.of,p=myPlan(tr);
   if('lv' in d){const i=+d.lv;keepPlan(tr,{lv:p.lv.includes(i)?p.lv.filter(x=>x!==i):[...p.lv,i].sort((a,b)=>a-b)});$(`[data-of="${tr}"][data-lv="${i}"]`)?.focus({preventScroll:true})}
@@ -327,7 +325,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset?.f;if(!k)return;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('jump' in d){const e=document.getElementById('m-'+d.jump)||document.getElementById(d.jump);b.closest('details')?.removeAttribute('open');e?.scrollIntoView({behavior:'instant'});land(e?.matches('h1,h2,h3')?e:e&&$('h1,h2,h3',e))}
   else if('clearf' in d){seen_={...NOF};keepF();draw(true);$('#af')?.focus({preventScroll:true})}
-  else if('tofilter' in d){seen_={...NOF,ar:d.tofilter};keepF();location.hash='#all'}
+  else if('tofilter' in d){seen_={...NOF,ar:d.tofilter};keepF();visit('all')}
   else if('tz' in d){setTZ(d.tz);ls.set('tz',tz);month='';side();clock();draw(true);$(`[data-tz="${tz}"]`)?.focus({preventScroll:true})}
   else if('ask' in d){ask_=d.ask;draw(true)}else if('wipe' in d)wipe(d.wipe);else if('undo' in d)undoWipe()});
 
@@ -340,7 +338,7 @@ const sec=(t,h)=>h?`<section class="txt"><h2>${t}</h2>${h}</section>`:'';
 const pageLink=i=>{const x=stepOf['h-'+i];return `<a href="#${x.h}">${esc(x.n)}</a>`};
 const goal=x=>{if(!x)return '';const [m,o,pre]=metaOf(x),g=x.puzzle?by[x.k].w:o;return `<div class="goal"><p><b>${x.puzzle?'What you learn':'After this page you can answer'}:</b> ${tick(g)}</p>${pre.length?`<p><b>Read first:</b> ${pre.map(pageLink).join(', ')}</p>`:''}<p class="mute sm">About ${hm(m)}${x.puzzle?', with writing the code yourself':''}.</p></div>`};
 const related=x=>{const L=x&&metaOf(x)[3]||[];return L.length?`<section class="txt"><h2>Related pages</h2><ul>${L.map(i=>`<li>${pageLink(i)}: ${tick(metaOf(stepOf['h-'+i])[1])}</li>`).join('')}</ul></section>`:''};
-const frame=o=>`<article class="story"><header class="v">${o.where?`<p class="mute">${o.whereH?`<a href="${o.whereH}">${esc(o.where)}</a>`:esc(o.where)}</p>`:''}<h1>${esc(o.t)}</h1>${o.tags||''}${goal(o.x)}${panel(o.key,o.t,o.n)}<details class="otp" hidden><summary>On this page</summary><nav aria-label="On this page"></nav></details></header>${o.body}${related(o.x)}<footer class="v"><p class="mute sm"><a href="https://github.com/chiraag-kakar/timetoprepare/issues/new?title=${encodeURIComponent('Mistake on: '+o.t)}" target="_blank" rel="noopener">Report a mistake on this page</a> · <a href="#quality">How this site is checked</a></p>${panel(o.key,o.t,o.n)}<nav class="pn" aria-label="Neighbouring pages">${o.prev?`<a href="#${o.prev[0]}"><small>Before</small>${esc(o.prev[1])}</a>`:'<span></span>'}${o.next?`<a href="#${o.next[0]}"><small>Next</small>${esc(o.next[1])}</a>`:''}</nav></footer></article>`;
+const frame=o=>`<article class="story"><header class="v">${o.where?`<p class="mute">${o.whereH?`<a href="${o.whereH}">${esc(o.where)}</a>`:esc(o.where)}</p>`:''}<h1>${esc(o.t)}</h1>${o.tags||''}${goal(o.x)}${panel(o.key,o.t,o.n)}</header>${o.body}${related(o.x)}<footer class="v"><p class="mute sm"><a href="https://github.com/chiraag-kakar/timetoprepare/issues/new?title=${encodeURIComponent('Mistake on: '+o.t)}" target="_blank" rel="noopener">Report a mistake on this page</a> · <a href="#quality">How this site is checked</a></p>${panel(o.key,o.t,o.n)}<nav class="pn" aria-label="Neighbouring pages">${o.prev?`<a href="#${o.prev[0]}"><small>Before</small>${esc(o.prev[1])}</a>`:'<span></span>'}${o.next?`<a href="#${o.next[0]}"><small>Next</small>${esc(o.next[1])}</a>`:''}</nav></footer></article>`;
 const nb=(x,d)=>{const y=x&&STEPS[x.i+d];return y&&y.tr===x.tr?[y.h,y.n]:null},back=x=>x&&'#'+areaOf(x);
 
 /* interview questions: first answer yourself, then open the answer */
@@ -511,11 +509,11 @@ const isLib=()=>/^(library|[lxk]-|about-l)/.test(view());let libHere=false;
 const needLib=then=>{script('lib.js').then(()=>loadLib()).then(()=>{if(!libHere){libHere=true;if(isLib())draw(true)}then?.()},()=>{if(!failed.has('lib')){failed.add('lib');if(isLib())draw(true)}});return typeof LX!=='undefined'&&LX};
 
 /* own history, so that the buttons know when there is nowhere to go */
-let H=[],at=-1,jump=false,leftY=0;try{const x=JSON.parse(sessionStorage.getItem('dsa-h'));if(x&&x.H[x.at]?.[0]===location.hash)({H,at}=x)}catch{}
-const keepH=()=>{try{sessionStorage.setItem('dsa-h',JSON.stringify({H:H.slice(-60),at:at-Math.max(0,H.length-60)}))}catch{}};
+let H=[],at=-1,jump=false,leftY=0;try{const x=JSON.parse(sessionStorage.getItem('dsa-h2'));if(x&&x.H[x.at]?.[0]===location.pathname)({H,at}=x)}catch{}
+const keepH=()=>{try{sessionStorage.setItem('dsa-h2',JSON.stringify({H:H.slice(-60),at:at-Math.max(0,H.length-60)}))}catch{}};
 const marks=()=>{$('#bk').disabled=at<1;$('#fw').disabled=at>=H.length-1};
 function moved(){ // returns where to scroll
-  const h=location.hash;let y=0;
+  const h=location.pathname;let y=0;
   leavePage(jump?leftY:lastY);if(H[at]&&!jump)H[at][1]=lastY;
   if(jump){jump=false;y=H[at][1]}
   else if(H[at]?.[0]===h)y=0;
@@ -524,13 +522,16 @@ function moved(){ // returns where to scroll
   else{H=H.slice(0,at+1);H.push([h,0]);at++}
   marks();keepH();return y;
 }
-const go=n=>{if(!H[at+n])return;H[at][1]=leftY=scrollY;at+=n;jump=true;if(location.hash===H[at][0]){jump=false;draw()}else location.hash=H[at][0]||'#today'};
+const go=n=>{if(!H[at+n])return;H[at][1]=leftY=scrollY;at+=n;jump=true;history.pushState(null,'',H[at][0]);draw(false,moved())};
 
 /* routing and events */
-const V={today:vToday,dsa:()=>vDsa(),sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),beh:()=>vArea('beh'),all:vAll,me:vMe,plan:vTracker,practice:()=>vPractice(),paths:()=>vPaths(),tests:()=>vTests(),mocks:()=>vMocks(),sql:()=>vSql(),jscode:()=>vDsa(11),library:()=>needLib()?vLib():hold(),learn:vLearn,toolkit:vToolkit,about:vAbout,quality:vQuality,'about-library':()=>needLib()?vAboutLib():hold()},OLD={home:'today',days:'sys',problems:'dsa',tracker:'plan',recognise:'toolkit',refresher:'toolkit',templates:'toolkit',drill:'today',language:'me'};
+const V={today:vToday,dsa:()=>vDsa(),sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),beh:()=>vArea('beh'),all:vAll,me:vMe,plan:vTracker,practice:()=>vPractice(),paths:()=>vPaths(),tests:()=>vTests(),mocks:()=>vMocks(),sql:()=>vSql(),jscode:()=>vDsa(11),library:()=>needLib()?vLib():hold(),learn:vLearn,toolkit:vToolkit,about:vAbout,quality:vQuality,lost:()=>lost('Page','#today','Start page'),'about-library':()=>needLib()?vAboutLib():hold()};
 const hold=()=>`<section class="v"><h1>Library</h1>${waits('lib')}</section>`;
 const PRE={g:k=>vPath(k),e:k=>vExam(k),i:k=>vMock(k),r:k=>vDrill(k),q:k=>vSqlQ(k),p:vProblem,h:vPage,c:vConcept,l:r=>needLib()?vItem(lcBy[r]):hold(),f:vList,x:r=>needLib()?vItem(csBy[r]):hold(),k:r=>needLib()?vLike(r):hold()};
-const view=()=>{const h=OLD[location.hash.slice(1)]||location.hash.slice(1);return /^[pclxkfhgeirq]-/.test(h)||V[h]?h:'today'};
+let P0='',K0='today';const view=()=>{if(location.pathname!==P0){const k=keyOf(P0=location.pathname);K0=k[1]==='-'||V[k]?k:'lost'}return K0};
+const visit=(k,push=true)=>{const p=pathOf(k)||'/';if(p===location.pathname&&push){scrollTo({top:0});return}if(push)history.pushState(null,'',p);draw(false,moved())};
+/* a click on one of our own links. Everything else (new tab, other sites, downloads) stays with the browser */
+const innerLink=(a,e)=>{if(a?.tagName!=='A'||a.target||a.hasAttribute('download')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.origin!==location.origin)return'';const k=keyOf(a.pathname);return k==='lost'?'':k};
 /* the heading gets the focus, so that the keyboard and a screen reader begin at the right place */
 const land=h=>{if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 let last='',lastY=0;addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
@@ -540,7 +541,7 @@ function draw(keep,y=0){
   const v=view(),same=v===last,here=scrollY,f=document.activeElement?.id,first=!last,onH=document.activeElement?.matches('#view h1');copies.length=0;
   if(!same&&/^[lx]-/.test(v)&&typeof ver!=='undefined')ver=-1;
   $('#view').innerHTML=v[1]==='-'?PRE[v[0]](v.slice(2)):V[v]();linkCE();
-  for(const a of $$('#top nav a'))a.toggleAttribute('data-on',a.hash.slice(1)===v||a.hash===back(stepOf[v]));
+  for(const a of $$('#top nav a'))a.toggleAttribute('data-on',keyOf(a.pathname)===v||'#'+keyOf(a.pathname)===back(stepOf[v]));
   if(!same)document.title=(v==='today'?'':($('#view h1')?.textContent||'Page')+' · ')+'Time to prepare';
   if(!same||!keep)scrollTo(0,y);else if(scrollY!==here)scrollTo(0,here);
   if(jumpTo&&!keep){const e=document.getElementById(jumpTo);jumpTo='';e?.scrollIntoView({behavior:'instant'})}
@@ -548,16 +549,25 @@ function draw(keep,y=0){
   if(resume&&resume.h===v&&!$('#view .sk')){const y=resume.y;resume=null;scrollTo(0,y)}
 }
 /* the headings of a long page: beside the calendar on wide screens, in a fold at the top on small ones */
-function toc(){const v=view(),H=/^[phxl]-/.test(v)?$$('#view .story h2'):[];H.forEach((h,i)=>h.id||=('s'+i));const b=H.map(h=>`<button data-jump="${h.id}">${esc(h.textContent)}</button>`).join(''),d=$('#view .otp');$('#toc').innerHTML=H.length>2?`<p><b>On this page</b></p>${b}`:'';if(d){d.hidden=H.length<3;$('nav',d).innerHTML=b}}
+let spy=null;
+function toc(){
+  const v=view();let H=v==='today'?[]:$$('#view h2,#view .trk .mh h3').filter(h=>!h.closest('.qa,.otp'));if(!H.length&&v!=='today')H=$$('#view .qa>summary');const top=$('#view h1');spy?.disconnect();
+  H.forEach((h,i)=>h.id||=('s'+i));if(top&&!top.id)top.id='top-of-page';
+  const L=H.length||v!=='today'?[[top?.id||'view','Top of the page',''],...H.map(h=>[h.id,h.textContent,h.tagName==='H3'?'in':''])]:[],b=L.map(([id,t,c])=>`<button data-jump="${id}"${c?` class="${c}"`:''}>${esc(t)}</button>`).join('');
+  $('#toc').innerHTML=b?`<p><b>On this page</b></p><div>${b}</div>`:'';$('#view .otp')?.remove();
+  if(b&&top){const d=document.createElement('details'),n=top.nextElementSibling;d.className='otp';d.innerHTML=`<summary>On this page</summary><nav aria-label="On this page">${b}</nav>`;const at=$('#view .story>header')||(n?.matches('.lead')?n:top);at.matches('header')?at.append(d):at.after(d)}
+  /* the part that is being read is marked */
+  if(b&&'IntersectionObserver' in window){const see=()=>{const y=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||110)+40;let now=L[0][0];for(const h of H)if(h.getBoundingClientRect().top<y)now=h.id;if(H.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)now=H.at(-1).id;for(const x of $$('#toc button'))if((x.dataset.jump===now)!==x.hasAttribute('aria-current')){x.toggleAttribute('aria-current',x.dataset.jump===now);if(x.dataset.jump===now){const box=x.parentElement;box.scrollTop=x.offsetTop-box.offsetTop-box.clientHeight/2}}};spy=new IntersectionObserver(see,{rootMargin:'-90px 0px -50% 0px',threshold:[0,1]});H.forEach(h=>spy.observe(h));see()}
+}
 /* fetch what the next click will probably need */
 const idle=f=>(window.requestIdleCallback||(g=>setTimeout(g,400)))(f);
 function ahead(){idle(()=>{const v=view(),x=stepOf[v],z=x?STEPS[x.i+1]:nextStep();if(z)warmUp(z.puzzle?'data/s'+by[z.k].st+'.json':'data/b-'+z.part+'.json');if(/^(library|[lxk]-)/.test(v))needLib(()=>aheadLib())})}
-document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a)return;const h=a.hash.slice(1);if(h.startsWith('p-')&&by[h.slice(2)])warmUp('data/s'+(by[h.slice(2)].st||0)+'.json');else if(stepOf[h])warmUp('data/b-'+stepOf[h].part+'.json');else if(h==='toolkit')warmUp('data/kit.json');else if(h==='library')needLib();else if(typeof aheadLib!=='undefined')aheadLib(h)});
+document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href^="/"]');if(!a)return;const h=keyOf(a.pathname);if(h.startsWith('p-')&&by[h.slice(2)])warmUp('data/s'+(by[h.slice(2)].st||0)+'.json');else if(stepOf[h])warmUp('data/b-'+stepOf[h].part+'.json');else if(h==='toolkit')warmUp('data/kit.json');else if(h==='library')needLib();else if(typeof aheadLib!=='undefined')aheadLib(h)});
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  const k=innerLink(t,e);if(k){e.preventDefault();if(t.closest('#pal')){opener=null;pal.close()}if('resume' in d)resume={h:k,y:+d.resume};visit(k);return}
   if(t.id==='bk')go(-1);else if(t.id==='fw')go(1);else if(t.id==='find')openPal();
-  else if(t.closest('#pal')){opener=null;pal.close();if(t.hash===location.hash)scrollTo(0,0)}
-  else if('resume' in d){resume={h:t.hash.slice(1),y:+d.resume}}
+  else if(t.closest('#pal')){opener=null;pal.close()}
   else if(d.lang){const L=$$(`#view [data-lang="${d.lang}"]`),i=L.indexOf(t),y=t.getBoundingClientRect().top;lang=d.lang;ls.set('lang',lang);draw(true);const b=$$(`#view [data-lang="${lang}"]`)[i];if(b){b.focus({preventScroll:true});scrollBy(0,b.getBoundingClientRect().top-y)}}
   else if('retry' in d){failed.clear();draw(true)}
   else if(d.copy){let [c,h]=copies[+d.copy];try{if(h)c+='\n\n'+(await getJ('data/kit.json')).heap;await navigator.clipboard.writeText(c);t.textContent='Copied'}catch{t.textContent='Select and copy by hand'}setTimeout(()=>t.textContent='Copy',1600)}
@@ -572,12 +582,12 @@ document.addEventListener('input',e=>{if(e.target===pq)find_()});
 async function start(){
   /* after a reload, go back to the place in the page */
   if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pagehide',()=>leavePage(scrollY));
-  if(performance.getEntriesByType?.('navigation')[0]?.type==='reload'){const x=recent.find(x=>'#'+x.h===location.hash);if(x)resume={h:x.h,y:x.y}}
   side();ticking();
-  try{const b=await getJ('data/boot.json');P=b.p;G=b}catch{$('#view').innerHTML='<section class="v"><h1>Time to prepare</h1><p>The problems did not load. Check your connection and reload the page.</p></section>';return}
+  try{const b=await getJ('data/boot.json');P=b.p;G=b;nameRoutes(b);oldAddress();P0='';watchLinks()}catch{$('#view').innerHTML='<section class="v"><h1>Time to prepare</h1><p>The problems did not load. Check your connection and reload the page.</p></section>';return}
   P.forEach(p=>{p.st??=0;p.L??='';by[p.s]=ids[p.id]=p});lay();
   /* a library problem that became a core problem keeps its mark */
   for(const p of P)if(p.nw&&prog['lc-'+p.s]&&!prog[p.s]){const {n,h,...x}=prog['lc-'+p.s];prog[p.s]=x;ls.set('prog',prog)}
-  moved();draw();addEventListener('hashchange',()=>draw(false,moved()));idle(connect);
+  if(performance.getEntriesByType?.('navigation')[0]?.type==='reload'){const x=recent.find(x=>pathOf(x.h)===location.pathname);if(x)resume={h:x.h,y:x.y}}
+  moved();draw();addEventListener('popstate',()=>draw(false,moved()));addEventListener('hashchange',()=>{if(oldAddress())draw(false,moved())});idle(connect);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();

@@ -151,7 +151,7 @@ let runner=null;
 /* gives back {rows:[{i,ok,got,err,ms,say}],fatal,late}; tell(done,total) while it works */
 function judge(lang,code,S,heap,tell=()=>{},lim=lang==='py'?8000:4000){
   runner?.terminate();const py=lang==='py';
-  const w=runner=py?new Worker('py/worker.js'):new Worker(URL.createObjectURL(new Blob([JS_BASE+JS_RUN],{type:'text/javascript'})));
+  const w=runner=py?new Worker('/py/worker.js'):new Worker(URL.createObjectURL(new Blob([JS_BASE+JS_RUN],{type:'text/javascript'})));
   return new Promise(done=>{const rows=[];let at=0,t=0;const n=S.tests.length;
     let many=0;const end=x=>{clearTimeout(t);w.terminate();if(runner===w)runner=null;done({rows,many,...x})},arm=ms=>{clearTimeout(t);t=setTimeout(()=>end({late:at}),ms)};
     w.onmessage=e=>{const d=e.data;if(d.ready)return arm(S.big?lim+2000:8000);if(d.fatal)return end({fatal:d.fatal,say:d.say});if(d.end)return end({});if('many' in d){many=d.many;return}if('at' in d){at=d.at;return arm(lim)}
