@@ -1,4 +1,4 @@
-/* Time to prepare: core app. The library lives in lib.js and loads when needed. */
+/* Time to prepare: core app */
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tick=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>');
 const LN={js:'JavaScript',cpp:'C++',py:'Python'},DN3={E:'Easy',M:'Medium',H:'Hard'};
 /* what a mark means. Older versions stored 1, 2 and 3 as "Not yet", "Almost" and "Yes" */
@@ -180,7 +180,7 @@ addEventListener('resize',room);
 
 /* what was opened last, in this browser only. This is not a mark: it says nothing about progress */
 let recent=ls.get('recent',[]),resume=null;
-const seePage=v=>{if(!/^[phlx]-/.test(v)||!$('#view .story'))return;const k=$('#view [data-kind=panel]')?.dataset.mk;if(!k)return;recent=[{k,h:v,n:$('#view h1').textContent,y:recent.find(x=>x.k===k)?.y||0},...recent.filter(x=>x.k!==k)].slice(0,12);ls.set('recent',recent)};
+const seePage=v=>{if(!/^[ph]-/.test(v)||!$('#view .story'))return;const k=$('#view [data-kind=panel]')?.dataset.mk;if(!k)return;recent=[{k,h:v,n:$('#view h1').textContent,y:recent.find(x=>x.k===k)?.y||0},...recent.filter(x=>x.k!==k)].slice(0,12);ls.set('recent',recent)};
 const leavePage=y=>{const x=recent.find(x=>x.h===last);if(x){x.y=Math.round(y);ls.set('recent',recent)}};
 function goOn(){ // the page that was left, or the one after it if it is covered
   for(const x of recent){if(!cov(x.k))return {h:x.h,n:x.n,y:x.y,s:byKey[x.k],again:1};const s=byKey[x.k],z=s&&STEPS.slice(s.i+1).find(z=>z.tr===s.tr&&!cov(z.k));if(z)return {h:z.h,n:z.n,s:z}}
@@ -193,9 +193,9 @@ const weekStrip=()=>{const {day,week}=totals(),n=s=>Object.keys(prog).filter(k=>
 function vToday(){
   const g=goOn(),began=recent.length||Object.keys(prog).length;
   return `<section class="home"><div class="hh"><div><h1>Time to prepare</h1><p class="lead">${began?'Welcome back.':'For mid-level, senior and staff engineering interviews.'}</p></div><div class="hero">${HERO}</div></div>
-  ${g?`<a class="go" href="#${g.h}"${g.again?` data-resume="${g.y||0}"`:''}><small>${g.again?'Continue where you left off':began?'Next for you':'Begin here'}</small><b>${esc(g.n)}</b><span>${g.s?`${esc(group(g.s))} · ${mins(g.s)} min`:'Library'}</span></a>`:'<p class="go">You have covered everything here.</p>'}
+  ${g?`<a class="go" href="#${g.h}"${g.again?` data-resume="${g.y||0}"`:''}><small>${g.again?'Continue where you left off':began?'Next for you':'Begin here'}</small><b>${esc(g.n)}</b><span>${g.s?`${esc(group(g.s))} · ${mins(g.s)} min`:''}</span></a>`:'<p class="go">You have covered everything here.</p>'}
   <nav class="tiles" aria-label="Areas">${[...AREAS.map(([k,t])=>{const a=inArea(k).map(z=>z.k);return [k,k==='fde'?'Forward deployed':t,`${a.filter(cov).length} of ${a.length} covered`]}),['practice','Practice','SQL, drills, mocks']].map(([k,t,x])=>`<a class="area" href="#${k}"><b>${t}</b><small>${x}</small></a>`).join('')}</nav>
-  <div class="hf">${weekStrip()}<p class="row"><a class="tx" href="#paths">Choose a goal path</a><a class="tx" href="#all">Find a page</a><a class="tx" href="#library">Library</a><a class="tx" href="#me">Settings</a><a class="tx" href="#quality">How it is checked</a></p></div></section>`;
+  <div class="hf">${weekStrip()}<p class="row"><a class="tx" href="#paths">Choose a goal path</a><a class="tx" href="#all">Find a page</a><a class="tx" href="#me">Settings</a><a class="tx" href="#quality">How it is checked</a></p></div></section>`;
 }
 const jumps=()=>'';
 const module=(m,lvl='h2')=>`<section class="mod" id="m-${m.id}"><div class="mh"><${lvl}>${esc(m.t)}</${lvl}>${meter('mod-'+m.id,m.a.map(z=>z.k))}</div>${m.x?`<p class="mute">${esc(m.x)}</p>`:''}${m.tr==='dsa'&&G.groups[+m.id.slice(3)].length>1?G.groups[+m.id.slice(3)].map(([t],i)=>`<h3 class="gr">${esc(t)}</h3><div>${m.a.filter(z=>z.sg===i).map(line).join('')}</div>`).join(''):`<div>${m.a.map(line).join('')}</div>`}</section>`;
@@ -203,7 +203,7 @@ function vDsa(only){
   if(only>=0){const m=MODS().find(x=>x.id==='dsa'+only);return `<section class="v"><p class="mute"><a href="#practice">Practice</a></p><h1>${esc(G.stages[only][0])}</h1><p class="lead">${esc(G.stages[only][1])} The tests run here, in your browser.</p></section>${module(m)}`}
   const M=MODS().filter(m=>m.tr==='dsa'||m.a.length&&areaOf(m.a[0])==='dsa');
   return `<section class="v"><h1>DSA</h1><p class="lead">${P.length} problems and the concepts behind them, from easy to hard, in groups by pattern. Read the concept first, then go down the list. <b>Core</b> is what is asked most. Leave “Deep dive” for the end.</p>${toFilter('dsa')}${jumps(M.map(m=>[m.id,m.t]))}</section>${M.map(m=>module(m)).join('')}
-  <section class="v"><h2>More to practise</h2><ul class="txt"><li><a href="#library">Library</a>: all other LeetCode problems by level, and the whole CSES set. These are short references with the idea and the code, not full lessons.</li><li><a href="#toolkit">Toolkit</a>: which pattern fits which question, code templates and syntax.</li><li><a href="#learn">Data structures and algorithms at a glance</a></li></ul></section>`;
+  <section class="v"><h2>More to practise</h2><ul class="txt"><li><a href="#toolkit">Toolkit</a>: which pattern fits which question, code templates and syntax.</li><li><a href="#practice">Practice</a>: SQL, drills, module tests and mock interviews.</li></ul></section>`;
 }
 const LEAD={sys:'In order, from the basics to architect questions. After the architect level come full stack, AWS, security and data engineering. Every page explains its topic from the start and ends with interview questions and full answers.',ai:'From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system.',fde:'How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement.',beh:'Technical rounds decide whether you can do the work. This one decides at which level, and whether they want to work with you. Read these five pages, then practise with the <a href="#r-beh">fifteen questions</a> and the <a href="#i-behavioural">mock interview</a>.'};
 const toFilter=k=>`<p><button class="tx" data-tofilter="${k}">Filter these pages by topic, level or progress</button></p>`;
@@ -217,8 +217,8 @@ const units=tr=>tr==='dsa'?G.stages.map(([t],i)=>[i,'Level '+(i+1)+': '+t]):G.tr
 const myPlan=tr=>plans[tr]||{lv:tr==='dsa'?[0,1,2,3]:[0,1],n:tr==='dsa'?3:2,per:'day',on:false},inPlan=(tr,p=myPlan(tr))=>STEPS.filter(x=>x.tr===tr&&p.lv.includes(unitOf(x)));
 const keepPlan=(tr,c)=>{plans={...plans,[tr]:{...myPlan(tr),start:today(),...plans[tr],...c,on:true}};ls.set('plans',plans);pushCfg();draw(true)};
 const TN={dsa:'DSA',days:'System design, AI, FDE and behavioural'};
-const nameOf=k=>{const x=byKey[k];return x?[x.n,x.h]:prog[k]?.h?[prog[k].n,prog[k].h]:null};
-const rowOf=k=>{const x=byKey[k];if(x)return line(x);const n=nameOf(k);return n?row_(k,n[1],n[0],'','Library',{n:n[0],h:n[1]}):''};
+const nameOf=k=>{const x=byKey[k];return x?[x.n,x.h]:null}; // marks of pages that no longer exist stay stored, but are not shown
+const rowOf=k=>{const x=byKey[k];if(x)return line(x);return''};
 function planOf(tr){
   const p=myPlan(tr),A=inPlan(tr),L=A.filter(x=>!cov(x.k)),done=A.length-L.length,perDay_=p.per==='day'?p.n:p.n/7,days=L.length?Math.ceil(L.length/perDay_):0,t=today(),{mon}=totals(),got_=A.filter(x=>{const d=cday(x.k);return p.per==='day'?d===t:d>=mon}).length,left=Math.max(0,p.n-got_),end=add(noon(t),Math.max(0,days-1));
   return `<section class="v pl" id="plan-${tr}"><h2>Plan: ${TN[tr]}</h2><p>${!A.length?'Choose at least one part below.':!L.length?'You have covered everything in this plan. Add another part, or revise.':`At <b>${p.n} ${p.per==='day'?'a day':'a week'}</b> you finish on <b>${fmt(end,{day:'numeric',month:'long',year:'numeric'})}</b>. ${done} of ${A.length} covered, ${L.length} left.`}</p>
@@ -243,10 +243,10 @@ function vTracker(){
   const K=Object.keys(prog).filter(k=>!k.startsWith('warm-')&&nameOf(k)),of=s=>K.filter(k=>st(k)===s),{day,week}=totals(),M=MODS(),D={};
   for(const k of of(3)){const d=cday(k);if(d)(D[d]??=[]).push(k)}
   const inMonth=Object.keys(D).filter(d=>d.startsWith(month)).sort().reverse(),blk=(t,a,none)=>`<section class="v"><h2>${t}</h2>${a.length?`<div>${a.map(rowOf).join('')}</div>`:`<p class="mute">${none}</p>`}</section>`;
-  const last_=recent.filter(x=>nameOf(x.k)||x.h).slice(0,5);
+  const last_=recent.filter(x=>byKey[x.k]).slice(0,5);
   return `<section class="v"><h1>Tracker</h1><p class="lead">Nothing here is automatic. Something counts as covered only when you tick it, in a list or on its page.</p><p class="mute sm" id="t-saved">${saved()}</p></section>
   ${blk('Needs revision',of(2),'Nothing is waiting for revision. If you are unsure about a page, mark it “Needs revision”, and it will appear here.')}${vDue()}
-  <section class="v"><h2>Opened last</h2>${last_.length?`<div>${last_.map(x=>byKey[x.k]?line(byKey[x.k]):row_(x.k,x.h,x.n,'','Library',{n:x.n,h:x.h})).join('')}</div>`:'<p class="mute">Pages that you open appear here.</p>'}</section>
+  <section class="v"><h2>Opened last</h2>${last_.length?`<div>${last_.map(x=>line(byKey[x.k])).join('')}</div>`:'<p class="mute">Pages that you open appear here.</p>'}</section>
   ${of(1).length?blk('In progress',of(1),''):''}${weekPlan()}
   <section class="v"><h2>So far</h2><div class="stats"><div><b>${day}</b><span>covered today</span></div><div><b>${week}</b><span>covered this week</span></div><div><b>${of(1).length}</b><span>in progress</span></div><div><b>${of(2).length}</b><span>to revise</span></div></div>
   <div class="tot">${AREAS.map(([k,t])=>`<p><b>${t}</b></p>${meter('all-'+k,inArea(k).map(x=>x.k),1)}`).join('')}</div></section>
@@ -291,7 +291,7 @@ function filters(){
 }
 function vAll(){
   need('data/asks.json');
-  return `<section class="v"><h1>Everything at a glance</h1><p class="lead">Every page here is a <b>full lesson</b>: explained from the start, with examples and questions. The <a href="#library">library</a> has thousands more problems as short <b>references</b>, with the idea and the code only.</p><input type="search" id="af" value="${esc(seen_.q)}" placeholder="Search: graph, Kafka, RAG, Netflix…" aria-label="Search in all pages" autocomplete="off" spellcheck="false"><div class="flt" id="flt">${filters()}</div></section><div id="ar">${allRows()}</div>`;
+  return `<section class="v"><h1>Everything at a glance</h1><p class="lead">Every page here is a <b>full lesson</b>: explained from the start, with examples and questions.</p><input type="search" id="af" value="${esc(seen_.q)}" placeholder="Search: graph, Kafka, RAG, Netflix…" aria-label="Search in all pages" autocomplete="off" spellcheck="false"><div class="flt" id="flt">${filters()}</div></section><div id="ar">${allRows()}</div>`;
 }
 /* settings, and starting again */
 let ask_='',undo_=null,pt='dsa';
@@ -436,8 +436,7 @@ function topic(c,h){
   let code='';if(c.code&&h==='h1'){const isT=c.code[0]==='t',q=ids[+c.code.slice(1)],src=isT?kit():detail(q),t=src&&(isT?src.tpl.find(x=>x.k===c.code.slice(1)):src);code=t?`<h2>${isT?esc(t.t):'The code worth knowing'}</h2>${isT?`<p>${tick(t.note)}</p>`:''}${showCode(t)}`:waits(isT?'data/kit.json':'data/s'+q.st+'.json')}
   return `<section class="txt"><${h}>${h==='h1'?esc(c.n):`<a href="#c-${c.i}">${esc(c.n)}</a>`}</${h}><p>${esc(c.a)}</p><p><b>Use it when:</b> ${esc(c.w)}</p>${c.c.length?`<p><b>Cost:</b></p><ul>${c.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${code}${h==='h1'?`<h2>Problems that use it</h2><div>${c.p.map(q=>item(ids[q])).join('')}</div>`:`<p><b>Problems:</b> ${c.p.map(q=>`<a href="#p-${ids[q].s}">${esc(ids[q].t)}</a>`).join(', ')}</p>`}</section>`;
 }
-function vLearn(){return `<section class="v"><h1>Data structures and algorithms at a glance</h1></section>${[['d','Data structures'],['a','Algorithms']].map(([k,t])=>`<section class="v"><h2 class="tk">${t}</h2></section>${G.con.filter(c=>c.k===k).map(c=>topic(c,'h3')).join('')}`).join('')}`}
-const vConcept=i=>{const c=con(i);return c?topic(c,'h1'):lost('Topic','#learn','See all topics')};
+const vConcept=i=>{const c=con(i);return c?topic(c,'h1'):lost('Topic','#toolkit','Toolkit')};
 const W={start:['What are you given?',{'An array or a string':'arr','A grid':'grid','A linked list':['list'],'A tree':'tree','Links, pairs or a graph':'graph','A class with operations to support':'des','Only a number or two':'num'}],
 arr:['What must you return?',{'Something about one contiguous part':'con','A pair, a triplet or one position':'pair','Every possible result':['back'],'The best total, or the number of ways':'dp','The k-th, the top k or the most frequent':['heap'],'The next greater or smaller item':['monostack'],'The value of nested or bracketed text':['stack'],'Something about overlapping intervals':['interval'],'The smallest limit that still works':['bsans'],'The same items moved around or parsed':['twoptr','sim'],'Where some text or word appears':'str'}],
 con:['What is the rule about?',{'A sum, and values can be negative':['prefix'],'Something that only gets worse as the part grows':['window'],'The max or min of every window':['deque'],'The largest sum':['dp1'],'Being a palindrome':['dp2']}],
@@ -470,44 +469,33 @@ function vQuality(){
   const n=STEPS.filter(x=>!x.puzzle).length,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   return `<section class="v"><h1>How this site is checked</h1><p class="lead">A long list of topics proves nothing. This page says what was checked, how, and what was not.</p></section>
   <section class="txt"><h2>What every page aims for</h2>${li(['One question that you can answer afterwards. It stands at the top.','A calculation, a table or code, and not only descriptions.','At least one way in which it goes wrong.','Interview questions whose answers stay hidden until you have tried.','A source to read on.','A mark that says how important it is: Core, Useful or Deep dive.'])}<p>Before each release, a program checks what can be counted: length, questions, sources, links, tests. If something is missing, a link leads nowhere or a stored solution fails its tests, the new version is not published.</p>
+  <h2>How the problems were chosen</h2>${li(['Each of the first 150 had to teach a skill that no other problem here teaches.','If several teach the same, the one that people meet most often was taken.','All of Blind 75 is here. Repeats were left out, even when a famous list has them.','Later problems fill gaps between two lessons, so that nearly every pattern has at least four problems and an easy one to begin with.'])}<p>How often companies ask a problem comes from public lists, up to mid-August 2026. Type the name of a company into the search to see its problems.</p>
   <h2>Code</h2>${li(['Every stored JavaScript solution runs through all tests before each release.','233 of 262 problems have a large input. The site compares your result with its best solution, in JavaScript and Python. 78 of them also have a random input.','For searches in sorted lists, it also counts how many values your code reads.','Every SQL problem has two data sets, and a typical wrong query was run to make sure that it fails.','The JavaScript problems run with a clock of their own, so a test of 300 milliseconds takes no time and gives the same result each time.','Where an example with numbers breaks a shortcut, the right answer was calculated by running the code.'])}
   <h2>Facts</h2>${li(['The problem lists Blind 75 and NeetCode 150 were compared with the published file on 1 January 2027: all 75 and 135 of the 150 are here.','The main facts of twelve company case studies were checked against published sources, two of them against the full text and ten against excerpts. The page says so, with the date.','About 30 technical defaults, such as limits and time-outs, were compared with the documentation or source code of the project.','Numbers marked as an example are only that. They show the way of calculating.','<b>Not checked</b>: most other pages were written from general knowledge. The source at the end is for reading on and was not compared sentence by sentence. No outside expert has reviewed the site.'])}
   <h2>Is something missing?</h2><p>The topics were compared with a public list that others maintain, <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>: about 1,070 of 1,517 topics appear here by name, in eleven areas. This is a comparison of names and says nothing about depth. Most of what is missing is names of products. They change every year, and the ideas behind them are here. The aim is not more than ${n} lessons and ${P.length} problems. A new page should only be added if it closes a gap.</p>
   <h2>What this site cannot do</h2>${li(['It cannot listen to you. For system design, practise aloud with a person, at least five times.','It cannot tell you whether you are ready. Solving a problem that you have never seen, within the time, is the better test.'])}
   <p>Found a mistake? <a href="https://github.com/chiraag-kakar/timetoprepare/issues" target="_blank" rel="noopener">Tell us on GitHub</a>.</p></section>`;
 }
-function vAbout(){
-  const c=k=>P.filter(p=>(p.L||'').includes(k)).length,a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,cov=k=>G.con.filter(x=>x.k===k).map(x=>`<tr><td><a href="#c-${x.i}">${esc(x.n)}</a></td><td style="text-align:right"><b>${x.p.length}</b></td></tr>`).join('');
-  return `<section class="v"><h1>How the core problems were chosen</h1><p class="lead">The first 150 problems each had to pass one test: does it teach a skill that no other problem here teaches? The full list is at the bottom.</p><ol style="margin:0;padding-left:20px" class="v"><li>Cover every classic data structure and algorithm.</li><li>Prefer the problem that people meet most often.</li><li>Prefer the one with more useful variations.</li><li>Keep all of Blind 75.</li><li>Drop repeats, even when a famous list includes them.</li></ol><p>Later, 16 practical exercises and ${P.filter(p=>p.nw).length} more problems were added. These fill gaps between two lessons: ${P.filter(p=>p.nw).map(p=>`<a href="#p-${p.s}">${esc(p.t)}</a>`).join(', ')}.</p></section>
-  <section class="two"><div class="v"><h2>Data structures</h2><table><tbody>${cov('d')}</tbody></table></div><div class="v"><h2>Algorithms</h2><table><tbody>${cov('a')}</tbody></table></div></section><p class="sm mute">Problems per topic. One problem can count in several.</p>
-  <section class="two"><div class="v"><h2>Famous lists</h2><table><tbody><tr><td>${a('https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-75-LeetCode-Questions-to-Save-Your-Time-OaM1orEU','Blind 75')}, the original post</td><td style="text-align:right"><b>${c('b')} of 75</b></td></tr><tr><td>${a('https://www.techinterviewhandbook.org/grind75','Grind 75')}, by the same author</td><td style="text-align:right"><b>${c('g')} of 75</b></td></tr><tr><td>${a('https://neetcode.io/practice','NeetCode 150')}</td><td style="text-align:right"><b>${c('n')} of 150</b></td></tr><tr><td>NeetCode 150, with variations</td><td style="text-align:right"><b>150 of 150</b></td></tr></tbody></table></div>
-  <div class="v"><h2>How well known they are</h2><p>With variations, the first 150 hold 655 problems. That includes the 100 most popular LeetCode problems and 189 of the top 200.</p><p>Popularity comes from public lists that show which companies use a problem: 656 companies, up to mid-August 2026. If you ever want those tags, type a company name into the search.</p><p>Every solution was run on sample cases in its own language, 451 in total. That is a check, not LeetCode's full judge.</p></div></section><section><div class="v"><h2>The skill each problem adds</h2><div>${P.map(p=>`<div class="dy" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="#p-${p.s}"><b>${esc(p.t)}</b></a><span>${esc(p.w)}</span></div>`).join('')}</div></div></section>`;
-}
-
 /* search everything */
-const pal=$('#pal'),pq=$('#pq'),PAGES=[['Start','#today'],['DSA','#dsa'],['System design','#sys'],['AI engineering','#ai'],['Forward deployed engineer','#fde'],['Behavioural','#beh'],['Tracker and plan','#plan'],['Practice','#practice'],['Goal paths','#paths'],['Mock interviews','#mocks'],['Module tests','#tests'],['SQL problems','#sql'],['JavaScript coding','#jscode'],['Estimation drills','#r-est'],['Behavioural questions','#r-beh'],['API design drills','#r-api'],['Schema design drills','#r-schema'],['Everything at a glance','#all'],['Settings and reset','#me'],['Library','#library'],['How things work','#learn'],['Toolkit','#toolkit'],['Which pattern is it?','#toolkit'],['How the core problems were chosen','#about'],['How the library was made','#about-library']];let pick=0,hits=[];
+const pal=$('#pal'),pq=$('#pq'),PAGES=[['Start','#today'],['DSA','#dsa'],['System design','#sys'],['AI engineering','#ai'],['Forward deployed engineer','#fde'],['Behavioural','#beh'],['Tracker and plan','#plan'],['Practice','#practice'],['Goal paths','#paths'],['Mock interviews','#mocks'],['Module tests','#tests'],['SQL problems','#sql'],['JavaScript coding','#jscode'],['Estimation drills','#r-est'],['Behavioural questions','#r-beh'],['API design drills','#r-api'],['Schema design drills','#r-schema'],['Everything at a glance','#all'],['Settings and reset','#me'],['Toolkit','#toolkit'],['Which pattern is it?','#toolkit'],['How this site is checked','#quality']];let pick=0,hits=[];
 function find_(){
   const q=pq.value.trim().toLowerCase(),R=[],put=(t,h,k,key=t,b=0)=>{const s=key.toLowerCase(),i=s.indexOf(q);if(i<0)return;R.push([(i===0?0:/[ .]/.test(s[i-1]||'')?1:2)+b,t,h,k])};
   if(!q){for(const [t,h] of PAGES.slice(1,6))R.push([0,t,h,'Page']);const n=nextStep();if(n)R.unshift([0,n.n,'#'+n.h,'Next'])}
   else{
     PAGES.forEach(([t,h])=>put(t,h,'Page'));for(const x of STEPS)if(!x.puzzle){const k=AN[areaOf(x)];put(x.n,'#'+x.h,k);if(q.length>3)put(x.q,'#'+x.h,k,x.q,3)}for(const c of G.con)put(c.n,'#c-'+c.i,'Topic');for(const p of P)put(p.t,'#p-'+p.s,'Problem');
     for(const k in LISTS)put(LISTS[k][0],'#f-'+k,'List');G.cos?.forEach((c,i)=>put(c,'#f-'+i,'Company'));
-    if(typeof LC!=='undefined'){for(const p of LC)if(!p.core)put(p.t,'#l-'+p.id,'LeetCode',p.t,.5);for(const p of CS)put(p.t,'#x-'+p.id,'CSES',p.t,.6);if(/^\d+$/.test(q)){const p=lcBy[q],c=csBy[q];if(p)R.push([-1,p.t,href(p),p.core?'Problem':'LeetCode '+q]);if(c)R.push([-1,c.t,'#x-'+q,'CSES '+q])}}
+
     R.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length);
   }
   /* one block for each kind. The kind with the best hit comes first */
-  const kind=k=>/^(LeetCode|CSES)/.test(k)?'Library: idea and code only':k==='Problem'?'Core problems: fully explained':/^(Page|Topic|List|Company)$/.test(k)?'Pages, topics and lists':k==='Next'?'Next for you':'Lessons',K={},had=new Set();
+  const kind=k=>k==='Problem'?'Core problems: fully explained':/^(Page|Topic|List|Company)$/.test(k)?'Pages, topics and lists':k==='Next'?'Next for you':'Lessons',K={},had=new Set();
   for(const x of R){if(had.has(x[2]))continue;const g=K[kind(x[3])]??=[];if(g.length<(q?5:6)){g.push(x);had.add(x[2])}}
   hits=Object.values(K).flat();pick=0;let i=0;
   $('#pl').innerHTML=Object.keys(K).map((k,j)=>`<li role="group" aria-labelledby="g${j}"><p class="gh" id="g${j}">${k}</p>${K[k].map(r=>`<a id="h${i}" role="option" aria-selected="${!i++}" href="${esc(r[2])}"><b>${esc(r[1])}</b><span class="sm mute">${r[3]}</span></a>`).join('')}</li>`).join('')||'<li class="mute" style="padding:14px">Nothing found.</li>';pq.setAttribute('aria-activedescendant',hits.length?'h0':'');
 }
 /* closing the search puts the focus back where it came from. Choosing a result moves it to the new page */
 let opener=null;pal.addEventListener('close',()=>{const o=opener;opener=null;if(o&&o!==document.body&&o.isConnected)o.focus({preventScroll:true})});
-function openPal(){if(pal.open||!P.length)return;opener=document.activeElement;pq.value='';find_();pal.showModal();pq.focus();needLib(find_);getJ('data/lists.json').then(()=>{lists();find_()},()=>{})}
-/* the library arrives on demand */
-const isLib=()=>/^(library|[lxk]-|about-l)/.test(view());let libHere=false;
-const needLib=then=>{script('lib.js').then(()=>loadLib()).then(()=>{if(!libHere){libHere=true;if(isLib())draw(true)}then?.()},()=>{if(!failed.has('lib')){failed.add('lib');if(isLib())draw(true)}});return typeof LX!=='undefined'&&LX};
-
+function openPal(){if(pal.open||!P.length)return;opener=document.activeElement;pq.value='';find_();pal.showModal();pq.focus();getJ('data/lists.json').then(()=>{lists();find_()},()=>{})}
 /* own history, so that the buttons know when there is nowhere to go */
 let H=[],at=-1,jump=false,leftY=0;try{const x=JSON.parse(sessionStorage.getItem('dsa-h2'));if(x&&x.H[x.at]?.[0]===location.pathname)({H,at}=x)}catch{}
 const keepH=()=>{try{sessionStorage.setItem('dsa-h2',JSON.stringify({H:H.slice(-60),at:at-Math.max(0,H.length-60)}))}catch{}};
@@ -525,10 +513,9 @@ function moved(){ // returns where to scroll
 const go=n=>{if(!H[at+n])return;H[at][1]=leftY=scrollY;at+=n;jump=true;history.pushState(null,'',H[at][0]);draw(false,moved())};
 
 /* routing and events */
-const V={today:vToday,dsa:()=>vDsa(),sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),beh:()=>vArea('beh'),all:vAll,me:vMe,plan:vTracker,practice:()=>vPractice(),paths:()=>vPaths(),tests:()=>vTests(),mocks:()=>vMocks(),sql:()=>vSql(),jscode:()=>vDsa(11),library:()=>needLib()?vLib():hold(),learn:vLearn,toolkit:vToolkit,about:vAbout,quality:vQuality,lost:()=>lost('Page','#today','Start page'),'about-library':()=>needLib()?vAboutLib():hold()};
-const hold=()=>`<section class="v"><h1>Library</h1>${waits('lib')}</section>`;
-const PRE={g:k=>vPath(k),e:k=>vExam(k),i:k=>vMock(k),r:k=>vDrill(k),q:k=>vSqlQ(k),p:vProblem,h:vPage,c:vConcept,l:r=>needLib()?vItem(lcBy[r]):hold(),f:vList,x:r=>needLib()?vItem(csBy[r]):hold(),k:r=>needLib()?vLike(r):hold()};
-let P0='',K0='today';const view=()=>{if(location.pathname!==P0){const k=keyOf(P0=location.pathname);K0=k[1]==='-'||V[k]?k:'lost'}return K0};
+const V={today:vToday,dsa:()=>vDsa(),sys:()=>vArea('sys'),ai:()=>vArea('ai'),fde:()=>vArea('fde'),beh:()=>vArea('beh'),all:vAll,me:vMe,plan:vTracker,practice:()=>vPractice(),paths:()=>vPaths(),tests:()=>vTests(),mocks:()=>vMocks(),sql:()=>vSql(),jscode:()=>vDsa(11),toolkit:vToolkit,quality:vQuality,lost:()=>lost('Page','#today','Start page')};
+const PRE={g:k=>vPath(k),e:k=>vExam(k),i:k=>vMock(k),r:k=>vDrill(k),q:k=>vSqlQ(k),p:vProblem,h:vPage,c:vConcept,f:vList};
+let P0='',K0='today';const view=()=>{if(location.pathname!==P0){const k=keyOf(P0=location.pathname);if(k!=='lost'&&GONE.test(P0)){history.replaceState(null,'',P0=pathOf(k))}K0=k[1]==='-'||V[k]?k:'lost'}return K0};
 const visit=(k,push=true)=>{const p=pathOf(k)||'/';if(p===location.pathname&&push){scrollTo({top:0});return}if(push)history.pushState(null,'',p);draw(false,moved())};
 /* a click on one of our own links. Everything else (new tab, other sites, downloads) stays with the browser */
 const innerLink=(a,e)=>{if(a?.tagName!=='A'||a.target||a.hasAttribute('download')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.origin!==location.origin)return'';const k=keyOf(a.pathname);return k==='lost'?'':k};
@@ -539,7 +526,6 @@ let last='',lastY=0;addEventListener('scroll',()=>{lastY=scrollY},{passive:true}
 function draw(keep,y=0){
   const only=view().startsWith('p-')&&by[view().slice(2)]?.only;if(only&&keepL===null){keepL=lang;lang='js'}else if(!only&&keepL!==null){lang=keepL;keepL=null}
   const v=view(),same=v===last,here=scrollY,f=document.activeElement?.id,first=!last,onH=document.activeElement?.matches('#view h1');copies.length=0;
-  if(!same&&/^[lx]-/.test(v)&&typeof ver!=='undefined')ver=-1;
   $('#view').innerHTML=v[1]==='-'?PRE[v[0]](v.slice(2)):V[v]();linkCE();
   for(const a of $$('#top nav a'))a.toggleAttribute('data-on',keyOf(a.pathname)===v||'#'+keyOf(a.pathname)===back(stepOf[v]));
   if(!same)document.title=(v==='today'?'':($('#view h1')?.textContent||'Page')+' · ')+'Time to prepare';
@@ -561,8 +547,8 @@ function toc(){
 }
 /* fetch what the next click will probably need */
 const idle=f=>(window.requestIdleCallback||(g=>setTimeout(g,400)))(f);
-function ahead(){idle(()=>{const v=view(),x=stepOf[v],z=x?STEPS[x.i+1]:nextStep();if(z)warmUp(z.puzzle?'data/s'+by[z.k].st+'.json':'data/b-'+z.part+'.json');if(/^(library|[lxk]-)/.test(v))needLib(()=>aheadLib())})}
-document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href^="/"]');if(!a)return;const h=keyOf(a.pathname);if(h.startsWith('p-')&&by[h.slice(2)])warmUp('data/s'+(by[h.slice(2)].st||0)+'.json');else if(stepOf[h])warmUp('data/b-'+stepOf[h].part+'.json');else if(h==='toolkit')warmUp('data/kit.json');else if(h==='library')needLib();else if(typeof aheadLib!=='undefined')aheadLib(h)});
+function ahead(){idle(()=>{const v=view(),x=stepOf[v],z=x?STEPS[x.i+1]:nextStep();if(z)warmUp(z.puzzle?'data/s'+by[z.k].st+'.json':'data/b-'+z.part+'.json');})}
+document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href^="/"]');if(!a)return;const h=keyOf(a.pathname);if(h.startsWith('p-')&&by[h.slice(2)])warmUp('data/s'+(by[h.slice(2)].st||0)+'.json');else if(stepOf[h])warmUp('data/b-'+stepOf[h].part+'.json');else if(h==='toolkit')warmUp('data/kit.json');});
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
   const k=innerLink(t,e);if(k){e.preventDefault();if(t.closest('#pal')){opener=null;pal.close()}if('resume' in d)resume={h:k,y:+d.resume};visit(k);return}
@@ -571,7 +557,6 @@ document.addEventListener('click',async e=>{
   else if(d.lang){const L=$$(`#view [data-lang="${d.lang}"]`),i=L.indexOf(t),y=t.getBoundingClientRect().top;lang=d.lang;ls.set('lang',lang);draw(true);const b=$$(`#view [data-lang="${lang}"]`)[i];if(b){b.focus({preventScroll:true});scrollBy(0,b.getBoundingClientRect().top-y)}}
   else if('retry' in d){failed.clear();draw(true)}
   else if(d.copy){let [c,h]=copies[+d.copy];try{if(h)c+='\n\n'+(await getJ('data/kit.json')).heap;await navigator.clipboard.writeText(c);t.textContent='Copied'}catch{t.textContent='Select and copy by hand'}setTimeout(()=>t.textContent='Copy',1600)}
-  else if(typeof libClick!=='undefined')libClick(d);
 });
 document.addEventListener('keydown',e=>{
   if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))){e.preventDefault();openPal();return}
@@ -583,7 +568,7 @@ async function start(){
   /* after a reload, go back to the place in the page */
   if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pagehide',()=>leavePage(scrollY));
   side();ticking();
-  try{const b=await getJ('data/boot.json');P=b.p;G=b;nameRoutes(b);oldAddress();P0='';watchLinks()}catch{$('#view').innerHTML='<section class="v"><h1>Time to prepare</h1><p>The problems did not load. Check your connection and reload the page.</p></section>';return}
+  try{const b=await getJ('data/boot.json');P=b.p;G=b;nameRoutes(b);b.p.forEach(p=>byNo[p.id]=p.s);oldAddress();P0='';watchLinks()}catch{$('#view').innerHTML='<section class="v"><h1>Time to prepare</h1><p>The problems did not load. Check your connection and reload the page.</p></section>';return}
   P.forEach(p=>{p.st??=0;p.L??='';by[p.s]=ids[p.id]=p});lay();
   /* a library problem that became a core problem keeps its mark */
   for(const p of P)if(p.nw&&prog['lc-'+p.s]&&!prog[p.s]){const {n,h,...x}=prog['lc-'+p.s];prog[p.s]=x;ls.set('prog',prog)}
