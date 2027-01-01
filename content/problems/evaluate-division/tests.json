@@ -1,0 +1,17 @@
+{
+  "function": "calcEquation",
+  "params": ["equations", "values", "queries"],
+  "types": ["vector<vector<string>>", "vector<double>", "vector<vector<string>>"],
+  "returns": "vector<double>",
+  "examples": 2,
+  "starter": {"js": "function calcEquation(equations, values, queries) {\n  \n}", "py": "class Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values, vector<vector<string>>& queries) {\n        \n    }\n};"},
+  "tests": [
+    [[[["a", "b"], ["b", "c"]], [2, 3], [["a", "c"], ["b", "a"], ["a", "e"], ["a", "a"], ["x", "x"]]], [6, 0.5, -1.0, 1.0, -1.0]],
+    [[[["a", "b"]], [4], [["b", "a"], ["a", "b"]]], [0.25, 4]],
+    [[[["a", "b"], ["c", "d"]], [2, 2], [["a", "d"], ["d", "c"]]], [-1.0, 0.5]],
+    [[[["b", "a"], ["c", "a"], ["d", "c"], ["f", "a"], ["g", "b"]], [1.6666666666666667, 1.6666666666666667, 1.0, 2.0, 1.2], [["a", "e"], ["g", "g"], ["b", "a"], ["a", "g"]]], [-1.0, 1.0, 1.6666666666666667, 0.5]],
+    [[[["b", "a"], ["c", "a"], ["d", "c"], ["e", "d"]], [0.3333333333333333, 1.6666666666666667, 1.2, 0.8333333333333334], [["x", "x"], ["c", "x"], ["b", "b"], ["x", "x"]]], [-1.0, -1.0, 1.0, -1.0]],
+    [[[["b", "a"], ["c", "a"], ["d", "b"], ["e", "a"], ["f", "c"]], [0.75, 0.5, 0.3333333333333333, 0.5, 2.5], [["e", "x"], ["b", "d"], ["f", "e"], ["f", "e"]]], [-1.0, 3.0, 2.5, 2.5]],
+    [[[["b", "a"], ["c", "a"], ["d", "a"], ["e", "b"]], [0.3333333333333333, 0.3333333333333333, 0.6666666666666666, 1.0], [["e", "x"], ["b", "d"], ["b", "d"], ["e", "c"]]], [-1.0, 0.5, 0.5, 1.0]]
+  ]
+}

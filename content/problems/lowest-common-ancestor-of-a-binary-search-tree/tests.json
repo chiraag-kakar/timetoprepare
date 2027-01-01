@@ -1,0 +1,22 @@
+{
+  "function": "lowestCommonAncestor",
+  "mode": "node-value",
+  "params": ["root", "p", "q"],
+  "types": ["TreeNode*", "TreeNode*", "TreeNode*"],
+  "returns": "TreeNode*",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction lowestCommonAncestor(root, p, q) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def lowestCommonAncestor(self, root: Optional[TreeNode], p: Optional[TreeNode], q: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        \n    }\n};"},
+  "large": {"size": 15, "pythonSize": 15, "shownSize": 32767, "shownPythonSize": 32767, "input": "[searchTree(n),1,2**(n-1)-1]"},
+  "tests": [
+    [[[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 8], 6],
+    [[[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 4], 2],
+    [[[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 5, 3], 4],
+    [[[2, null, 9, null, 12], 9, 2], 2],
+    [[[6, null, 14, 9], 9, 14], 14],
+    [[[17, 10, null, 8, null, 4], 10, 4], 10],
+    [[[12, 9, 22, null, 11, 18, null, null, null, null, 20], 18, 20], 18],
+    [[[13, 7, 15, 2, null, null, 22, null, null, 20, 27, 16], 7, 15], 13],
+    [[[22, 8, 33, 3, 11, 23, 36, null, 6, null, 18, null, null, null, null, null, null, null, 19, null, 21], 3, 19], 8],
+    [[[64, 55, 74, 7, 58, 70, 92, 3, 32, null, 62, 67, null, 85, 119, 0, null, 11, 52, 61, null, null, null, 77, 86, 115, 120, null, null, 9, 27, 36, null, null, null, 75, 78, null, null, 94, null, null, 121, null, null, 21, null, null, 43, null, null, null, 81, null, 98, null, 122, null, null, null, 46, 80, null, null, 105, null, 124, null, null, null, null, 103, 111, null, null, null, 104], 81, 98], 92]
+  ]
+}

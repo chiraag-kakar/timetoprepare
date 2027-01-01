@@ -1,0 +1,17 @@
+{
+  "function": "isSymmetric",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction isSymmetric(root) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    bool isSymmetric(TreeNode* root) {\n        \n    }\n};"},
+  "large": {"size": 14, "pythonSize": 10, "shownSize": 16383, "shownPythonSize": 1023, "input": "[array(2**n-1,i=>{const l=31-Math.clz32(i+1);const k=i+1-2**l,w=2**l;return Math.min(k,w-1-k)%9})]"},
+  "tests": [
+    [[[1, 2, 2, 3, 4, 4, 3]], true],
+    [[[1, 2, 2, null, 3, null, 3]], false],
+    [[[1]], true],
+    [[[1, 2, 3]], false],
+    [[[1, 2, 2, null, 3, 3]], true],
+    [[[1, 2, 1, null, 2, 2, 2]], false]
+  ]
+}

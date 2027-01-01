@@ -1,0 +1,20 @@
+{
+  "function": "simplifyPath",
+  "params": ["path"],
+  "types": ["string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function simplifyPath(path) {\n  \n}", "py": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string simplifyPath(string path) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 20000, "input": "[\"/a\".repeat(n)+\"/..\".repeat(n-1)]"},
+  "tests": [
+    [["/home/"], "/home"],
+    [["/home//user/../photos/./2026"], "/home/photos/2026"],
+    [["/../"], "/"],
+    [["/.../a/../b/c/../d/./"], "/.../b/d"],
+    [["/a/b/../../.."], "/"],
+    [["/./.../a/.../c1/a/b/c1"], "/.../a/.../c1/a/b/c1"],
+    [["/./c1/c1/a/../b/b/a"], "/c1/c1/b/b/a"],
+    [["//a/..././/../a/..."], "/a/a/..."],
+    [["/..././a//../.../b/b"], "/.../.../b/b"]
+  ]
+}

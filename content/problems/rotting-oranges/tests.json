@@ -1,0 +1,21 @@
+{
+  "function": "orangesRotting",
+  "params": ["grid"],
+  "types": ["vector<vector<int>>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function orangesRotting(grid) {\n  \n}", "py": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int orangesRotting(vector<vector<int>>& grid) {\n        \n    }\n};"},
+  "large": {"size": 515, "pythonSize": 320, "input": "[array(n,i=>array(n,j=>i==n-1&&j==n-1?2:1))]", "randomInput": "[array(40,()=>array(40,()=>random(60)?1:2))]"},
+  "tests": [
+    [[[[2, 1, 1], [1, 1, 0], [0, 1, 1]]], 4],
+    [[[[2, 1, 1], [0, 1, 1], [1, 0, 1]]], -1],
+    [[[[0, 2]]], 0],
+    [[[[1, 0, 1]]], -1],
+    [[[[1, 1, 2, 1], [2, 0, 0, 0]]], 1],
+    [[[[1, 0, 1, 1, 2, 1], [1, 0, 1, 2, 1, 1]]], -1],
+    [[[[0], [0]]], 0],
+    [[[[0, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]], -1],
+    [[[[1, 2, 1], [2, 0, 1], [1, 1, 1], [2, 1, 0], [2, 1, 1], [1, 2, 1]]], 3],
+    [[[[1]]], -1]
+  ]
+}

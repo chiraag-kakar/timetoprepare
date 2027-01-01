@@ -1,0 +1,12 @@
+{
+  "function": "CircuitBreaker",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class CircuitBreaker {\n  constructor(limit, wait) {\n    \n  }\n\n  allow(now) {\n    \n  }\n\n  report(ok, now) {\n    \n  }\n\n  state(now) {\n    \n  }\n}", "py": "class CircuitBreaker:\n    def __init__(self, limit: int, wait: int):\n        pass\n\n    def allow(self, now: int) -> bool:\n        pass\n\n    def report(self, ok: bool, now: int) -> None:\n        pass\n\n    def state(self, now: int) -> str:\n        pass", "cpp": "class CircuitBreaker {\npublic:\n    CircuitBreaker(int limit, int wait) {\n        \n    }\n    bool allow(int now) {\n        \n    }\n    void report(bool ok, int now) {\n        \n    }\n    string state(int now) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 9600, "input": "calls(\"CircuitBreaker\",[3,50],array(n,i=>[[\"allow\",[i]],[\"report\",[i%7>0,i]]]).flat())", "randomInput": "calls(\"CircuitBreaker\",[3,50],array(n,i=>[[\"allow\",[9*i]],[\"report\",[random(3)>1,9*i]]]).flat())"},
+  "tests": [
+    [[["CircuitBreaker", "allow", "report", "allow", "report", "allow", "state"], [[2, 10], [0], [false, 0], [1], [false, 1], [2], [2]]], [null, true, null, true, null, false, "open"]],
+    [[["CircuitBreaker", "report", "report", "report", "report", "state"], [[2, 10], [false, 0], [true, 1], [false, 2], [true, 3], [3]]], [null, null, null, null, null, "closed"]],
+    [[["CircuitBreaker", "report", "allow", "allow", "state", "allow", "report", "state", "allow", "allow", "report", "state", "report", "allow"], [[1, 10], [false, 0], [9], [10], [10], [11], [false, 12], [12], [21], [22], [true, 23], [23], [true, 24], [25]]], [null, null, false, true, "half-open", false, null, "open", false, true, null, "closed", null, true]]
+  ]
+}

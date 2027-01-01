@@ -1,0 +1,62 @@
+/** Old addresses that may still be in bookmarks. Simple moves are in netlify.toml. */
+import { fetchJson } from './lib/fetcher.js';
+import { findProblem, catalog } from './catalog.js';
+
+const NAMES = {
+  home: '/',
+  today: '/',
+  drill: '/',
+  days: '/system-design',
+  sys: '/system-design',
+  dsa: '/dsa',
+  problems: '/dsa',
+  library: '/dsa',
+  ai: '/ai-engineering',
+  fde: '/forward-deployed-engineer',
+  beh: '/behavioural',
+  plan: '/tracker',
+  tracker: '/tracker',
+  me: '/settings',
+  language: '/settings',
+  all: '/pages',
+  practice: '/practice',
+  paths: '/goal-paths',
+  tests: '/module-tests',
+  mocks: '/mock-interviews',
+  sql: '/sql',
+  jscode: '/javascript',
+  toolkit: '/toolkit',
+  recognise: '/toolkit',
+  refresher: '/toolkit',
+  templates: '/toolkit',
+  learn: '/toolkit',
+  about: '/quality',
+  'about-library': '/quality',
+  quality: '/quality',
+};
+const ROOMS = { p: 'problems', g: 'goal-paths', i: 'mock-interviews', q: 'sql', c: 'topics', f: 'lists' };
+
+/** "/#p-two-sum" is now "/problems/two-sum". Returns the new address, or nothing. */
+async function fromHash(hash) {
+  if (NAMES[hash]) return NAMES[hash];
+  const [, room, name] = hash.match(/^([a-z])-(.+)$/) ?? [];
+  if (ROOMS[room]) return `/${ROOMS[room]}/${name}`;
+  if (room !== 'h' && room !== 'e') return undefined;
+  const { lessons, modules } = await fetchJson('/content/catalog/legacy-ids.json');
+  if (room === 'h') return lessons[name] && `/lessons/${lessons[name]}`;
+  return modules[name] && `/module-tests/${modules[name]}`;
+}
+
+/** A LeetCode number leads to the problem, if it is here. */
+function fromNumber(path) {
+  const number = path.match(/^\/leetcode\/(\d+)/)?.[1];
+  if (!number) return undefined;
+  const problem = catalog.problems.find(item => String(item.number) === number);
+  return problem && findProblem(problem.slug) ? problem.path : '/dsa';
+}
+
+export async function currentAddress() {
+  const moved = location.hash ? await fromHash(location.hash.slice(1)) : fromNumber(location.pathname);
+  if (moved) history.replaceState(null, '', moved);
+  return location.pathname;
+}

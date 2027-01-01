@@ -1,0 +1,21 @@
+{
+  "function": "jobScheduling",
+  "params": ["startTime", "endTime", "profit"],
+  "types": ["vector<int>", "vector<int>", "vector<int>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function jobScheduling(startTime, endTime, profit) {\n  \n}", "py": "class Solution:\n    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int jobScheduling(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {\n        \n    }\n};"},
+  "large": {"size": 29, "pythonSize": 29, "input": "[array(n,i=>i+1),array(n,i=>i+2),array(n,()=>5)]", "randomInput": "(s=>[s,s.map(x=>x+1+random(30)),s.map(()=>1+random(99))])(array(n,()=>random(3*n)))"},
+  "tests": [
+    [[[1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]], 120],
+    [[[1, 2, 3, 4, 6], [3, 5, 10, 6, 9], [20, 20, 100, 70, 60]], 150],
+    [[[1, 1, 1], [2, 3, 4], [5, 6, 4]], 6],
+    [[[9], [15], [34]], 34],
+    [[[25, 28], [31, 37], [21, 14]], 21],
+    [[[0, 20, 15, 6], [9, 22, 17, 12], [33, 31, 1, 13]], 65],
+    [[[18, 1, 17, 23, 5, 24], [22, 7, 26, 32, 8, 30], [9, 23, 13, 36, 30, 36]], 75],
+    [[[5, 2, 15, 9, 17, 1, 14, 23], [11, 8, 19, 17, 18, 2, 20, 25], [38, 12, 23, 25, 24, 5, 35, 14]], 92],
+    [[[20, 17, 26, 8, 22, 4, 4, 16, 25, 13, 1], [28, 25, 35, 17, 30, 8, 13, 18, 32, 14, 8], [9, 3, 36, 10, 17, 33, 27, 7, 30, 28, 27]], 104],
+    [[[10, 25, 27, 1, 6, 24, 29, 6, 1, 21, 5, 29], [17, 34, 32, 10, 9, 33, 35, 12, 7, 27, 10, 36], [14, 21, 35, 35, 8, 18, 32, 27, 22, 19, 15, 30]], 103]
+  ]
+}

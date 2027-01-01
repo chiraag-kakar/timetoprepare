@@ -1,0 +1,13 @@
+{
+  "function": "Codec",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class Codec {\n  constructor() {\n    \n  }\n\n  serialize(root) {\n    \n  }\n\n  deserialize(data) {\n    \n  }\n}", "py": "class Codec:\n    def __init__(self):\n        pass\n\n    def serialize(self, root: Optional[TreeNode]) -> str:\n        pass\n\n    def deserialize(self, data: str) -> Optional[TreeNode]:\n        pass", "cpp": "class Codec {\npublic:\n    Codec() {\n        \n    }\n    string serialize(TreeNode* root) {\n        \n    }\n    TreeNode* deserialize(string data) {\n        \n    }\n};"},
+  "script": {"js": "return [[1, 2, 3, null, null, 4, 5], [], [-10, 20, null, 30]].map(a => { const c = new Codec(); return readBack.tree(c.deserialize(c.serialize(build.tree(a)))) });", "py": "for a in [[1, 2, 3, None, None, 4, 5], [], [-10, 20, None, 30]]: R.append(dt(Codec().deserialize(Codec().serialize(mkT(a)))))", "cpp": "for (auto a : vector<vector<int>>{{1, 2, 3, NUL, NUL, 4, 5}, {}, {-10, 20, NUL, 30}}) { Codec c; R.push_back(DT(c.deserialize(c.serialize(mkT(a))))); }"},
+  "large": {"size": 30000, "pythonSize": 3000, "script": {"js": "const a=[];for(let i=0;i<N;i++)a.push(i%50-25);const c=new Codec(),o=readBack.tree(c.deserialize(c.serialize(build.tree(a))));return [o.length===N&&o.every((x,i)=>x===a[i])]", "py": "a = [i % 50 - 25 for i in range(N)]\nc = Codec()\nR.append(dt(c.deserialize(c.serialize(mkT(a)))) == a)"}, "expected": [true]},
+  "tests": [
+    [[], [1, 2, 3, null, null, 4, 5]],
+    [[], []],
+    [[], [-10, 20, null, 30]]
+  ]
+}

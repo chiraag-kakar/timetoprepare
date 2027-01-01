@@ -1,0 +1,15 @@
+{
+  "function": "hasCycle",
+  "params": ["head"],
+  "types": ["ListNode*"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "// ListNode has: val, next\nfunction hasCycle(head) {\n  \n}", "py": "# ListNode has: val, next\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass", "cpp": "// ListNode has: val, next\nclass Solution {\npublic:\n    bool hasCycle(ListNode* head) {\n        \n    }\n};"},
+  "script": {"js": "const b = (a, p) => { const n = a.map(v => new ListNode(v)); n.forEach((x, i) => x.next = n[i + 1] || (p >= 0 ? n[p] : null)); return n[0] || null }; return [$F(b([3, 2, 0, -4], 1)), $F(b([1, 2], -1)), $F(null)];", "py": "a = [ListNode(i) for i in range(4)]\nfor i in range(4): a[i].next = a[i + 1] if i < 3 else a[1]\nR += [$F(a[0]), $F(ListNode(1, ListNode(2))), $F(None)]", "cpp": "ListNode* c = mkL({3, 2, 0, -4}); c->next->next->next->next = c->next; R = {D(Solution().hasCycle(c)), D(Solution().hasCycle(mkL({1, 2}))), D(Solution().hasCycle(nullptr))};"},
+  "large": {"size": 100000, "pythonSize": 10000, "script": {"js": "const b=p=>{const n=[];for(let i=0;i<N;i++)n.push(new ListNode(i));n.forEach((x,i)=>x.next=n[i+1]||(p<0?null:n[p]));return n[0]};return [$F(b(-1)),$F(b(N>>1))]", "py": "def b(p):\n    n = [ListNode(i) for i in range(N)]\n    for i in range(N - 1): n[i].next = n[i + 1]\n    if p >= 0: n[-1].next = n[p]\n    return n[0]\nR.append($F(b(-1)))\nR.append($F(b(N // 2)))"}, "expected": [false, true]},
+  "tests": [
+    [[], true],
+    [[], false],
+    [[], false]
+  ]
+}

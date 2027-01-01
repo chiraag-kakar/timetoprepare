@@ -1,0 +1,10 @@
+{
+  "function": "Solution",
+  "mode": "class",
+  "examples": 1,
+  "starter": {"js": "class Solution {\n  constructor(w) {\n    \n  }\n\n  pickIndex() {\n    \n  }\n}", "py": "class Solution:\n    def __init__(self, w: List[int]):\n        pass\n\n    def pickIndex(self) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    Solution(vector<int>& w) {\n        \n    }\n    int pickIndex() {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 3377, "input": "calls(\"Solution\",[array(n,()=>90000+random(9))],array(n,()=>[\"pickIndex\",[]]))", "anyAnswer": true},
+  "tests": [
+    [[["Solution", "pickIndex", "pickIndex"], [[[3]], [], []]], [null, 0, 0]]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "function": "findKthLargest",
+  "params": ["nums", "k"],
+  "types": ["vector<int>", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function findKthLargest(nums, k) {\n  \n}", "py": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 100000, "input": "[array(n,()=>random(1000000)),n>>1]"},
+  "tests": [
+    [[[3, 2, 1, 5, 6, 4], 2], 5],
+    [[[3, 2, 3, 1, 2, 4, 5, 5, 6], 4], 4],
+    [[[1], 1], 1],
+    [[[6], 1], 6],
+    [[[-4, 4], 1], 4],
+    [[[3, 2, 13, 13], 3], 3],
+    [[[8, -15, -3, 5, -2, 8], 6], -15],
+    [[[-13, 8, 20, 10, -9, 13, -11, -20], 3], 10],
+    [[[3, 11, 13, -5, 19, 3, 13, 1, 4, -4, -19], 9], -4],
+    [[[-8, -20, 16, -4, -17, 17, -9, -1, 14, -3, 0, -4, -5, -4, 8, -15, 13, 20, 11, -15, -8, -12, 7, -2, 19, 3, -18, 8, 4, 3, -18, -2, 6, 7, 18, -4, 2, -5, 4, 17], 9], 11]
+  ]
+}

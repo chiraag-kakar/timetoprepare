@@ -1,0 +1,12 @@
+{
+  "function": "EventEmitter",
+  "examples": 2,
+  "starter": {"js": "class EventEmitter {\n  on(name, fn) {\n    \n  }\n\n  off(name, fn) {\n    \n  }\n\n  once(name, fn) {\n    \n  }\n\n  emit(name, ...args) {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst E=new EventEmitter(),A=[];const f=(a,b)=>A.push('f'+a+b),g=()=>A.push('g');E.on('x',f);const stop=E.on('x',g);const r1=E.emit('x',1,2);stop();E.emit('x',3,4);E.off('x',f);const r2=E.emit('x');\nconst B=[],H=new EventEmitter();H.once('y',v=>B.push('one'+v));H.on('y',v=>B.push('all'+v));H.emit('y',1);H.emit('y',2);const o=()=>B.push('never');H.once('y',o);H.off('y',o);H.emit('y',3);\nconst C=[],I=new EventEmitter();const a=()=>{C.push('a');I.off('z',a)};I.on('z',a);I.on('z',()=>C.push('b'));I.emit('z');I.emit('z');return [[A,r1,r2],B,C,I.emit('nobody')];"},
+  "tests": [
+    [[], [["f12", "g", "f34"], true, false]],
+    [[], ["one1", "all1", "all2", "all3"]],
+    [[], ["a", "b", "b"]],
+    [[], false]
+  ]
+}

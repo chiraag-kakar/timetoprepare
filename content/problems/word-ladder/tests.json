@@ -1,0 +1,21 @@
+{
+  "function": "ladderLength",
+  "params": ["beginWord", "endWord", "wordList"],
+  "types": ["string", "string", "vector<string>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function ladderLength(beginWord, endWord, wordList) {\n  \n}", "py": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int ladderLength(string beginWord, string endWord, vector<string>& wordList) {\n        \n    }\n};"},
+  "large": {"size": 11, "pythonSize": 11, "input": "[\"haa\",\"zzz\",array(n,i=>\"ha\"+letter(i+1)).concat(\"zzz\")]", "randomInput": "[\"aaa\",\"eee\",[...new Set([...array(90,()=>text(3,()=>letter(random(5)))),\"eee\"])]]"},
+  "tests": [
+    [["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]], 5],
+    [["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], 0],
+    [["a", "c", ["a", "b", "c"]], 2],
+    [["aaa", "aab", ["aab", "bbb"]], 2],
+    [["aaa", "baa", ["baa", "bab", "abb"]], 2],
+    [["aaa", "bab", ["bab", "aab", "abb", "bbb"]], 3],
+    [["aaa", "abb", ["abb", "bab", "bba", "aba", "aaa"]], 3],
+    [["aaa", "aab", ["aab", "baa", "bba", "aba", "bbb"]], 2],
+    [["aaa", "bba", ["bba", "acc", "acb", "cac", "aba", "aac", "ccb", "bca", "bac", "abc", "bbb", "caa"]], 3],
+    [["aaa", "baa", ["baa", "abc", "cba", "cac", "acc", "aac", "bbc", "cbb", "bca", "bab", "aca", "aaa", "ccc", "bbb", "abb", "cab"]], 2]
+  ]
+}

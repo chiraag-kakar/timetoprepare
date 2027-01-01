@@ -1,0 +1,15 @@
+{
+  "function": "longestPalindrome",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "string",
+  "examples": 3,
+  "starter": {"js": "function longestPalindrome(s) {\n  \n}", "py": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string longestPalindrome(string s) {\n        \n    }\n};"},
+  "large": {"size": 1500, "pythonSize": 480, "input": "[\"ab\".repeat(n>>1)+\"cd\"+\"ba\".repeat(n>>1)]", "randomInput": "[text(n,()=>\"ab\"[random(2)])]"},
+  "accepts": {"js": "return got.length === expected.length && args[0].includes(got) && got === [...got].reverse().join('');"},
+  "tests": [
+    [["cbbd"], "bb"],
+    [["a"], "a"],
+    [["xracecary"], "racecar"]
+  ]
+}

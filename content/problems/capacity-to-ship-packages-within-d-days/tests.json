@@ -1,0 +1,20 @@
+{
+  "function": "shipWithinDays",
+  "params": ["weights", "days"],
+  "types": ["vector<int>", "int"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function shipWithinDays(weights, days) {\n  \n}", "py": "class Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int shipWithinDays(vector<int>& weights, int days) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 3000, "input": "[array(n,i=>1+i*37%500),9]"},
+  "tests": [
+    [[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5], 15],
+    [[[3, 2, 2, 4, 1, 4], 3], 6],
+    [[[7], 1], 7],
+    [[[1, 2, 3, 1, 1], 4], 3],
+    [[[5, 5, 5], 1], 15],
+    [[[4, 7, 3, 7, 9, 8, 3, 7, 3], 3], 21],
+    [[[4, 7, 2, 7, 7, 3, 1, 5, 2], 3], 14],
+    [[[6, 7, 8, 6, 2, 8, 3, 6, 4], 1], 50],
+    [[[7, 2, 6, 9, 2, 1, 8, 3, 4], 7], 9]
+  ]
+}

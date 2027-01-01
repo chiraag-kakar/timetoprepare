@@ -1,0 +1,11 @@
+{
+  "function": "MedianFinder",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class MedianFinder {\n  constructor() {\n    \n  }\n\n  addNum(num) {\n    \n  }\n\n  findMedian() {\n    \n  }\n}", "py": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass", "cpp": "class MedianFinder {\npublic:\n    MedianFinder() {\n        \n    }\n    void addNum(int num) {\n        \n    }\n    double findMedian() {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "calls(\"MedianFinder\",[],array(2*n,i=>i%2?[\"findMedian\",[]]:[\"addNum\",[random(100000)]]))"},
+  "tests": [
+    [[["MedianFinder", "addNum", "addNum", "findMedian", "addNum", "findMedian"], [[], [1], [2], [], [3], []]], [null, null, null, 1.5, null, 2]],
+    [[["MedianFinder", "addNum", "findMedian", "addNum", "findMedian"], [[], [-1], [], [-5], []]], [null, null, -1, null, -3]]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "function": "MyQueue",
+  "mode": "class",
+  "examples": 1,
+  "starter": {"js": "class MyQueue {\n  constructor() {\n    \n  }\n\n  push(x) {\n    \n  }\n\n  peek() {\n    \n  }\n\n  pop() {\n    \n  }\n\n  empty() {\n    \n  }\n}", "py": "class MyQueue:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass", "cpp": "class MyQueue {\npublic:\n    MyQueue() {\n        \n    }\n    void push(int x) {\n        \n    }\n    int peek() {\n        \n    }\n    int pop() {\n        \n    }\n    bool empty() {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "calls(\"MyQueue\",[],array(n,i=>[\"push\",[i]]),array(n,()=>[\"pop\",[]]))", "randomInput": "calls(\"MyQueue\",[],array(n,i=>i%3==2?[\"pop\",[]]:[\"push\",[i]]))"},
+  "tests": [
+    [[["MyQueue", "push", "push", "peek", "pop", "push", "pop", "pop", "empty"], [[], [1], [2], [], [], [3], [], [], []]], [null, null, null, 1, 1, null, 2, 3, true]]
+  ]
+}

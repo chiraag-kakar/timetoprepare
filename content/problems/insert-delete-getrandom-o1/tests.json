@@ -1,0 +1,11 @@
+{
+  "function": "RandomizedSet",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class RandomizedSet {\n  constructor() {\n    \n  }\n\n  insert(val) {\n    \n  }\n\n  remove(val) {\n    \n  }\n\n  getRandom() {\n    \n  }\n}", "py": "class RandomizedSet:\n    def __init__(self):\n        pass\n\n    def insert(self, val: int) -> bool:\n        pass\n\n    def remove(self, val: int) -> bool:\n        pass\n\n    def getRandom(self) -> int:\n        pass", "cpp": "class RandomizedSet {\npublic:\n    RandomizedSet() {\n        \n    }\n    bool insert(int val) {\n        \n    }\n    bool remove(int val) {\n        \n    }\n    int getRandom() {\n        \n    }\n};"},
+  "large": {"size": 95176, "pythonSize": 3807, "input": "calls(\"RandomizedSet\",[],array(n,i=>[\"insert\",[i]]),array(n,i=>[\"remove\",[i]]))", "randomInput": "calls(\"RandomizedSet\",[],array(2*n,()=>[[\"insert\",\"remove\"][random(2)],[random(60)]]))"},
+  "tests": [
+    [[["RandomizedSet", "insert", "remove", "insert", "remove", "insert", "getRandom"], [[], [1], [2], [2], [1], [2], []]], [null, true, false, true, true, false, 2]],
+    [[["RandomizedSet", "insert", "insert", "remove", "insert", "remove", "getRandom"], [[], [1], [2], [1], [2], [1], []]], [null, true, true, true, false, false, 2]]
+  ]
+}

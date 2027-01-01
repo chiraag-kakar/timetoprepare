@@ -1,0 +1,21 @@
+{
+  "function": "exist",
+  "params": ["board", "word"],
+  "types": ["vector<vector<char>>", "string"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function exist(board, word) {\n  \n}", "py": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool exist(vector<vector<char>>& board, string word) {\n        \n    }\n};"},
+  "large": {"size": 9, "pythonSize": 9, "input": "[array(5,()=>array(5,()=>\"A\")),\"A\".repeat(n)+\"B\"]", "randomInput": "(b=>[b,b[0].join(\"\")+b[1][7]+b[2][7]])(array(8,()=>array(8,()=>\"ABCD\"[random(4)])))"},
+  "tests": [
+    [[[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCCED"], true],
+    [[[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCB"], false],
+    [[[["a"]], "a"], true],
+    [[[["B"], ["B"], ["A"]], "AABA"], false],
+    [[[["B", "A", "A"], ["A", "B", "B"], ["A", "B", "A"], ["B", "A", "A"]], "ABB"], true],
+    [[[["B", "A", "B", "B"], ["A", "B", "B", "B"], ["B", "B", "A", "A"]], "BBA"], true],
+    [[[["A"], ["A"]], "AAA"], false],
+    [[[["B", "A", "B"]], "BA"], true],
+    [[[["A"]], "ABBAAB"], false],
+    [[[["A"], ["A"]], "BABBA"], false]
+  ]
+}

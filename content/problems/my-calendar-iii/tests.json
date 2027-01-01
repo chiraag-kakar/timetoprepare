@@ -1,0 +1,15 @@
+{
+  "function": "MyCalendarThree",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class MyCalendarThree {\n  constructor() {\n    \n  }\n\n  book(start, end) {\n    \n  }\n}", "py": "class MyCalendarThree:\n    def __init__(self):\n        pass\n\n    def book(self, start: int, end: int) -> int:\n        pass", "cpp": "class MyCalendarThree {\npublic:\n    MyCalendarThree() {\n        \n    }\n    int book(int start, int end) {\n        \n    }\n};"},
+  "large": {"size": 1500, "pythonSize": 300, "input": "calls(\"MyCalendarThree\",[],array(n,i=>[\"book\",[i,i+n]]))"},
+  "tests": [
+    [[["MyCalendarThree", "book", "book", "book", "book", "book", "book"], [[], [10, 20], [50, 60], [10, 40], [5, 15], [5, 10], [25, 55]]], [null, 1, 1, 2, 3, 3, 3]],
+    [[["MyCalendarThree", "book", "book"], [[], [1, 5], [5, 9]]], [null, 1, 1]],
+    [[["MyCalendarThree", "book", "book", "book", "book", "book", "book", "book", "book", "book"], [[], [8, 9], [10, 14], [8, 11], [0, 6], [4, 10], [11, 16], [11, 13], [10, 16], [11, 17]]], [null, 1, 1, 2, 2, 3, 3, 3, 4, 5]],
+    [[["MyCalendarThree", "book", "book", "book", "book", "book", "book", "book", "book", "book"], [[], [7, 12], [0, 1], [6, 10], [8, 13], [12, 15], [0, 2], [6, 10], [3, 4], [5, 10]]], [null, 1, 1, 2, 3, 3, 3, 4, 4, 5]],
+    [[["MyCalendarThree", "book", "book", "book", "book", "book", "book", "book", "book", "book"], [[], [3, 7], [9, 10], [0, 4], [11, 12], [2, 7], [4, 6], [10, 11], [8, 13], [6, 7]]], [null, 1, 1, 2, 2, 3, 3, 3, 3, 3]],
+    [[["MyCalendarThree", "book", "book", "book", "book", "book", "book", "book", "book", "book"], [[], [3, 5], [11, 15], [8, 13], [7, 11], [10, 12], [3, 9], [2, 7], [6, 12], [0, 6]]], [null, 1, 1, 2, 2, 3, 3, 3, 4, 4]]
+  ]
+}

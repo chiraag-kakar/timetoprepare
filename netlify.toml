@@ -13,6 +13,37 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Pages that were removed lead to the nearest one that remains.
+[[redirects]]
+  from = "/library/*"
+  to = "/dsa"
+  status = 301
+
+[[redirects]]
+  from = "/cses/*"
+  to = "/dsa"
+  status = 301
+
+[[redirects]]
+  from = "/similar/*"
+  to = "/dsa"
+  status = 301
+
+[[redirects]]
+  from = "/structures-and-algorithms/*"
+  to = "/toolkit"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/quality"
+  status = 301
+
+[[redirects]]
+  from = "/about-library"
+  to = "/quality"
+  status = 301
+
 # Every page has its own address, such as /problems/two-sum. There is only one
 # document behind them: real files are served as they are, all other addresses get index.html.
 [[redirects]]

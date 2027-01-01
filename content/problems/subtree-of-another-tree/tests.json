@@ -1,0 +1,21 @@
+{
+  "function": "isSubtree",
+  "params": ["root", "subRoot"],
+  "types": ["TreeNode*", "TreeNode*"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction isSubtree(root, subRoot) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 9600, "input": "[array(n,()=>1),array(127,i=>i==126?2:1)]", "randomInput": "(t=>[t,array(7,l=>t.slice(2**(l+1)-1,2**(l+1)-1+2**l)).flat()])(array(255,()=>random(5)))"},
+  "tests": [
+    [[[3, 4, 5, 1, 2], [4, 1, 2]], true],
+    [[[3, 4, 5, 1, 2, null, null, null, null, 0], [4, 1, 2]], false],
+    [[[12], [2]], false],
+    [[[1], [0]], false],
+    [[[2, null, 0], [1, null, 1]], false],
+    [[[2, null, 1, null, 2, 1], [0]], false],
+    [[[2, null, 1, 1, 2, null, null, 1, null, null, 0], [2, null, 2]], false],
+    [[[0, null, 2, null, 0, 0, 0, null, null, 2, 2, null, 2], [0, null, 1, null, 1]], false],
+    [[[2, 1, 2, null, null, 0, 1, null, 1, 0, 2, 2, null, null, null, null, null, 0, null, 2], [0]], true],
+    [[[1, 1, 0, 2, null, 1, 2, null, null, 1, 1, 2, 2, 2, 2, 2, 2, 0, null, null, null, 2, 0, 0, 0, null, null, null, null, 0, 0, null, 1, 1, 2, 0, 2, null, 0, 2, 1, 0, 1, 1, 2, null, null, 2, 0, null, null, null, 2, null, null, null, 2, null, 2, null, null, null, null, null, null, null, null, 1, null, null, null, null, null, 1], [0, null, 0, null, 2]], false]
+  ]
+}

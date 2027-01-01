@@ -1,0 +1,20 @@
+{
+  "function": "minCostClimbingStairs",
+  "params": ["cost"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function minCostClimbingStairs(cost) {\n  \n}", "py": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int minCostClimbingStairs(vector<int>& cost) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 15000, "input": "[array(n,i=>i*37%101)]"},
+  "tests": [
+    [[[10, 15, 20]], 15],
+    [[[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]], 6],
+    [[[0, 0]], 0],
+    [[[5, 3]], 3],
+    [[[1, 2, 3, 4]], 4],
+    [[[5, 1, 5, 8, 2, 4, 7, 8, 2, 7, 5]], 22],
+    [[[9, 6, 6, 4, 4, 8, 4, 9, 6, 2, 0]], 24],
+    [[[0, 0, 7, 1, 2, 8, 4, 3, 0, 8, 8]], 15],
+    [[[7, 1, 5, 1, 6, 2, 0, 4, 6, 6, 1, 0]], 11]
+  ]
+}

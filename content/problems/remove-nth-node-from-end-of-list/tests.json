@@ -1,0 +1,21 @@
+{
+  "function": "removeNthFromEnd",
+  "params": ["head", "n"],
+  "types": ["ListNode*", "int"],
+  "returns": "ListNode*",
+  "examples": 3,
+  "starter": {"js": "// ListNode has: val, next\nfunction removeNthFromEnd(head, n) {\n  \n}", "py": "# ListNode has: val, next\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass", "cpp": "// ListNode has: val, next\nclass Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 6940, "input": "[array(n,i=>i),n>>1]"},
+  "tests": [
+    [[[1, 2, 3, 4, 5], 2], [1, 2, 3, 5]],
+    [[[1], 1], []],
+    [[[1, 2], 2], [2]],
+    [[[4], 1], []],
+    [[[5, 2], 2], [2]],
+    [[[4, 7, 3, 9], 3], [4, 3, 9]],
+    [[[7, 6, 1, 4, 5, 6], 3], [7, 6, 1, 5, 6]],
+    [[[6, 7, 4, 1, 3, 9, 7, 8], 7], [6, 4, 1, 3, 9, 7, 8]],
+    [[[2, 5, 0, 2, 4, 8, 7, 8, 6, 1, 4], 7], [2, 5, 0, 2, 8, 7, 8, 6, 1, 4]],
+    [[[5, 6, 8, 4, 1, 4, 7, 0, 0, 8, 9, 4, 5, 9, 5, 4, 3, 1, 8, 1, 9, 6, 1, 4, 2, 2, 1, 6, 6, 5, 6, 6, 7, 5, 5, 2, 2, 8, 8, 6], 19], [5, 6, 8, 4, 1, 4, 7, 0, 0, 8, 9, 4, 5, 9, 5, 4, 3, 1, 8, 1, 9, 1, 4, 2, 2, 1, 6, 6, 5, 6, 6, 7, 5, 5, 2, 2, 8, 8, 6]]
+  ]
+}

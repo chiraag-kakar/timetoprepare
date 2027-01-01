@@ -1,0 +1,22 @@
+{
+  "function": "removeKdigits",
+  "params": ["num", "k"],
+  "types": ["string", "int"],
+  "returns": "string",
+  "examples": 4,
+  "starter": {"js": "function removeKdigits(num, k) {\n  \n}", "py": "class Solution:\n    def removeKdigits(self, num: str, k: int) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string removeKdigits(string num, int k) {\n        \n    }\n};"},
+  "large": {"size": 34, "pythonSize": 24, "input": "[text(n,()=>String(1+random(9))),n>>1]"},
+  "tests": [
+    [["1432219", 3], "1219"],
+    [["10200", 1], "200"],
+    [["10", 2], "0"],
+    [["112", 1], "11"],
+    [["12", 1], "1"],
+    [["124", 1], "12"],
+    [["18512", 4], "1"],
+    [["1616565", 1], "116565"],
+    [["193300289", 4], "289"],
+    [["196100511172", 9], "1"],
+    [["16023828818571533142044103806854050784856", 18], "1044103806854050784856"]
+  ]
+}

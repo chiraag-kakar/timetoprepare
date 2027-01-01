@@ -1,0 +1,20 @@
+{
+  "function": "countSubstrings",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function countSubstrings(s) {\n  \n}", "py": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int countSubstrings(string s) {\n        \n    }\n};"},
+  "large": {"size": 1500, "pythonSize": 480, "input": "[\"a\".repeat(n)]", "randomInput": "[text(n,()=>\"ab\"[random(2)])]"},
+  "tests": [
+    [["abc"], 3],
+    [["aaa"], 6],
+    [["b"], 1],
+    [["aa"], 3],
+    [["baab"], 6],
+    [["babbba"], 11],
+    [["bababbbb"], 18],
+    [["bbbbbbbaabb"], 36],
+    [["baabbbaaabbbbbaaababbbbaabbbbbabaaabbaaa"], 109]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "function": "maxCoins",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function maxCoins(nums) {\n  \n}", "py": "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int maxCoins(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 11, "pythonSize": 11, "input": "[array(n,()=>1+random(100))]"},
+  "tests": [
+    [[[3, 1, 5, 8]], 167],
+    [[[1, 5]], 10],
+    [[[7]], 7],
+    [[[9]], 9],
+    [[[8, 5]], 48],
+    [[[9, 6, 6, 1]], 396],
+    [[[4, 1, 7, 2, 5, 2]], 290],
+    [[[9, 2, 5, 3, 3, 3, 2]], 468],
+    [[[7, 2, 9, 4, 1, 1, 7]], 910],
+    [[[6, 9, 8, 7, 1, 5, 7]], 1652]
+  ]
+}

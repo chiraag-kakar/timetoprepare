@@ -1,0 +1,22 @@
+{
+  "function": "kClosest",
+  "mode": "any-order",
+  "params": ["points", "k"],
+  "types": ["vector<vector<int>>", "int"],
+  "returns": "vector<vector<int>>",
+  "examples": 2,
+  "starter": {"js": "function kClosest(points, k) {\n  \n}", "py": "class Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 2000, "input": "[mixed(array(n,i=>[i,0])),n>>2]"},
+  "tests": [
+    [[[[1, 3], [-2, 2]], 1], [[-2, 2]]],
+    [[[[3, 3], [5, -1], [-2, 4]], 2], [[-2, 4], [3, 3]]],
+    [[[[0, 0]], 1], [[0, 0]]],
+    [[[[3, 3], [0, 5]], 1], [[3, 3]]],
+    [[[[0, 1], [1, 2], [2, 2]], 3], [[0, 1], [1, 2], [2, 2]]],
+    [[[[-5, 4], [6, -5], [4, 6]], 2], [[-5, 4], [4, 6]]],
+    [[[[10, 0], [0, 9], [-8, 0], [0, -7], [6, 0]], 3], [[-8, 0], [0, -7], [6, 0]]],
+    [[[[1, 1], [1, 1], [5, 5]], 2], [[1, 1], [1, 1]]],
+    [[[[10000, 10000], [-10000, 9999], [1, 2]], 2], [[-10000, 9999], [1, 2]]],
+    [[[[7, 1], [2, 2], [-3, 1], [0, 6], [4, -4], [1, 0]], 4], [[-3, 1], [1, 0], [2, 2], [4, -4]]]
+  ]
+}

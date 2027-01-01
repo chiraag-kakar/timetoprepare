@@ -1,0 +1,21 @@
+{
+  "name": "timetoprepare",
+  "private": true,
+  "type": "module",
+  "description": "A study portal for mid-level, senior and staff engineering interviews",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "preload": "node tools/preload.mjs",
+    "lint": "npx eslint src tools",
+    "format": "npx prettier --write src tools styles index.html",
+    "test:browser": "python3 tests/browser.py",
+    "test:cpp": "node tests/cpp.mjs"
+  },
+  "prettier": {
+    "printWidth": 140,
+    "singleQuote": true,
+    "arrowParens": "avoid",
+    "embeddedLanguageFormatting": "off"
+  }
+}

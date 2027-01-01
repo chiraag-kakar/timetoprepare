@@ -1,0 +1,22 @@
+{
+  "function": "isValidBST",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "bool",
+  "examples": 4,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction isValidBST(root) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        \n    }\n};"},
+  "large": {"size": 18, "pythonSize": 15, "shownSize": 265145, "shownPythonSize": 32767, "input": "(t=>[[2**n+3001,...array(3000,i=>[2**n+3000-i,null]).flat(),t[0],null,...t.slice(1)]])(searchTree(n))", "pythonInput": "[searchTree(n)]", "randomInput": "(t=>{t[t.length-1]=1;return [t]})(searchTree(9))"},
+  "tests": [
+    [[[2, 1, 3]], true],
+    [[[5, 1, 4, null, null, 3, 6]], false],
+    [[[5, 4, 6, null, null, 3, 7]], false],
+    [[[2, 2, 2]], false],
+    [[[1]], true],
+    [[[-1, null, 0]], true],
+    [[[9, 1, null, null, 7, 4]], true],
+    [[[-3, 5, null, 2, 2, null, null, 5, null, 7]], false],
+    [[[28, 6, null, 0, 12, null, null, 10, 18, null, null, 13, 26]], true],
+    [[[38, 32, null, 9, null, 2, 13, 1, 6, 12, 28, null, null, null, null, null, null, 24, null, null, 27]], true],
+    [[[91, 14, 122, 5, 35, 119, null, 4, 10, 19, 82, 116, null, 2, null, null, null, 15, 34, 49, 83, 106, 117, null, null, null, null, 30, null, 48, 61, null, null, 100, 107, null, null, 21, 33, 46, null, 57, 75, 96, 103, null, null, null, 25, null, null, null, null, 54, null, 66, 77, null, 97, null, null, null, null, 53, 56, null, 71, null, 78, null, null, 50]], true]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "function": "carPooling",
+  "params": ["trips", "capacity"],
+  "types": ["vector<vector<int>>", "int"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function carPooling(trips, capacity) {\n  \n}", "py": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool carPooling(vector<vector<int>>& trips, int capacity) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 32000, "input": "[array(n,()=>{const a=random(800);return [1+random(5),a,a+1+random(199)]}),5*n]", "randomInput": "[array(300,()=>{const a=random(800);return [1+random(5),a,a+1+random(199)]}),60]"},
+  "tests": [
+    [[[[2, 1, 5], [3, 3, 7]], 4], false],
+    [[[[2, 1, 5], [3, 3, 7]], 5], true],
+    [[[[2, 1, 5], [3, 5, 7]], 3], true],
+    [[[[1, 5, 11]], 5], true],
+    [[[[5, 15, 16], [3, 20, 23]], 5], true],
+    [[[[4, 12, 18], [4, 2, 8], [3, 0, 2], [3, 9, 13]], 12], true],
+    [[[[2, 16, 20], [2, 20, 24], [5, 4, 9], [1, 19, 22], [3, 18, 23], [4, 4, 10]], 12], true],
+    [[[[2, 10, 14], [3, 14, 19], [2, 7, 10], [2, 14, 19], [3, 6, 9], [2, 19, 25], [2, 4, 10], [5, 10, 15]], 9], false],
+    [[[[2, 5, 8], [3, 6, 12], [2, 3, 9], [2, 3, 7], [2, 4, 7], [4, 9, 12], [1, 6, 12], [3, 3, 5], [4, 12, 13], [4, 0, 4], [5, 7, 13]], 8], false],
+    [[[[1, 14, 16], [5, 8, 14], [1, 12, 18], [4, 7, 13], [5, 18, 24], [4, 20, 22], [5, 20, 22], [1, 5, 9], [3, 13, 16], [1, 20, 24], [4, 7, 13], [2, 20, 23]], 10], false]
+  ]
+}

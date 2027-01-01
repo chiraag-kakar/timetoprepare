@@ -1,0 +1,21 @@
+{
+  "function": "numDecodings",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "function numDecodings(s) {\n  \n}", "py": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int numDecodings(string s) {\n        \n    }\n};"},
+  "large": {"size": 40, "pythonSize": 40, "input": "[\"1\".repeat(n)]", "randomInput": "[text(40,()=>\"123\"[random(3)])]"},
+  "tests": [
+    [["12"], 2],
+    [["226"], 3],
+    [["06"], 0],
+    [["2101"], 1],
+    [["1"], 1],
+    [["2311"], 4],
+    [["030112"], 0],
+    [["10011100"], 0],
+    [["23011112022"], 0],
+    [["21211321102223212301"], 0]
+  ]
+}

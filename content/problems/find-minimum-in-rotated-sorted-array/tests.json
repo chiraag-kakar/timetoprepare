@@ -1,0 +1,21 @@
+{
+  "function": "findMin",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function findMin(nums) {\n  \n}", "py": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int findMin(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 200000, "input": "[array(n,i=>(i+(n>>2))%n)]", "randomInput": "[array(n,i=>(i+(n>>2))%n*3-500)]", "countedReads": 1},
+  "tests": [
+    [[[3, 4, 5, 1, 2]], 1],
+    [[[4, 5, 6, 7, 0, 1, 2]], 0],
+    [[[11, 13, 15]], 11],
+    [[[-82]], -82],
+    [[[-74, 42]], -74],
+    [[[24, -79, 2, 13]], -79],
+    [[[49, 68, -60, -51, -41, -35]], -60],
+    [[[28, 34, 35, 37, 41, 3, 19, 27]], 3],
+    [[[76, -80, -45, -29, -14, -7, 7, 54, 62, 63, 67]], -80],
+    [[[-17, -14, -11, -3, 2, 3, 4, 7, 8, 9, 15, 17, 24, 34, 36, 37, 40, 44, 52, 53, 59, 73, 74, 75, -89, -85, -75, -71, -70, -64, -56, -51, -44, -41, -38, -34, -33, -32, -28, -19]], -89]
+  ]
+}

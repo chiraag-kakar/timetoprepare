@@ -1,0 +1,18 @@
+{
+  "function": "isPalindrome",
+  "params": ["x"],
+  "types": ["int"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "function isPalindrome(x) {\n  \n}", "py": "class Solution:\n    def isPalindrome(self, x: int) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isPalindrome(int x) {\n        \n    }\n};"},
+  "large": {"size": 1234554321, "pythonSize": 1234554321, "input": "[n]"},
+  "tests": [
+    [[121], true],
+    [[-121], false],
+    [[10], false],
+    [[0], true],
+    [[1221], true],
+    [[2147447412], true],
+    [[96655669], true]
+  ]
+}

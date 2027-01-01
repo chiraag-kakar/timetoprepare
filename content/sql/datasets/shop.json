@@ -1,0 +1,5 @@
+{
+  "tables": ["customers", "products", "orders", "order_items"],
+  "description": "customers(id, name, city)\nproducts(id, name, category, price)\norders(id, customer_id, day, status)        status: paid, open or cancelled\norder_items(order_id, product_id, qty)",
+  "note": "Prices are in whole euros. Days are texts such as `2026-03-01`, so they can be compared and sorted."
+}

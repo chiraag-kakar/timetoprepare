@@ -1,0 +1,22 @@
+{
+  "function": "asteroidCollision",
+  "params": ["asteroids"],
+  "types": ["vector<int>"],
+  "returns": "vector<int>",
+  "examples": 4,
+  "starter": {"js": "function asteroidCollision(asteroids) {\n  \n}", "py": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> asteroidCollision(vector<int>& asteroids) {\n        \n    }\n};"},
+  "large": {"size": 103865, "pythonSize": 27419, "input": "[array(n,i=>i<n/2?n-i:-(i-(n>>1)+1))]", "randomInput": "[array(n,()=>(1+random(99))*(random(2)?1:-1))]"},
+  "tests": [
+    [[[5, 10, -5]], [5, 10]],
+    [[[8, -8]], []],
+    [[[10, 2, -5]], [10]],
+    [[[-2, -1, 1, 2]], [-2, -1, 1, 2]],
+    [[[1, 7, -6]], [1, 7]],
+    [[[-3, -2]], [-3, -2]],
+    [[[-8, -5, -8, -7]], [-8, -5, -8, -7]],
+    [[[-7, 9, 1, -5, -9, -3]], [-7, -3]],
+    [[[-1, 8, -9, 1, -9, -3, 1, 1]], [-1, -9, -9, -3, 1, 1]],
+    [[[-9, 6, 3, 1, -4, -8, 4, -8, -7, 1, 6]], [-9, -8, -8, -7, 1, 6]],
+    [[[3, -1, 5, -9, -9, 1, 9, 1, -8, 4, 1, -4, -7, -9, -5, -3, -5, 7, -7, 2, 2, 4, 2, 8, 9, 8, -5, 9, 1, -2, -1, 6, -8, 1, 8, 5, 8, -1, 2, 7]], [-9, -9, -5, -3, -5, 2, 2, 4, 2, 8, 9, 8, 9, 1, 8, 5, 8, 2, 7]]
+  ]
+}

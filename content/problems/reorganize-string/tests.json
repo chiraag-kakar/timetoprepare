@@ -1,0 +1,20 @@
+{
+  "function": "reorganizeString",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function reorganizeString(s) {\n  \n}", "py": "class Solution:\n    def reorganizeString(self, s: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string reorganizeString(string s) {\n        \n    }\n};"},
+  "accepts": {"js": "const sorted = text => [...text].sort().join(''); return got.length === expected.length && (got === '' || sorted(got) === sorted(args[0])) && [...got].every((letter, i) => letter !== got[i - 1]);", "cpp": "if(g.size()!=w.size())return false;for(size_t i=1;i<g.size();i++)if(g[i]==g[i-1])return false;if(w.empty())return true;sort(a.begin(),a.end());sort(g.begin(),g.end());return a==g;"},
+  "tests": [
+    [["aab"], "aba"],
+    [["aaab"], ""],
+    [["a"], "a"],
+    [["aabbb"], "babab"],
+    [["vvvlo"], "vovlv"],
+    [["ababacaab"], "ababacaba"],
+    [["bbaaacacb"], "abacbacba"],
+    [["babacacba"], "abacbacba"],
+    [["abbbacbbb"], ""]
+  ]
+}

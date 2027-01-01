@@ -1,0 +1,21 @@
+{
+  "function": "maxDepth",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction maxDepth(root) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    int maxDepth(TreeNode* root) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 7843, "input": "[array(n,i=>i%100)]"},
+  "tests": [
+    [[[3, 9, 20, null, null, 15, 7]], 3],
+    [[[1, null, 2]], 2],
+    [[[]], 0],
+    [[[-3]], 1],
+    [[[9, null, 9]], 2],
+    [[[6, 6, -5, null, null, -6]], 3],
+    [[[-1, -5, -8, null, null, 5, null, -9, null, null, 6]], 5],
+    [[[4, -6, -7, -6, null, 8, null, null, null, null, 7, null, 2, -7]], 6],
+    [[[5, -1, -5, -9, -1, null, 0, -6, 3, null, null, null, 2, null, -4, null, null, 1]], 5],
+    [[[-1, -5, 8, 2, 2, -4, 2, -2, 2, -5, -8, -1, 2, -6, 2, null, null, -9, 3, 3, 0, null, null, 7, -2, -4, -4, 0, null, null, -6, -6, null, null, -1, -9, null, null, null, 5, 2, -2, -3, null, null, 6, -2, null, null, null, 3, null, null, null, null, null, null, null, null, null, null, null, -9, 6, -2, null, null, null, null, null, null, null, null, null, null, 6, -6]], 8]
+  ]
+}

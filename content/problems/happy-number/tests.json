@@ -1,0 +1,17 @@
+{
+  "function": "isHappy",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "function isHappy(n) {\n  \n}", "py": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isHappy(int n) {\n        \n    }\n};"},
+  "tests": [
+    [[19], true],
+    [[2], false],
+    [[1], true],
+    [[7], true],
+    [[2147483647], false],
+    [[100], true],
+    [[3254], false]
+  ]
+}

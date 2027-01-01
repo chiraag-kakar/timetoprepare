@@ -1,0 +1,22 @@
+{
+  "function": "calculate",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "function calculate(s) {\n  \n}", "py": "class Solution:\n    def calculate(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int calculate(string s) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 7465, "input": "[text(n,i=>(i?\"+-\"[i%2]:\"\")+\"1*2\")]", "randomInput": "[array(n,i=>(i?\"+-*/\"[random(4)]:\"\")+(1+random(9))).join(\"\")]"},
+  "tests": [
+    [["3+2*2"], 7],
+    [[" 3/2 "], 1],
+    [["14-3/2"], 13],
+    [["2*3-4*5"], -14],
+    [["6"], 6],
+    [["9- 6"], 3],
+    [["9/ 6+ 6* 8"], 49],
+    [["9* 4- 6- 3- 1/ 7"], 27],
+    [["8/ 5- 2- 5* 5* 2- 2- 5"], -58],
+    [["6/ 6/ 2/ 6- 5* 9+ 3* 4+ 4+ 7/ 4"], -28],
+    [["1+2*3-8/3"], 5]
+  ]
+}

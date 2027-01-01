@@ -1,0 +1,23 @@
+{
+  "function": "lengthOfLongestSubstring",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 5,
+  "starter": {"js": "function lengthOfLongestSubstring(s) {\n  \n}", "py": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        \n    }\n};"},
+  "large": {"size": 1500, "pythonSize": 1500, "input": "[text(n,i=>String.fromCharCode(200+i%5000))]"},
+  "tests": [
+    [["abcabcbb"], 3],
+    [["bbbbb"], 1],
+    [["pwwkew"], 3],
+    [["abba"], 2],
+    [[""], 0],
+    [["b"], 1],
+    [["ce"], 2],
+    [["fdce"], 4],
+    [["aeeddb"], 2],
+    [["fbceafdd"], 6],
+    [["fbceaddeaec"], 6],
+    [["abdeececdeebbbbabfcceecdebbadcacfdabceac"], 6]
+  ]
+}

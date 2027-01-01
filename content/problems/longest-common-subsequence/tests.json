@@ -1,0 +1,21 @@
+{
+  "function": "longestCommonSubsequence",
+  "params": ["text1", "text2"],
+  "types": ["string", "string"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function longestCommonSubsequence(text1, text2) {\n  \n}", "py": "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        \n    }\n};"},
+  "large": {"size": 17, "pythonSize": 17, "input": "[\"a\".repeat(n),\"b\".repeat(n)]", "randomInput": "[text(300,()=>letter(random(4))),text(300,()=>letter(random(4)))]"},
+  "tests": [
+    [["abcde", "ace"], 3],
+    [["abc", "def"], 0],
+    [["bsbininm", "jmjkbkjkv"], 1],
+    [["b", "cb"], 1],
+    [["ac", "aaacaaca"], 2],
+    [["ccaa", "ab"], 1],
+    [["cbaaab", "ccaa"], 3],
+    [["cacbccaa", "aa"], 2],
+    [["caacabbcbcb", "bacaac"], 4],
+    [["babcbbcbccba", "c"], 1]
+  ]
+}

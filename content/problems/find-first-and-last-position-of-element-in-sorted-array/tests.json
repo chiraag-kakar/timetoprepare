@@ -1,0 +1,22 @@
+{
+  "function": "searchRange",
+  "params": ["nums", "target"],
+  "types": ["vector<int>", "int"],
+  "returns": "vector<int>",
+  "examples": 4,
+  "starter": {"js": "function searchRange(nums, target) {\n  \n}", "py": "class Solution:\n    def searchRange(self, nums: List[int], target: int) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> searchRange(vector<int>& nums, int target) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 200000, "input": "[array(n,i=>i>>3),n>>5]", "countedReads": 1},
+  "tests": [
+    [[[5, 7, 7, 8, 8, 10], 8], [3, 4]],
+    [[[5, 7, 7, 8, 8, 10], 6], [-1, -1]],
+    [[[], 0], [-1, -1]],
+    [[[2, 2], 2], [0, 1]],
+    [[[3], 6], [-1, -1]],
+    [[[0, 0], 3], [-1, -1]],
+    [[[0, 3, 4, 6], 7], [-1, -1]],
+    [[[0, 0, 1, 1, 1, 4], 2], [-1, -1]],
+    [[[0, 1, 2, 3, 4, 6, 6, 6], 4], [4, 4]],
+    [[[0, 1, 2, 3, 3, 3, 4, 4, 5, 5, 5], 3], [3, 5]],
+    [[[0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 6], 3], [21, 30]]
+  ]
+}

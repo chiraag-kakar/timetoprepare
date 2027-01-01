@@ -1,0 +1,21 @@
+{
+  "function": "minRemoveToMakeValid",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function minRemoveToMakeValid(s) {\n  \n}", "py": "class Solution:\n    def minRemoveToMakeValid(self, s: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string minRemoveToMakeValid(string s) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 30000, "input": "[text(n,()=>\"(\")]"},
+  "accepts": {"js": "if (got.length !== expected.length) return false; let open = 0, at = 0; for (const c of got) { open += c === '(' ? 1 : c === ')' ? -1 : 0; if (open < 0) return false; } for (const c of args[0]) if (c === got[at]) at++; const letters = text => text.replace(/[()]/g, ''); return open === 0 && at === got.length && letters(got) === letters(args[0]);", "cpp": "if(g.size()!=w.size())return false;int n=0;size_t i=0;string x,y;for(char c:g){n+=c=='('?1:c==')'?-1:0;if(n<0)return false;if(c!='('&&c!=')')x+=c;}for(char c:a){if(i<g.size()&&c==g[i])i++;if(c!='('&&c!=')')y+=c;}return !n&&i==g.size()&&x==y;"},
+  "tests": [
+    [["lee(t(c)o)de)"], "lee(t(c)o)de"],
+    [["a)b(c)d"], "ab(c)d"],
+    [["))(("], ""],
+    [["abc"], "abc"],
+    [["(a(b(c)d)"], "a(b(c)d)"],
+    [[")a((()()()a"], "a()()()a"],
+    [["((()())((aa"], "(()())aa"],
+    [["a()aaa()((()"], "a()aaa()()"],
+    [[")())(())()()"], "()(())()()"]
+  ]
+}

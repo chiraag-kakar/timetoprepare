@@ -1,0 +1,11 @@
+{
+  "function": "NumArray",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class NumArray {\n  constructor(start) {\n    \n  }\n\n  sumRange(left, right) {\n    \n  }\n\n  update(index, val) {\n    \n  }\n}", "py": "class NumArray:\n    def __init__(self, start: List[int]):\n        pass\n\n    def sumRange(self, left: int, right: int) -> int:\n        pass\n\n    def update(self, index: int, val: int) -> None:\n        pass", "cpp": "class NumArray {\npublic:\n    NumArray(vector<int>& start) {\n        \n    }\n    int sumRange(int left, int right) {\n        \n    }\n    void update(int index, int val) {\n        \n    }\n};"},
+  "large": {"size": 84976, "pythonSize": 3399, "input": "calls(\"NumArray\",[array(n,()=>1)],array(n,()=>[\"sumRange\",[0,n-1]]))", "randomInput": "calls(\"NumArray\",[array(n,()=>random(99))],array(n,i=>i%2?[\"update\",[random(n),random(99)]]:(a=>[\"sumRange\",[a,a+random(n-a)]])(random(n))))"},
+  "tests": [
+    [[["NumArray", "sumRange", "update", "sumRange"], [[[1, 3, 5]], [0, 2], [1, 2], [0, 2]]], [null, 9, null, 8]],
+    [[["NumArray", "sumRange", "update", "update", "sumRange", "sumRange"], [[[7, 2, 7, 2, 0]], [0, 4], [4, 6], [0, 2], [0, 4], [2, 3]]], [null, 18, null, null, 19, 9]]
+  ]
+}

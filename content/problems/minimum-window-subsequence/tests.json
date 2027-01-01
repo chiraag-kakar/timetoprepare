@@ -1,0 +1,22 @@
+{
+  "function": "minWindow",
+  "params": ["s1", "s2"],
+  "types": ["string", "string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function minWindow(s1, s2) {\n  \n}", "py": "class Solution:\n    def minWindow(self, s1: str, s2: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string minWindow(string s1, string s2) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 60000, "input": "[\"a\".repeat(n)+\"b\",\"ab\"]", "randomInput": "[text(n,()=>letter(random(6))),\"abcde\"]"},
+  "tests": [
+    [["abcdebdde", "bde"], "bcde"],
+    [["jmeqksfrsdcmsiwvaovztaqenprpvnbstl", "u"], ""],
+    [["abcdebdde", "bed"], "bcdebd"],
+    [["cnhczmccqouqadqtmjjzl", "mm"], "mccqouqadqtm"],
+    [["a", "a"], "a"],
+    [["ab", "ba"], ""],
+    [["abab", "ab"], "ab"],
+    [["aabbcc", "abc"], "abbc"],
+    [["fgrqsqsnodwmxzkzxwqegkndaa", "kzed"], "kzxwqegknd"],
+    [["bacbab", "bab"], "bab"],
+    [["xaxbxcabc", "abc"], "abc"]
+  ]
+}

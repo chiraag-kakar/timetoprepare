@@ -1,0 +1,11 @@
+{
+  "function": "LRUCache",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class LRUCache {\n  constructor(capacity) {\n    \n  }\n\n  put(key, value) {\n    \n  }\n\n  get(key) {\n    \n  }\n}", "py": "class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass\n\n    def get(self, key: int) -> int:\n        pass", "cpp": "class LRUCache {\npublic:\n    LRUCache(int capacity) {\n        \n    }\n    void put(int key, int value) {\n        \n    }\n    int get(int key) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "calls(\"LRUCache\",[n],array(n,i=>[\"put\",[i,i]]),array(n,i=>[\"get\",[i]]))", "randomInput": "calls(\"LRUCache\",[50],array(2*n,i=>random(2)?[\"put\",[random(90),i]]:[\"get\",[random(90)]]))"},
+  "tests": [
+    [[["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"], [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]], [null, null, null, 1, null, -1, null, -1, 3, 4]],
+    [[["LRUCache", "put", "put", "put", "get", "get"], [[2], [1, 1], [2, 2], [1, 9], [1], [2]]], [null, null, null, null, 9, 2]]
+  ]
+}

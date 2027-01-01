@@ -1,0 +1,17 @@
+{
+  "function": "isValidJson",
+  "params": ["text"],
+  "types": ["string"],
+  "returns": "bool",
+  "examples": 6,
+  "starter": {"js": "function isValidJson(text) {\n  \n}", "py": "class Solution:\n    def isValidJson(self, text: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isValidJson(string text) {\n        \n    }\n};"},
+  "large": {"size": 5000, "pythonSize": 1600, "input": "[\"[\"+array(n,i=>`{\"a\":${i},\"b\":[true,null,\"x\"]}`).join(\", \")+\"]\"]", "randomInput": "[\"[\"+array(n>>2,i=>`{\"a\":${i},\"b\":[true,null,\"x\"]}`).join(\", \")+\",]\"]"},
+  "tests": [
+    [["{\"a\": [1, 2.5, -3e2], \"b\": {\"c\": null}}"], true],
+    [["[1, 2,]"], false],
+    [[" [true, false, \"q\\\"\\u00e9\", {}, [], 0.5, -0, {\"x\": [[[]]]}] "], true],
+    [["[01]"], false],
+    [["\"open"], false],
+    [["{} {}"], false]
+  ]
+}

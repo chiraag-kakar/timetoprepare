@@ -1,0 +1,12 @@
+{
+  "function": "BoundedQueue",
+  "params": ["size"],
+  "examples": 2,
+  "starter": {"js": "class BoundedQueue {\n  constructor(size) {\n    \n  }\n\n  async put(x) {\n    \n  }\n\n  async take() {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const q=new BoundedQueue(2);(async()=>{for(const x of [1,2,3,4]){await q.put(x);say('put '+x)}})();(async()=>{await wait(10);for(let i=0;i<4;i++){say('got '+await q.take());await wait(10)}})();const e=new BoundedQueue(1),R=[];e.take().then(x=>R.push('first '+x));e.take().then(x=>R.push('second '+x));at(5,()=>{e.put('a');e.put('b')});return run(500).then(()=>[log.filter(x=>x[1].startsWith('put')),log.filter(x=>x[1].startsWith('got')),R]);"},
+  "tests": [
+    [[], [[0, "put 1"], [0, "put 2"], [10, "put 3"], [20, "put 4"]]],
+    [[], [[10, "got 1"], [20, "got 2"], [30, "got 3"], [40, "got 4"]]],
+    [[], ["first a", "second b"]]
+  ]
+}

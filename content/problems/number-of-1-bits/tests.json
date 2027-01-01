@@ -1,0 +1,20 @@
+{
+  "function": "hammingWeight",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function hammingWeight(n) {\n  \n}", "py": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int hammingWeight(int n) {\n        \n    }\n};"},
+  "tests": [
+    [[11], 3],
+    [[128], 1],
+    [[2147483645], 30],
+    [[277383011], 11],
+    [[1720017877], 16],
+    [[931441796], 13],
+    [[1245513758], 13],
+    [[527757255], 21],
+    [[530401872], 15],
+    [[493245861], 16]
+  ]
+}

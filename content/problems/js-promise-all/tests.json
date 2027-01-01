@@ -1,0 +1,14 @@
+{
+  "function": "promiseAll",
+  "params": ["items"],
+  "examples": 2,
+  "starter": {"js": "function promiseAll(items) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst R=[];const see=(i,p)=>p.then(v=>R[i]=[now,v],e=>R[i]=[now,'error',String(e)]);see(0,promiseAll([wait(300,'a'),wait(100,'b'),'c']));see(1,promiseAll([]));see(2,promiseAll([wait(500,'x'),wait(50,'no',1)]));see(3,promiseAll(new Set([1,2])));see(4,promiseAll([wait(20,undefined),null]).then(v=>v.length));return run(2000).then(()=>R);"},
+  "tests": [
+    [[], [300, ["a", "b", "c"]]],
+    [[], [0, []]],
+    [[], [50, "error", "no"]],
+    [[], [0, [1, 2]]],
+    [[], [20, 2]]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "function": "groupAnagrams",
+  "mode": "any-order-nested",
+  "params": ["strs"],
+  "types": ["vector<string>"],
+  "returns": "vector<vector<string>>",
+  "examples": 3,
+  "starter": {"js": "function groupAnagrams(strs) {\n  \n}", "py": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "[array(n,i=>letter(i)+letter(i/26|0)+letter(i/676|0)+letter(i/17576|0))]"},
+  "tests": [
+    [[["eat", "tea", "tan", "ate", "nat", "bat"]], [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]],
+    [[[""]], [[""]]],
+    [[["a"]], [["a"]]],
+    [[["bba"]], [["bba"]]],
+    [[["a", "c"]], [["a"], ["c"]]],
+    [[["c", "ac", "bcc", "a"]], [["c"], ["ac"], ["bcc"], ["a"]]],
+    [[["ba", "aaa", "ba", "aa", "ba", "cba"]], [["ba", "ba", "ba"], ["aaa"], ["aa"], ["cba"]]],
+    [[["cca", "acb", "aba", "aab", "abb", "a", "c", "a"]], [["cca"], ["acb"], ["aba", "aab"], ["abb"], ["a", "a"], ["c"]]],
+    [[["cac", "ab", "bcc", "cb", "ca", "bc", "bc", "aa", "c", "ba", "cb"]], [["cac"], ["ab", "ba"], ["bcc"], ["cb", "bc", "bc", "cb"], ["ca"], ["aa"], ["c"]]],
+    [[["b", "aa", "b", "ba", "cc", "aac", "a", "bcc", "a", "bca", "a", "cca", "a", "ba", "caa", "cb", "b", "bba", "cb", "c", "cc", "b", "aa", "b", "c", "cb", "ab", "c", "c", "bc", "cca", "cc", "cb", "bb", "abb", "b", "a", "cab", "bbc", "cbc"]], [["b", "b", "b", "b", "b", "b"], ["aa", "aa"], ["ba", "ba", "ab"], ["cc", "cc", "cc"], ["aac", "caa"], ["a", "a", "a", "a", "a"], ["bcc", "cbc"], ["bca", "cab"], ["cca", "cca"], ["cb", "cb", "cb", "bc", "cb"], ["bba", "abb"], ["c", "c", "c", "c"], ["bb"], ["bbc"]]]
+  ]
+}

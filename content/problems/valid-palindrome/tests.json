@@ -1,0 +1,22 @@
+{
+  "function": "isPalindrome",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "bool",
+  "examples": 4,
+  "starter": {"js": "function isPalindrome(s) {\n  \n}", "py": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isPalindrome(string s) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 42818, "input": "(s=>[s+\", \"+[...s].reverse().join(\"\").toUpperCase()])(text(n))", "randomInput": "(s=>[s+\"ab\"+[...s].reverse().join(\"\")])(text(n))"},
+  "tests": [
+    [["A man, a plan, a canal: Panama"], true],
+    [["race a car"], false],
+    [[" "], true],
+    [[".,"], true],
+    [["   "], true],
+    [["1  1"], true],
+    [["b,a   A,B"], true],
+    [["a,1bbb,BBB1,A"], true],
+    [["a1 1b 1a,A1 B1 1A"], true],
+    [["1,  bb 1a1, ,1A1 BB  ,1"], true],
+    [[",,  aaa  ,1,ab, 1b  bbbab 1bb,  ,1b ,b, , ,B, B1,  ,BB1 BABBB  B1 ,BA,1,  AAA  ,,"], true]
+  ]
+}

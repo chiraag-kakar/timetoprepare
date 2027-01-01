@@ -1,0 +1,12 @@
+{
+  "function": "BloomFilter",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class BloomFilter {\n  constructor(size, hashes) {\n    \n  }\n\n  mightContain(text) {\n    \n  }\n\n  add(text) {\n    \n  }\n}", "py": "class BloomFilter:\n    def __init__(self, size: int, hashes: int):\n        pass\n\n    def mightContain(self, text: str) -> bool:\n        pass\n\n    def add(self, text: str) -> None:\n        pass", "cpp": "class BloomFilter {\npublic:\n    BloomFilter(int size, int hashes) {\n        \n    }\n    bool mightContain(string text) {\n        \n    }\n    void add(string text) {\n        \n    }\n};"},
+  "large": {"size": 10000, "pythonSize": 1569, "input": "calls(\"BloomFilter\",[10*n,4],array(n,i=>[\"add\",[\"w\"+i]]),array(n,i=>[\"mightContain\",[\"w\"+2*i]]))"},
+  "tests": [
+    [[["BloomFilter", "mightContain", "add", "mightContain", "mightContain"], [[64, 3], ["cat"], ["cat"], ["cat"], ["dog"]]], [null, false, null, true, false]],
+    [[["BloomFilter", "add", "add", "mightContain", "mightContain", "mightContain"], [[8, 2], ["a"], ["b"], ["a"], ["b"], ["c"]]], [null, null, null, true, true, false]],
+    [[["BloomFilter", "add", "add", "add", "add", "mightContain", "mightContain", "mightContain", "mightContain", "mightContain", "mightContain", "mightContain", "mightContain"], [[32, 3], ["red"], ["green"], ["blue"], ["pink"], ["red"], ["green"], ["blue"], ["pink"], ["black"], ["white"], ["grey"], ["brown"]]], [null, null, null, null, null, true, true, true, true, false, true, false, false]]
+  ]
+}

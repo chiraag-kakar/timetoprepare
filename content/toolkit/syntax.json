@@ -1,0 +1,223 @@
+[
+  {
+    "title": "Syntax you will read all day",
+    "intro": "Start here if code looks foreign. Each row says the same thing three ways.",
+    "rows": [
+      {"task": "Make a variable", "js": "let x = 5; const y = 6;", "cpp": "int x = 5; const int y = 6; auto z = x;", "py": "x = 5; y = 6"},
+      {"task": "Loop i from 0 to n-1", "js": "for (let i = 0; i < n; i++) {}", "cpp": "for (int i = 0; i < n; i++) {}", "py": "for i in range(n): pass"},
+      {"task": "Loop downwards", "js": "for (let i = n - 1; i >= 0; i--) {}", "cpp": "for (int i = n - 1; i >= 0; i--) {}", "py": "for i in range(n - 1, -1, -1): pass"},
+      {"task": "Loop over values", "js": "for (const v of a) {}", "cpp": "for (int v : a) {}", "py": "for v in a: pass"},
+      {"task": "Loop with the index", "js": "a.forEach((v, i) => {});", "cpp": "for (int i = 0; i < (int)a.size(); i++) { int v = a[i]; }", "py": "for i, v in enumerate(a): pass"},
+      {"task": "If / else if", "js": "if (n > 9) {} else if (n > 5) {} else {}", "cpp": "if (n > 9) {} else if (n > 5) {} else {}", "py": "if n > 9: pass\nelif n > 5: pass\nelse: pass"},
+      {"task": "And, or, not", "js": "n > 0 && !(n > 9) || n === 3;", "cpp": "bool ok = (n > 0 && !(n > 9)) || n == 3;", "py": "ok = n > 0 and not n > 9 or n == 3"},
+      {"task": "One-line choice", "js": "const s = n > 5 ? 'big' : 'small';", "cpp": "string s = n > 5 ? \"big\" : \"small\";", "py": "s = 'big' if n > 5 else 'small'"},
+      {"task": "Small inline function", "js": "const twice = v => v * 2;", "cpp": "auto twice = [](int v) { return v * 2; };", "py": "twice = lambda v: v * 2"},
+      {"task": "Swap two items", "js": "[a[0], a[1]] = [a[1], a[0]];", "cpp": "swap(a[0], a[1]);", "py": "a[0], a[1] = a[1], a[0]"},
+      {"task": "Whole-number division", "js": "Math.floor(n / 2);", "cpp": "int h = n / 2;", "py": "h = n // 2"},
+      {"task": "\"Nothing\" value", "js": "let node = null;", "cpp": "TreeNode* node = nullptr;", "py": "node = None"},
+      {"task": "Field of a node", "js": "root.val;", "cpp": "int v = root->val;", "py": "root.val"},
+      {"task": "Print while debugging", "js": "console.log(n);", "cpp": "cout << n << \"\\n\";", "py": "print(n)"}
+    ]
+  },
+  {
+    "title": "Array: the default choice",
+    "intro": "JavaScript Array, C++ vector, Python list. Adding and removing at the end is fast. At the front it is slow.",
+    "rows": [
+      {"task": "Create n zeroes", "js": "const b = new Array(n).fill(0);", "cpp": "vector<int> b(n, 0);", "py": "b = [0] * n", "cost": "O(n)"},
+      {
+        "task": "Create an m × n grid",
+        "js": "const g = Array.from({ length: m }, () => new Array(n).fill(0));",
+        "cpp": "vector<vector<int>> g(m, vector<int>(n, 0));",
+        "py": "g = [[0] * n for _ in range(m)]",
+        "cost": "O(m·n)"
+      },
+      {"task": "Length", "js": "a.length;", "cpp": "int len = a.size();", "py": "len(a)", "cost": "O(1)"},
+      {"task": "Last item", "js": "a[a.length - 1];", "cpp": "int last = a.back();", "py": "a[-1]", "cost": "O(1)"},
+      {"task": "Add at the end", "js": "a.push(7);", "cpp": "a.push_back(7);", "py": "a.append(7)", "cost": "O(1)"},
+      {"task": "Remove from the end", "js": "const v = a.pop();", "cpp": "int v = a.back(); a.pop_back();", "py": "v = a.pop()", "cost": "O(1)"},
+      {"task": "Copy", "js": "const b = [...a];", "cpp": "vector<int> b = a;", "py": "b = a[:]", "cost": "O(n)"},
+      {"task": "Part of it, [i, j)", "js": "const b = a.slice(1, 3);", "cpp": "vector<int> b(a.begin() + 1, a.begin() + 3);", "py": "b = a[1:3]", "cost": "O(length)"},
+      {"task": "Reverse", "js": "a.reverse();", "cpp": "reverse(a.begin(), a.end());", "py": "a.reverse()", "cost": "O(n)"},
+      {"task": "Sum", "js": "a.reduce((x, y) => x + y, 0);", "cpp": "long long s = accumulate(a.begin(), a.end(), 0LL);", "py": "s = sum(a)", "cost": "O(n)"},
+      {"task": "Largest", "js": "Math.max(...a);", "cpp": "int top = *max_element(a.begin(), a.end());", "py": "top = max(a)", "cost": "O(n)"},
+      {"task": "Contains?", "js": "a.includes(3);", "cpp": "bool has = find(a.begin(), a.end(), 3) != a.end();", "py": "3 in a", "cost": "O(n)"}
+    ]
+  },
+  {
+    "title": "Sorting",
+    "intro": "The comparator is where most bugs are. In JavaScript, sort() without one compares as text, so 10 comes before 9.",
+    "rows": [
+      {"task": "Small to large", "js": "a.sort((x, y) => x - y);", "cpp": "sort(a.begin(), a.end());", "py": "a.sort()", "cost": "O(n log n)"},
+      {"task": "Large to small", "js": "a.sort((x, y) => y - x);", "cpp": "sort(a.begin(), a.end(), greater<int>());", "py": "a.sort(reverse=True)", "cost": "O(n log n)"},
+      {
+        "task": "By second value",
+        "js": "pairs.sort((x, y) => x[1] - y[1]);",
+        "cpp": "sort(pairs.begin(), pairs.end(), [](const auto& x, const auto& y) { return x[1] < y[1]; });",
+        "py": "pairs.sort(key=lambda x: x[1])",
+        "cost": "O(n log n)"
+      },
+      {
+        "task": "First up, second down",
+        "js": "pairs.sort((x, y) => x[0] - y[0] || y[1] - x[1]);",
+        "cpp": "sort(pairs.begin(), pairs.end(), [](const auto& x, const auto& y) { return x[0] != y[0] ? x[0] < y[0] : x[1] > y[1]; });",
+        "py": "pairs.sort(key=lambda x: (x[0], -x[1]))",
+        "cost": "O(n log n)"
+      },
+      {"task": "Sorted copy", "js": "const b = [...a].sort((x, y) => x - y);", "cpp": "auto b = a; sort(b.begin(), b.end());", "py": "b = sorted(a)", "cost": "O(n log n)"},
+      {"task": "Sort words", "js": "words.sort();", "cpp": "sort(words.begin(), words.end());", "py": "words.sort()", "cost": "O(n log n)"}
+    ]
+  },
+  {
+    "title": "Text",
+    "intro": "Strings cannot be changed in JavaScript and Python. Build a list of pieces and join it. C++ strings can be changed in place.",
+    "rows": [
+      {"task": "Letter to 0–25", "js": "const i = 'c'.charCodeAt(0) - 97;", "cpp": "int i = 'c' - 'a';", "py": "i = ord('c') - ord('a')", "cost": "O(1)"},
+      {"task": "0–25 to letter", "js": "const ch = String.fromCharCode(97 + 2);", "cpp": "char ch = 'a' + 2;", "py": "ch = chr(97 + 2)", "cost": "O(1)"},
+      {"task": "Part, [i, j)", "js": "const p = s.slice(1, 3);", "cpp": "string p = s.substr(1, 2); // start, length", "py": "p = s[1:3]", "cost": "O(length)"},
+      {"task": "Reverse", "js": "const r = [...s].reverse().join('');", "cpp": "string r(s.rbegin(), s.rend());", "py": "r = s[::-1]", "cost": "O(n)"},
+      {
+        "task": "Split on spaces",
+        "js": "const w = s.split(' ');",
+        "cpp": "stringstream in(s); string word; vector<string> w; while (in >> word) w.push_back(word);",
+        "py": "w = s.split()",
+        "cost": "O(n)"
+      },
+      {"task": "Join", "js": "const t = words.join(',');", "cpp": "string t; for (auto& w : words) t += (t.empty() ? \"\" : \",\") + w;", "py": "t = ','.join(words)", "cost": "O(n)"},
+      {"task": "Number to text and back", "js": "const k = Number(String(42));", "cpp": "int k = stoi(to_string(42));", "py": "k = int(str(42))", "cost": "O(digits)"},
+      {
+        "task": "Is it a digit / letter?",
+        "js": "/\\d/.test(s[0]); /[a-z]/i.test(s[0]);",
+        "cpp": "bool d = isdigit(s[0]), l = isalpha(s[0]);",
+        "py": "s[0].isdigit(); s[0].isalpha()",
+        "cost": "O(1)"
+      },
+      {"task": "Repeat", "js": "const z = 'ab'.repeat(3);", "cpp": "string z(3, 'a'); // one letter only", "py": "z = 'ab' * 3", "cost": "O(n)"}
+    ]
+  },
+  {
+    "title": "Hash map: look up by key",
+    "intro": "Average O(1). In JavaScript use Map, not a plain object, when keys are numbers.",
+    "rows": [
+      {"task": "Create", "js": "const map = new Map();", "cpp": "unordered_map<string, int> map;", "py": "map_ = {}", "cost": "O(1)"},
+      {"task": "Write", "js": "m.set('a', 1);", "cpp": "m[\"a\"] = 1;", "py": "m['a'] = 1", "cost": "O(1)"},
+      {"task": "Count one more", "js": "m.set('a', (m.get('a') || 0) + 1);", "cpp": "m[\"a\"]++;", "py": "m['a'] = m.get('a', 0) + 1", "cost": "O(1)"},
+      {"task": "Read with a default", "js": "const v = m.get('q') ?? 0;", "cpp": "int v = m.count(\"q\") ? m[\"q\"] : 0;", "py": "v = m.get('q', 0)", "cost": "O(1)"},
+      {"task": "Has key?", "js": "m.has('a');", "cpp": "bool has = m.count(\"a\");", "py": "'a' in m", "cost": "O(1)"},
+      {"task": "Delete", "js": "m.delete('a');", "cpp": "m.erase(\"a\");", "py": "m.pop('a', None)", "cost": "O(1)"},
+      {"task": "Loop", "js": "for (const [k, v] of m) {}", "cpp": "for (auto& [k, v] : m) { (void)v; }", "py": "for k, v in m.items(): pass", "cost": "O(n)"},
+      {
+        "task": "Count everything",
+        "js": "const c = new Map(); for (const x of a) c.set(x, (c.get(x) || 0) + 1);",
+        "cpp": "unordered_map<int, int> c; for (int x : a) c[x]++;",
+        "py": "c = Counter(a)",
+        "cost": "O(n)"
+      },
+      {"task": "Map of lists", "js": "if (!lists.has(1)) lists.set(1, []); lists.get(1).push(5);", "cpp": "lists[1].push_back(5);", "py": "lists[1].append(5)  # defaultdict(list)", "cost": "O(1)"}
+    ]
+  },
+  {
+    "title": "Hash set: have I seen this?",
+    "intro": "The same speed as a map, without values.",
+    "rows": [
+      {"task": "Create from an array", "js": "const s = new Set(a);", "cpp": "unordered_set<int> s(a.begin(), a.end());", "py": "s = set(a)", "cost": "O(n)"},
+      {"task": "Add", "js": "seen.add(4);", "cpp": "seen.insert(4);", "py": "seen.add(4)", "cost": "O(1)"},
+      {"task": "Has?", "js": "seen.has(4);", "cpp": "bool has = seen.count(4);", "py": "4 in seen", "cost": "O(1)"},
+      {"task": "Remove", "js": "seen.delete(4);", "cpp": "seen.erase(4);", "py": "seen.discard(4)", "cost": "O(1)"},
+      {
+        "task": "Pair as a key",
+        "js": "seen.add(2 * 1000 + 3); // or `${r},${c}`",
+        "cpp": "set<pair<int, int>> cells; cells.insert({2, 3});",
+        "py": "seen.add((2, 3))",
+        "cost": "O(1), C++ O(log n)"
+      }
+    ]
+  },
+  {
+    "title": "Stack and queue",
+    "intro": "Stack: last in, first out. Queue: first in, first out. JavaScript has no real queue; use a moving head or build the next level as a new array.",
+    "rows": [
+      {"task": "Stack: push and pop", "js": "st.push(1); const v = st.pop();", "cpp": "st.push(1); int v = st.top(); st.pop();", "py": "st.append(1); v = st.pop()", "cost": "O(1)"},
+      {"task": "Stack: look at the top", "js": "st[st.length - 1];", "cpp": "if (!st.empty()) st.top();", "py": "st[-1] if st else None", "cost": "O(1)"},
+      {"task": "Queue: add", "js": "q.push(1);", "cpp": "q.push(1);", "py": "q.append(1)  # deque", "cost": "O(1)"},
+      {"task": "Queue: take", "js": "const v = q[head++];", "cpp": "int v = q.front(); q.pop();", "py": "v = q.popleft()", "cost": "O(1)"},
+      {
+        "task": "Deque: both ends",
+        "js": "dq.push(1); dq.pop(); // front: use a head index",
+        "cpp": "dq.push_back(1); dq.push_front(0); dq.pop_back(); dq.pop_front();",
+        "py": "dq.append(1); dq.appendleft(0); dq.pop(); dq.popleft()",
+        "cost": "O(1)"
+      }
+    ]
+  },
+  {
+    "title": "Heap: smallest or largest first",
+    "intro": "C++ gives you a max heap, Python a min heap, JavaScript nothing. LeetCode's JavaScript has PriorityQueue built in; elsewhere paste the Heap class below.",
+    "rows": [
+      {"task": "Min heap", "js": "const h = new Heap((x, y) => x - y);", "cpp": "priority_queue<int, vector<int>, greater<int>> h;", "py": "h = []", "cost": "O(1)"},
+      {"task": "Max heap", "js": "const h = new Heap((x, y) => y - x);", "cpp": "priority_queue<int> h;", "py": "heappush(h, -5)  # store negatives", "cost": "O(1)"},
+      {"task": "Add", "js": "h.push(3);", "cpp": "h.push(3);", "py": "heappush(h, 3)", "cost": "O(log n)"},
+      {"task": "Look at the top", "js": "h.peek();", "cpp": "h.top();", "py": "h[0]", "cost": "O(1)"},
+      {"task": "Take the top", "js": "const v = h.pop();", "cpp": "int v = h.top(); h.pop();", "py": "v = heappop(h)", "cost": "O(log n)"},
+      {
+        "task": "Pairs, by first value",
+        "js": "const p = new Heap((x, y) => x[0] - y[0]); p.push([2, 'b']);",
+        "cpp": "priority_queue<pair<int, string>, vector<pair<int, string>>, greater<>> p; p.push({2, \"b\"});",
+        "py": "p = []; heappush(p, (2, 'b'))",
+        "cost": "O(log n)"
+      },
+      {
+        "task": "Build from an array",
+        "js": "const b = new Heap(); a.forEach(x => b.push(x));",
+        "cpp": "priority_queue<int> b(a.begin(), a.end());",
+        "py": "b = a[:]; heapify(b)",
+        "cost": "O(n), JS O(n log n)"
+      }
+    ]
+  },
+  {
+    "title": "Sorted lookup",
+    "intro": "\"First value at least x\" in a sorted array. C++ also has set and map that stay sorted. JavaScript has neither, so write the search yourself.",
+    "rows": [
+      {
+        "task": "First index with value >= 4",
+        "js": "const i = firstAtLeast(a, 4);",
+        "cpp": "int i = lower_bound(a.begin(), a.end(), 4) - a.begin();",
+        "py": "i = bisect_left(a, 4)",
+        "cost": "O(log n)"
+      },
+      {
+        "task": "First index with value > 4",
+        "js": "const i = firstAtLeast(a, 4 + 1); // whole numbers",
+        "cpp": "int i = upper_bound(a.begin(), a.end(), 4) - a.begin();",
+        "py": "i = bisect_right(a, 4)",
+        "cost": "O(log n)"
+      },
+      {"task": "Insert and stay sorted", "js": "a.splice(firstAtLeast(a, 4), 0, 4);", "cpp": "set<int> s(a.begin(), a.end()); s.insert(4);", "py": "insort(a, 4)", "cost": "O(n), C++ O(log n)"},
+      {
+        "task": "Next larger key",
+        "js": "const v = a[firstAtLeast(a, 5)];",
+        "cpp": "set<int> s(a.begin(), a.end()); auto it = s.upper_bound(4);",
+        "py": "v = a[bisect_right(a, 4)]",
+        "cost": "O(log n)"
+      }
+    ]
+  },
+  {
+    "title": "Bits",
+    "intro": "Useful for tiny sets (n up to about 20) and pair-cancelling tricks. JavaScript bit operators work on 32 bits only.",
+    "rows": [
+      {"task": "Is bit i on?", "js": "(n >> i) & 1;", "cpp": "bool on = (n >> i) & 1;", "py": "n >> i & 1", "cost": "O(1)"},
+      {"task": "Turn bit i on", "js": "n | (1 << i);", "cpp": "int r = n | (1 << i);", "py": "n | 1 << i", "cost": "O(1)"},
+      {"task": "Remove the lowest 1", "js": "n & (n - 1);", "cpp": "int r = n & (n - 1);", "py": "n & (n - 1)", "cost": "O(1)"},
+      {"task": "Lowest 1 only", "js": "n & -n;", "cpp": "int r = n & -n;", "py": "n & -n", "cost": "O(1)"},
+      {"task": "Count the 1s", "js": "n.toString(2).split('1').length - 1;", "cpp": "int c = __builtin_popcount(n);", "py": "bin(n).count('1')", "cost": "O(bits)"},
+      {
+        "task": "Loop over all subsets",
+        "js": "for (let mask = 0; mask < 1 << 3; mask++) {}",
+        "cpp": "for (int mask = 0; mask < 1 << 3; mask++) {}",
+        "py": "for mask in range(1 << 3): pass",
+        "cost": "O(2ⁿ)"
+      }
+    ]
+  }
+]

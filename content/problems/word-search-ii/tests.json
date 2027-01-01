@@ -1,0 +1,22 @@
+{
+  "function": "findWords",
+  "mode": "any-order",
+  "params": ["board", "words"],
+  "types": ["vector<vector<char>>", "vector<string>"],
+  "returns": "vector<string>",
+  "examples": 3,
+  "starter": {"js": "function findWords(board, words) {\n  \n}", "py": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<string> findWords(vector<vector<char>>& board, vector<string>& words) {\n        \n    }\n};"},
+  "large": {"size": 12000, "pythonSize": 40, "input": "[array(12,()=>array(12,()=>letter(random(3)))),[...new Set(array(n,()=>text(9,()=>letter(random(3)))))]]"},
+  "tests": [
+    [[[["o", "a", "a", "n"], ["e", "t", "a", "e"], ["i", "h", "k", "r"], ["i", "f", "l", "v"]], ["oath", "pea", "eat", "rain"]], ["eat", "oath"]],
+    [[[["a", "b"], ["c", "d"]], ["abcb"]], []],
+    [[[["a", "a"]], ["a", "aa", "aaa"]], ["a", "aa"]],
+    [[[["b", "c", "a"], ["b", "c", "c"], ["b", "a", "b"], ["a", "b", "c"]], ["b"]], ["b"]],
+    [[[["c", "c", "a"], ["a", "c", "c"], ["b", "b", "a"], ["c", "b", "c"]], ["cab", "bc"]], ["cab", "bc"]],
+    [[[["a", "b", "c"], ["c", "c", "a"], ["b", "b", "c"]], ["cb", "b", "cccc", "cc"]], ["b", "cb", "cc"]],
+    [[[["c", "c", "a"], ["c", "b", "c"], ["a", "a", "b"]], ["a", "c", "ba", "accc", "cca"]], ["c", "cca", "a", "accc", "ba"]],
+    [[[["b", "b", "a", "b"], ["a", "c", "b", "b"], ["a", "c", "b", "b"]], ["a", "ab", "b", "aab", "bc", "c", "ba"]], ["b", "ba", "bc", "a", "ab", "c", "aab"]],
+    [[[["b", "a"], ["a", "a"]], ["aab", "cacc", "bbcc", "ac", "aac", "c", "a"]], ["a", "aab"]],
+    [[[["b", "b"], ["a", "c"], ["b", "c"]], ["caba", "b", "aaaa", "a", "aaab", "aabb", "ac"]], ["b", "a", "ac"]]
+  ]
+}

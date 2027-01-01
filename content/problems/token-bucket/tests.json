@@ -1,0 +1,12 @@
+{
+  "function": "TokenBucket",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class TokenBucket {\n  constructor(capacity, refill, every) {\n    \n  }\n\n  allow(need, now) {\n    \n  }\n}", "py": "class TokenBucket:\n    def __init__(self, capacity: int, refill: int, every: int):\n        pass\n\n    def allow(self, need: int, now: int) -> bool:\n        pass", "cpp": "class TokenBucket {\npublic:\n    TokenBucket(int capacity, int refill, int every) {\n        \n    }\n    bool allow(int need, int now) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 16000, "input": "calls(\"TokenBucket\",[100,1,10],array(n,i=>[\"allow\",[1,i]]))"},
+  "tests": [
+    [[["TokenBucket", "allow", "allow", "allow", "allow"], [[2, 1, 10], [1, 0], [1, 0], [1, 5], [1, 10]]], [null, true, true, false, true]],
+    [[["TokenBucket", "allow", "allow", "allow", "allow", "allow"], [[5, 2, 3], [5, 0], [1, 2], [2, 3], [1, 4], [2, 6]]], [null, true, false, true, false, true]],
+    [[["TokenBucket", "allow", "allow", "allow", "allow", "allow", "allow", "allow", "allow", "allow"], [[3, 1, 4], [3, 0], [1, 3], [1, 7], [1, 8], [1, 9], [4, 100], [3, 100], [1, 103], [1, 104]]], [null, true, false, true, true, false, false, true, false, true]]
+  ]
+}

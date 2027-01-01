@@ -1,0 +1,15 @@
+{
+  "function": "myPow",
+  "params": ["x", "n"],
+  "types": ["double", "int"],
+  "returns": "double",
+  "examples": 4,
+  "starter": {"js": "function myPow(x, n) {\n  \n}", "py": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        pass", "cpp": "class Solution {\npublic:\n    double myPow(double x, int n) {\n        \n    }\n};"},
+  "large": {"size": 2147483647, "pythonSize": 2147483647, "input": "[1.000000001,n]"},
+  "tests": [
+    [[2.0, 10], 1024],
+    [[2.0, -2], 0.25],
+    [[1.0, -2147483648], 1],
+    [[3.0, 0], 1]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "function": "findItinerary",
+  "params": ["tickets"],
+  "types": ["vector<vector<string>>"],
+  "returns": "vector<string>",
+  "examples": 3,
+  "starter": {"js": "function findItinerary(tickets) {\n  \n}", "py": "class Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<string> findItinerary(vector<vector<string>>& tickets) {\n        \n    }\n};"},
+  "large": {"size": 11, "pythonSize": 11, "input": "[[[\"JFK\",\"AAA\"],[\"JFK\",\"ZZZ\"],[\"ZZZ\",\"JFK\"],...array(n,i=>[[\"AAA\",\"B\"+String.fromCharCode(65+(i/26|0),65+i%26)],[\"B\"+String.fromCharCode(65+(i/26|0),65+i%26),\"AAA\"]]).flat()]]"},
+  "tests": [
+    [[[["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]]], ["JFK", "MUC", "LHR", "SFO", "SJC"]],
+    [[[["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]]], ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]],
+    [[[["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]], ["JFK", "NRT", "JFK", "KUL"]]
+  ]
+}

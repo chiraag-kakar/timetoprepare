@@ -1,0 +1,21 @@
+{
+  "function": "splitArray",
+  "params": ["nums", "k"],
+  "types": ["vector<int>", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function splitArray(nums, k) {\n  \n}", "py": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int splitArray(vector<int>& nums, int k) {\n        \n    }\n};"},
+  "large": {"size": 31, "pythonSize": 31, "input": "[array(n,()=>1+random(100)),n>>1]"},
+  "tests": [
+    [[[7, 2, 5, 10, 8], 2], 18],
+    [[[1, 2, 3, 4, 5], 2], 9],
+    [[[1, 4, 4], 3], 4],
+    [[[14], 1], 14],
+    [[[5, 10], 2], 10],
+    [[[14, 18, 11, 9], 2], 32],
+    [[[17, 2, 1, 0, 14, 15], 1], 49],
+    [[[10, 18, 8, 3, 20, 15, 13, 15], 2], 59],
+    [[[17, 10, 0, 11, 2, 20, 9, 20, 19, 20, 8], 2], 69],
+    [[[2, 4, 0, 0, 12, 4, 9, 11, 5, 20, 16, 5, 3, 9], 5], 25]
+  ]
+}

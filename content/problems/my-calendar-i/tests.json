@@ -1,0 +1,11 @@
+{
+  "function": "MyCalendar",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class MyCalendar {\n  constructor() {\n    \n  }\n\n  book(start, end) {\n    \n  }\n}", "py": "class MyCalendar:\n    def __init__(self):\n        pass\n\n    def book(self, start: int, end: int) -> bool:\n        pass", "cpp": "class MyCalendar {\npublic:\n    MyCalendar() {\n        \n    }\n    bool book(int start, int end) {\n        \n    }\n};"},
+  "large": {"size": 69000, "pythonSize": 2760, "input": "calls(\"MyCalendar\",[],array(n,i=>[\"book\",[2*i,2*i+1]]))", "randomInput": "calls(\"MyCalendar\",[],array(n,()=>{const a=random(9*n);return [\"book\",[a,a+1+random(9)]]}))"},
+  "tests": [
+    [[["MyCalendar", "book", "book", "book", "book"], [[], [10, 20], [15, 25], [20, 30], [5, 10]]], [null, true, false, true, true]],
+    [[["MyCalendar", "book", "book"], [[], [10, 20], [5, 40]]], [null, true, false]]
+  ]
+}

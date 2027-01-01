@@ -1,0 +1,11 @@
+{
+  "function": "Mutex",
+  "examples": 2,
+  "starter": {"js": "class Mutex {\n  constructor() {\n    \n  }\n\n  async lock() {\n    \n  }\n\n  unlock() {\n    \n  }\n\n  async run(task) {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const m=new Mutex();let money=100;const take=async(n,a)=>m.run(async()=>{const seen=money;await wait(10);if(seen<a)return say(n+' no');money=seen-a;say(n+' ok')});take('A',80);take('B',80);take('C',20);const B=[];const e=new Mutex();e.run(async()=>{throw 'broken'}).catch(x=>B.push(x));e.run(async()=>{B.push('next')});return run(1000).then(()=>[log,money,B]);"},
+  "tests": [
+    [[], [[10, "A ok"], [20, "B no"], [30, "C ok"]]],
+    [[], 0],
+    [[], ["broken", "next"]]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "function": "hasPathSum",
+  "params": ["root", "targetSum"],
+  "types": ["TreeNode*", "int"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction hasPathSum(root, targetSum) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def hasPathSum(self, root: Optional[TreeNode], targetSum: int) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    bool hasPathSum(TreeNode* root, int targetSum) {\n        \n    }\n};"},
+  "large": {"size": 15, "pythonSize": 10, "shownSize": 32767, "shownPythonSize": 1023, "input": "[array(2**n-1,i=>1+i%3),n*100]"},
+  "tests": [
+    [[[5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1], 22], true],
+    [[[1, 2, 3], 5], false],
+    [[[], 0], false],
+    [[[1, 2], 1], false],
+    [[[-2, null, -3], -5], true],
+    [[[4, 4, 5, null, null, -4, null, null, 3, null, -3, null, 4, -1, -4], 5], true]
+  ]
+}

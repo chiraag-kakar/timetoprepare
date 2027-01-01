@@ -1,0 +1,13 @@
+{
+  "function": "singleFlight",
+  "params": ["load"],
+  "examples": 2,
+  "starter": {"js": "function singleFlight(load) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst calls=[];const get=singleFlight(k=>{calls.push(k+now);return k==='bad'?wait(10,'no',1):wait(20,k.toUpperCase())});const R=[];const ask=(t,k)=>at(t,()=>get(k).then(v=>R.push([now,v]),e=>R.push([now,'error '+e])));ask(0,'a');ask(5,'a');ask(6,'b');ask(10,'a');ask(50,'a');const S=[];at(100,()=>{get('bad').catch(e=>S.push(e));get('bad').catch(e=>S.push(e))});at(200,()=>get('bad').catch(e=>S.push(e)));return run(1000).then(()=>[calls.slice(0,3),R,S,calls.length]);"},
+  "tests": [
+    [[], ["a0", "b6", "a50"]],
+    [[], [[20, "A"], [20, "A"], [20, "A"], [26, "B"], [70, "A"]]],
+    [[], ["no", "no", "no"]],
+    [[], 5]
+  ]
+}

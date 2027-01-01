@@ -1,0 +1,21 @@
+{
+  "function": "combinationSum2",
+  "mode": "any-order-nested",
+  "params": ["candidates", "target"],
+  "types": ["vector<int>", "int"],
+  "returns": "vector<vector<int>>",
+  "examples": 2,
+  "starter": {"js": "function combinationSum2(candidates, target) {\n  \n}", "py": "class Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n        \n    }\n};"},
+  "large": {"size": 50, "pythonSize": 40, "input": "[array(n,i=>1),26]"},
+  "tests": [
+    [[[10, 1, 2, 7, 6, 1, 5], 8], [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]],
+    [[[2, 5, 2, 1, 2], 5], [[1, 2, 2], [5]]],
+    [[[3], 2], []],
+    [[[1, 1, 1], 2], [[1, 1]]],
+    [[[4, 4], 8], [[4, 4]]],
+    [[[2, 5, 6, 4, 2, 2, 5, 2], 1], []],
+    [[[2, 6, 4, 2, 2, 1, 4, 6], 8], [[2, 2, 4], [2, 6], [4, 4]]],
+    [[[5, 6, 2, 2, 3, 2, 2, 5], 9], [[2, 2, 2, 3], [2, 2, 5], [3, 6]]],
+    [[[3, 5, 6, 2, 3, 2, 1], 11], [[1, 2, 2, 3, 3], [1, 2, 2, 6], [1, 2, 3, 5], [2, 3, 6], [3, 3, 5], [5, 6]]]
+  ]
+}

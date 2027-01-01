@@ -1,0 +1,17 @@
+{
+  "function": "repeatedSubstringPattern",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "function repeatedSubstringPattern(s) {\n  \n}", "py": "class Solution:\n    def repeatedSubstringPattern(self, s: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool repeatedSubstringPattern(string s) {\n        \n    }\n};"},
+  "large": {"size": 20000, "pythonSize": 5000, "input": "[\"ab\".repeat(n)]"},
+  "tests": [
+    [["abab"], true],
+    [["aba"], false],
+    [["abcabcabcabc"], true],
+    [["a"], false],
+    [["aabaab"], true],
+    [["abaabaaba"], true]
+  ]
+}

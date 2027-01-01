@@ -1,0 +1,12 @@
+{
+  "function": "Autocomplete",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class Autocomplete {\n  constructor() {\n    \n  }\n\n  add(phrase, times) {\n    \n  }\n\n  suggest(prefix) {\n    \n  }\n}", "py": "class Autocomplete:\n    def __init__(self):\n        pass\n\n    def add(self, phrase: str, times: int) -> None:\n        pass\n\n    def suggest(self, prefix: str) -> List[str]:\n        pass", "cpp": "class Autocomplete {\npublic:\n    Autocomplete() {\n        \n    }\n    void add(string phrase, int times) {\n        \n    }\n    vector<string> suggest(string prefix) {\n        \n    }\n};"},
+  "large": {"size": 15000, "pythonSize": 600, "input": "calls(\"Autocomplete\",[],array(n,i=>letter(i)+letter(i/26|0)+letter(i/676|0)+letter(i/17576|0)).map((w,i)=>[\"add\",[w,1+i]]),array(n,i=>[\"suggest\",[letter(i)]]))"},
+  "tests": [
+    [[["Autocomplete", "add", "add", "add", "suggest", "suggest"], [[], ["car", 3], ["cat", 5], ["dog", 9], ["ca"], ["x"]]], [null, null, null, null, ["cat", "car"], []]],
+    [[["Autocomplete", "add", "add", "add", "add", "suggest", "add", "suggest"], [[], ["aa", 1], ["ab", 1], ["ac", 1], ["ad", 1], ["a"], ["ad", 1], ["a"]]], [null, null, null, null, null, ["aa", "ab", "ac"], null, ["ad", "aa", "ab"]]],
+    [[["Autocomplete", "add", "add", "add", "add", "add", "suggest", "suggest", "add", "suggest", "add", "suggest", "suggest"], [[], ["graph", 4], ["graph bfs", 7], ["graph dfs", 7], ["greedy", 2], ["grid", 5], ["gr"], ["graph"], ["greedy", 10], ["g"], ["graph", 3], ["graph"], ["graph "]]], [null, null, null, null, null, null, ["graph bfs", "graph dfs", "grid"], ["graph bfs", "graph dfs", "graph"], null, ["greedy", "graph bfs", "graph dfs"], null, ["graph", "graph bfs", "graph dfs"], ["graph bfs", "graph dfs"]]]
+  ]
+}

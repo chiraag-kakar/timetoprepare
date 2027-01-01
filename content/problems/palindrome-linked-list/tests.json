@@ -1,0 +1,18 @@
+{
+  "function": "isPalindrome",
+  "params": ["head"],
+  "types": ["ListNode*"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "// ListNode has: val, next\nfunction isPalindrome(head) {\n  \n}", "py": "# ListNode has: val, next\nclass Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:\n        pass", "cpp": "// ListNode has: val, next\nclass Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 9000, "input": "[array(n,i=>Math.min(i,n-1-i)%10)]"},
+  "tests": [
+    [[[1, 2, 2, 1]], true],
+    [[[1, 2]], false],
+    [[[7]], true],
+    [[[1, 2, 3, 2, 1]], true],
+    [[[1, 2, 1, 1]], false],
+    [[[1, 0, 0]], false],
+    [[[2, 1, 2, 1, 1, 1, 1, 2, 1, 2]], true]
+  ]
+}

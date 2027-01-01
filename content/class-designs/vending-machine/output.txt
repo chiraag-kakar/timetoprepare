@@ -1,0 +1,8 @@
+Put in money first
+You have 100
+20 more, please
+You have 150
+Water, change 30
+You have 200
+Not there
+Back: 200

@@ -1,0 +1,13 @@
+{
+  "function": "Barrier",
+  "params": ["n"],
+  "examples": 2,
+  "starter": {"js": "class Barrier {\n  constructor(n) {\n    \n  }\n\n  wait() {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const b=new Barrier(3);const go=async(n,x,y)=>{await wait(x);await b.wait();say(n+'1');await wait(y);await b.wait();say(n+'2')};go('a',10,5);go('b',30,20);go('c',20,1);let alone=0;new Barrier(1).wait().then(()=>alone=1);let stuck=1;new Barrier(2).wait().then(()=>stuck=0);return run(1000).then(()=>[log.map(x=>x[0]),log.map(x=>x[1]).sort(),alone,stuck]);"},
+  "tests": [
+    [[], [30, 30, 30, 50, 50, 50]],
+    [[], ["a1", "a2", "b1", "b2", "c1", "c2"]],
+    [[], 1],
+    [[], 1]
+  ]
+}

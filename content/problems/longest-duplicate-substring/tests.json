@@ -1,0 +1,21 @@
+{
+  "function": "longestDupSubstring",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function longestDupSubstring(s) {\n  \n}", "py": "class Solution:\n    def longestDupSubstring(self, s: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string longestDupSubstring(string s) {\n        \n    }\n};"},
+  "large": {"size": 9000, "pythonSize": 1500, "input": "[(t=>t+\"z\"+t)(text(n))]"},
+  "accepts": {"js": "return got.length === expected.length && args[0].indexOf(got) !== args[0].lastIndexOf(got);", "cpp": "return g.size()==w.size()&&(g.empty()||a.find(g)!=a.rfind(g));"},
+  "tests": [
+    [["banana"], "ana"],
+    [["abcd"], ""],
+    [["aa"], "a"],
+    [["mississippi"], "issi"],
+    [["abcabcab"], "abcab"],
+    [["cacbcdbdcda"], "cd"],
+    [["cdbcacbcabc"], "bca"],
+    [["dcbcacddcc"], "dc"],
+    [["caaccbdadca"], "ca"]
+  ]
+}

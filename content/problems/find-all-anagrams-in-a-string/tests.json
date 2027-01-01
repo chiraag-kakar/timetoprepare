@@ -1,0 +1,22 @@
+{
+  "function": "findAnagrams",
+  "mode": "any-order",
+  "params": ["s", "p"],
+  "types": ["string", "string"],
+  "returns": "vector<int>",
+  "examples": 2,
+  "starter": {"js": "function findAnagrams(s, p) {\n  \n}", "py": "class Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 15335, "input": "[\"a\".repeat(n),\"a\".repeat(n>>1)]", "randomInput": "[text(n,()=>\"ab\"[random(2)]),\"aabb\"]"},
+  "tests": [
+    [["cbaebabacd", "abc"], [0, 6]],
+    [["abab", "ab"], [0, 1, 2]],
+    [["a", "a"], [0]],
+    [["ab", "abc"], []],
+    [["aaaaa", "aa"], [0, 1, 2, 3]],
+    [["baa", "aa"], [1]],
+    [["aabaa", "ab"], [1, 2]],
+    [["abcabc", "cab"], [0, 1, 2, 3]],
+    [["zzzyx", "xyz"], [2]],
+    [["abacbabc", "abc"], [1, 2, 3, 5]]
+  ]
+}

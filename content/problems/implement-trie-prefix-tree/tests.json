@@ -1,0 +1,11 @@
+{
+  "function": "Trie",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class Trie {\n  constructor() {\n    \n  }\n\n  insert(word) {\n    \n  }\n\n  search(word) {\n    \n  }\n\n  startsWith(prefix) {\n    \n  }\n}", "py": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n    def startsWith(self, prefix: str) -> bool:\n        pass", "cpp": "class Trie {\npublic:\n    Trie() {\n        \n    }\n    void insert(string word) {\n        \n    }\n    bool search(string word) {\n        \n    }\n    bool startsWith(string prefix) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "calls(\"Trie\",[],array(n,i=>[\"insert\",[letter(i)+letter(i/26|0)+letter(i/676|0)+letter(i/17576|0)]]),array(n,()=>[\"startsWith\",[\"zzzzz\"]]))", "randomInput": "calls(\"Trie\",[],array(60,()=>[\"insert\",[text(1+random(5),()=>letter(random(3)))]]),array(n,()=>[[\"search\",\"startsWith\"][random(2)],[text(1+random(5),()=>letter(random(3)))]]))"},
+  "tests": [
+    [[["Trie", "insert", "search", "search", "startsWith", "insert", "search"], [[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]], [null, null, true, false, true, null, true]],
+    [[["Trie", "startsWith"], [[], ["a"]]], [null, false]]
+  ]
+}

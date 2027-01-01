@@ -1,0 +1,20 @@
+{
+  "function": "maxProfit",
+  "params": ["prices"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function maxProfit(prices) {\n  \n}", "py": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 20000, "input": "[array(n,i=>i*7919%10007)]"},
+  "tests": [
+    [[[3, 3, 5, 0, 0, 3, 1, 4]], 6],
+    [[[1, 2, 3, 4, 5]], 4],
+    [[[7, 6, 4, 3, 1]], 0],
+    [[[1]], 0],
+    [[[1, 2, 4, 2, 5, 7, 2, 4, 9, 0]], 13],
+    [[[6, 9, 4, 5, 4, 3, 5, 6, 1, 2, 8]], 10],
+    [[[0, 4, 1, 6, 4, 7, 7, 4, 4, 8, 8]], 11],
+    [[[8, 4, 6, 9, 9, 9, 4, 3, 4, 0, 4, 7]], 12],
+    [[[3, 4, 7, 6, 0, 5, 7, 3, 4, 2, 1, 7]], 13]
+  ]
+}

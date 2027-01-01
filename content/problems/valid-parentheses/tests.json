@@ -1,0 +1,23 @@
+{
+  "function": "isValid",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "bool",
+  "examples": 5,
+  "starter": {"js": "function isValid(s) {\n  \n}", "py": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isValid(string s) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 51131, "input": "[\"(\".repeat(n)+\")\".repeat(n)]", "randomInput": "[\"([]{})\".repeat(n>>3)+\"([)]\"]"},
+  "tests": [
+    [["()[]{}"], true],
+    [["(]"], false],
+    [["([)]"], false],
+    [["(("], false],
+    [["]"], false],
+    [["[]"], true],
+    [["([])"], true],
+    [["{[[)"], false],
+    [["(({}}]"], false],
+    [[")]]]})"], false],
+    [["({{[[{}()()]()]()}()})"], true],
+    [["}({}]["], false]
+  ]
+}

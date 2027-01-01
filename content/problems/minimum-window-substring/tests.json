@@ -1,0 +1,14 @@
+{
+  "function": "minWindow",
+  "params": ["s", "t"],
+  "types": ["string", "string"],
+  "returns": "string",
+  "examples": 3,
+  "starter": {"js": "function minWindow(s, t) {\n  \n}", "py": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string minWindow(string s, string t) {\n        \n    }\n};"},
+  "large": {"size": 3000, "pythonSize": 3000, "input": "[\"a\"+\"b\".repeat(n)+\"c\",\"abc\"]", "randomInput": "[text(n,()=>letter(random(9))),\"aabcdefghh\"]"},
+  "tests": [
+    [["ADOBECODEBANC", "ABC"], "BANC"],
+    [["a", "a"], "a"],
+    [["a", "aa"], ""]
+  ]
+}

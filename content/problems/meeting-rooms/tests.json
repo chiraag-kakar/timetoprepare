@@ -1,0 +1,21 @@
+{
+  "function": "canAttendMeetings",
+  "params": ["intervals"],
+  "types": ["vector<vector<int>>"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function canAttendMeetings(intervals) {\n  \n}", "py": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool canAttendMeetings(vector<vector<int>>& intervals) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 50771, "input": "[array(n,i=>[2*i,2*i+1])]", "randomInput": "[mixed(array(n,i=>[2*i,2*i+1]).concat([[n,n+3]]))]"},
+  "tests": [
+    [[[[0, 30], [5, 10], [15, 20]]], false],
+    [[[[7, 10], [2, 4]]], true],
+    [[[[1, 5], [5, 8]]], true],
+    [[[[20, 25]]], true],
+    [[[[8, 10], [26, 28]]], true],
+    [[[[32, 33], [3, 4], [6, 11], [6, 9]]], false],
+    [[[[22, 24], [7, 12], [38, 43], [17, 21], [4, 8]]], false],
+    [[[[6, 8], [25, 30], [35, 39], [40, 42], [17, 19]]], true],
+    [[[[36, 40], [23, 24], [9, 13], [14, 16], [16, 19]]], true],
+    [[[[4, 5], [8, 11], [1, 3], [10, 13], [19, 22]]], false]
+  ]
+}

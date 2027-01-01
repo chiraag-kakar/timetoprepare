@@ -1,0 +1,21 @@
+{
+  "function": "minCostConnectPoints",
+  "params": ["points"],
+  "types": ["vector<vector<int>>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function minCostConnectPoints(points) {\n  \n}", "py": "class Solution:\n    def minCostConnectPoints(self, points: List[List[int]]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int minCostConnectPoints(vector<vector<int>>& points) {\n        \n    }\n};"},
+  "large": {"size": 1990, "pythonSize": 324, "input": "[array(n,i=>[i*7%100003,random(100000)])]"},
+  "tests": [
+    [[[[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]], 20],
+    [[[[3, 12], [-2, 5], [-4, 1]]], 18],
+    [[[[0, 0]]], 0],
+    [[[[1, -4]]], 0],
+    [[[[-5, 5], [-4, 5]]], 1],
+    [[[[3, -4], [-5, 0], [3, -5], [8, 1]]], 23],
+    [[[[8, -2], [3, 2], [-7, 7], [1, 5], [-6, 8], [8, 9]]], 37],
+    [[[[-6, 9], [-1, -6], [-5, 1], [1, 4], [-9, 8], [-6, -6], [-4, 4], [-1, 1]]], 36],
+    [[[[-8, -5], [-1, -6], [2, 2], [1, -5], [5, 5], [-8, 1], [0, 1], [7, -6], [1, -8], [2, 7], [3, 2]]], 48],
+    [[[[8, 8], [9, 2], [5, -1], [-5, -7], [0, -7], [-3, 4], [-8, -8], [7, 0], [8, 8], [-4, 4], [8, 8], [-7, -5], [-2, -6], [-5, 5]]], 54]
+  ]
+}

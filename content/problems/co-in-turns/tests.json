@@ -1,0 +1,12 @@
+{
+  "function": "inTurns",
+  "params": ["texts", "times", "print"],
+  "examples": 2,
+  "starter": {"js": "async function inTurns(texts, times, print) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const A=[];const slow={A:30,B:1,C:10};const p=inTurns(['A','B','C'],2,async x=>{await wait(slow[x]);A.push(x)});let end=0;p.then(()=>end=now);const B=[];inTurns(['x'],3,async x=>{B.push(x)});return run(1000).then(()=>[A.join(''),end,B.join('')]);"},
+  "tests": [
+    [[], "ABCABC"],
+    [[], 82],
+    [[], "xxx"]
+  ]
+}

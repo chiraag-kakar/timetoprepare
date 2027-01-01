@@ -1,0 +1,20 @@
+{
+  "function": "sortList",
+  "params": ["head"],
+  "types": ["ListNode*"],
+  "returns": "ListNode*",
+  "examples": 2,
+  "starter": {"js": "// ListNode has: val, next\nfunction sortList(head) {\n  \n}", "py": "# ListNode has: val, next\nclass Solution:\n    def sortList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass", "cpp": "// ListNode has: val, next\nclass Solution {\npublic:\n    ListNode* sortList(ListNode* head) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 5000, "input": "[array(n,i=>n-i)]"},
+  "tests": [
+    [[[4, 2, 1, 3]], [1, 2, 3, 4]],
+    [[[-1, 5, 3, 4, 0]], [-1, 0, 3, 4, 5]],
+    [[[]], []],
+    [[[1]], [1]],
+    [[[2, 1]], [1, 2]],
+    [[[-9, 0, -7, 4, -1, 6, 5, -1, 0, 8]], [-9, -7, -1, -1, 0, 0, 4, 5, 6, 8]],
+    [[[-5, 0, 7, -2, -1, -2, 1, -4, 4]], [-5, -4, -2, -2, -1, 0, 1, 4, 7]],
+    [[[4, 0, 4, 9, 4, -8, 4, -5, -3, -9]], [-9, -8, -5, -3, 0, 4, 4, 4, 4, 9]],
+    [[[0, 4, 0, -6, -7, -7, 5, 1, -7, -9]], [-9, -7, -7, -7, -6, 0, 0, 1, 4, 5]]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "function": "relativeSortArray",
+  "params": ["arr1", "arr2"],
+  "types": ["vector<int>", "vector<int>"],
+  "returns": "vector<int>",
+  "examples": 2,
+  "starter": {"js": "function relativeSortArray(arr1, arr2) {\n  \n}", "py": "class Solution:\n    def relativeSortArray(self, arr1: List[int], arr2: List[int]) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 20000, "input": "[array(n,i=>i*7919%1001),array(900,i=>1000-i)]"},
+  "tests": [
+    [[[2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]], [2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]],
+    [[[28, 6, 22, 8, 44, 17], [22, 28, 8, 6]], [22, 28, 8, 6, 17, 44]],
+    [[[5], [5]], [5]],
+    [[[1, 0, 2], [2]], [2, 0, 1]],
+    [[[3, 3, 1], []], [1, 3, 3]],
+    [[[3, 5, 5, 6, 2, 7, 6, 6, 0], [5, 0, 6]], [5, 5, 0, 6, 6, 6, 2, 3, 7]],
+    [[[1, 7, 0, 5, 5, 5, 5, 2, 1], [0, 7, 2, 1]], [0, 7, 2, 1, 1, 5, 5, 5, 5]],
+    [[[1, 1, 0, 4, 1, 6, 4, 7, 7], [4, 0]], [4, 4, 0, 1, 1, 1, 6, 7, 7]],
+    [[[6, 3, 5, 0, 4, 2], [3, 5, 0, 6, 4]], [3, 5, 0, 6, 4, 2]]
+  ]
+}

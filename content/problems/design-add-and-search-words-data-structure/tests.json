@@ -1,0 +1,11 @@
+{
+  "function": "WordDictionary",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class WordDictionary {\n  constructor() {\n    \n  }\n\n  addWord(word) {\n    \n  }\n\n  search(word) {\n    \n  }\n}", "py": "class WordDictionary:\n    def __init__(self):\n        pass\n\n    def addWord(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass", "cpp": "class WordDictionary {\npublic:\n    WordDictionary() {\n        \n    }\n    void addWord(string word) {\n        \n    }\n    bool search(string word) {\n        \n    }\n};"},
+  "large": {"size": 15000, "pythonSize": 4800, "input": "calls(\"WordDictionary\",[],array(n,i=>letter(i)+letter(i/26|0)+letter(i/676|0)+letter(i/17576|0)).map(w=>[\"addWord\",[w]]),array(n,()=>[\"search\",[\"zzzz\"]]))", "randomInput": "calls(\"WordDictionary\",[],array(40,()=>[\"addWord\",[text(1+random(4),()=>letter(random(4)))]]),array(n,()=>[\"search\",[text(1+random(4),()=>\"abcd.\"[random(5)])]]))"},
+  "tests": [
+    [[["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"], [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]]], [null, null, null, null, false, true, true, true]],
+    [[["WordDictionary", "addWord", "search", "search"], [[], ["ab"], ["a"], ["."]]], [null, null, false, false]]
+  ]
+}

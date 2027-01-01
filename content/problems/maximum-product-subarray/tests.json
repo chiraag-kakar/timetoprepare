@@ -1,0 +1,21 @@
+{
+  "function": "maxProduct",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function maxProduct(nums) {\n  \n}", "py": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int maxProduct(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 92465, "pythonSize": 92465, "input": "[array(n,i=>i%2?1:-1)]", "randomInput": "[array(n,i=>i%9==4?0:[1,-1,2,-2,3,1,1][random(7)])]"},
+  "tests": [
+    [[[2, 3, -2, 4]], 6],
+    [[[-2, 0, -1]], 0],
+    [[[-2, 3, -4]], 24],
+    [[[0]], 0],
+    [[[4, -1]], 4],
+    [[[3, -1, -2, -3]], 6],
+    [[[2, -3, 3, 4, 1, -1]], 72],
+    [[[1, 0, 1, 0, -1, 0, 0, 2]], 2],
+    [[[4, -4, -2, 4, 3, 1, -2, -4, -4, 2]], 3072],
+    [[[-2, 4, -4, -3, 1, 1, 1, -4, -2, -3]], 2304]
+  ]
+}

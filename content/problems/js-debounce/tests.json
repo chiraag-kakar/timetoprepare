@@ -1,0 +1,12 @@
+{
+  "function": "debounce",
+  "params": ["fn", "ms"],
+  "examples": 2,
+  "starter": {"js": "function debounce(fn, ms) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst A=[],d=debounce(x=>A.push([now,x]),300);at(0,()=>d('a'));at(100,()=>d('b'));at(200,()=>d('c'));at(900,()=>d('d'));\nconst B=[],o={n:7,f:debounce(function(a,b){B.push([this&&this.n,a,b])},50)};at(10,()=>o.f(1,2));const C=[],e=debounce(()=>C.push(1),100),h=debounce(()=>C.push(2),100);at(0,e);at(20,h);\nreturn run(5000).then(()=>[A,B,C]);"},
+  "tests": [
+    [[], [[500, "c"], [1200, "d"]]],
+    [[], [[7, 1, 2]]],
+    [[], [1, 2]]
+  ]
+}

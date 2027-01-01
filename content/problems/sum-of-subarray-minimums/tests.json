@@ -1,0 +1,20 @@
+{
+  "function": "sumSubarrayMins",
+  "params": ["arr"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function sumSubarrayMins(arr) {\n  \n}", "py": "class Solution:\n    def sumSubarrayMins(self, arr: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int sumSubarrayMins(vector<int>& arr) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 5000, "input": "[array(n,i=>1+i%30000)]"},
+  "tests": [
+    [[[3, 1, 2, 4]], 17],
+    [[[11, 81, 94, 43, 3]], 444],
+    [[[5]], 5],
+    [[[2, 2, 2]], 12],
+    [[[1, 2, 3]], 10],
+    [[[3, 2, 6, 5, 3, 3, 4, 4, 5]], 133],
+    [[[4, 6, 5, 1, 5, 1, 4, 3, 5, 2]], 100],
+    [[[4, 6, 1, 5, 4, 1, 3, 6, 4]], 83],
+    [[[5, 4, 5, 2, 3, 6, 1, 3, 5]], 94]
+  ]
+}

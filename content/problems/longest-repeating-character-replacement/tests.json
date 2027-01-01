@@ -1,0 +1,21 @@
+{
+  "function": "characterReplacement",
+  "params": ["s", "k"],
+  "types": ["string", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function characterReplacement(s, k) {\n  \n}", "py": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int characterReplacement(string s, int k) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 19200, "input": "[\"AB\".repeat(n>>1),n>>1]", "randomInput": "[text(n,()=>\"ABC\"[random(3)]),n>>4]"},
+  "tests": [
+    [["ABAB", 2], 4],
+    [["AABABBA", 1], 4],
+    [["A", 0], 1],
+    [["B", 0], 1],
+    [["AA", 1], 2],
+    [["CBCC", 1], 4],
+    [["BBBABC", 1], 5],
+    [["BABAABAA", 0], 2],
+    [["ACBCBBACCBA", 0], 2],
+    [["BBCACACCBABABACAAABBACAABCCCCBAAABAACCBC", 3], 9]
+  ]
+}

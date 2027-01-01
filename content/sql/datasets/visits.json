@@ -1,0 +1,5 @@
+{
+  "tables": ["users", "logins"],
+  "description": "users(id, name, joined)\nlogins(user_id, day)",
+  "note": "A user can log in several times on the same day. Then there are several equal rows."
+}

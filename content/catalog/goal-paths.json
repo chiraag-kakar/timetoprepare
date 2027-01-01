@@ -1,0 +1,765 @@
+[
+  {
+    "id": "refresh",
+    "title": "Coding refresh in 4 weeks",
+    "summary": "You solved such problems some years ago and need to get back in form. Only the most asked patterns.",
+    "weeks": [
+      {
+        "title": "Arrays, windows, stacks",
+        "steps": [
+          "/lessons/how-to-approach-any-problem",
+          "/lessons/complexity-how-fast-is-fast-enough",
+          "/lessons/arrays-and-hashing",
+          "/lessons/two-pointers",
+          "/lessons/sliding-window",
+          "/lessons/prefix-sums-and-intervals",
+          "/problems/two-sum",
+          "/problems/contains-duplicate",
+          "/problems/group-anagrams",
+          "/problems/longest-consecutive-sequence",
+          "/problems/valid-palindrome",
+          "/problems/3sum",
+          "/problems/container-with-most-water",
+          "/problems/longest-substring-without-repeating-characters",
+          "/problems/minimum-size-subarray-sum",
+          "/problems/longest-repeating-character-replacement",
+          "/problems/product-of-array-except-self",
+          "/problems/subarray-sum-equals-k"
+        ],
+        "practice": [
+          {"title": "Test: Arrays and lookups", "path": "/module-tests/dsa-arrays-and-lookups"},
+          {"title": "Test: Pointers and windows", "path": "/module-tests/dsa-pointers-and-windows"}
+        ]
+      },
+      {
+        "title": "Lists, search, intervals, trees",
+        "steps": [
+          "/lessons/stacks-and-monotonic-stacks",
+          "/lessons/linked-lists",
+          "/lessons/binary-search",
+          "/lessons/sorting-and-intervals",
+          "/lessons/recursion-trust-the-smaller-problem",
+          "/lessons/binary-trees-and-bst",
+          "/problems/valid-parentheses",
+          "/problems/min-stack",
+          "/problems/daily-temperatures",
+          "/problems/reverse-linked-list",
+          "/problems/merge-two-sorted-lists",
+          "/problems/linked-list-cycle-ii",
+          "/problems/lru-cache",
+          "/problems/binary-search",
+          "/problems/search-in-rotated-sorted-array",
+          "/problems/find-minimum-in-rotated-sorted-array",
+          "/problems/koko-eating-bananas",
+          "/problems/merge-intervals",
+          "/problems/insert-interval",
+          "/problems/meeting-rooms-ii",
+          "/problems/invert-binary-tree",
+          "/problems/maximum-depth-of-binary-tree",
+          "/problems/binary-tree-level-order-traversal",
+          "/problems/validate-binary-search-tree",
+          "/problems/lowest-common-ancestor-of-a-binary-tree"
+        ],
+        "practice": [
+          {"title": "Test: Stacks, queues and lists", "path": "/module-tests/dsa-stacks-queues-and-lists"},
+          {"title": "Test: Search, sort and intervals", "path": "/module-tests/dsa-search-sort-and-intervals"},
+          {"title": "Test: Trees", "path": "/module-tests/dsa-trees"}
+        ]
+      },
+      {
+        "title": "Heaps, graphs, backtracking, greedy",
+        "steps": [
+          "/lessons/heaps-and-priority-queues",
+          "/lessons/graph-traversal-bfs-and-dfs",
+          "/lessons/topological-sort-union-find-shortest-paths",
+          "/lessons/backtracking",
+          "/lessons/greedy-when-the-best-next-step-is-enough",
+          "/problems/kth-largest-element-in-an-array",
+          "/problems/top-k-frequent-elements",
+          "/problems/merge-k-sorted-lists",
+          "/problems/implement-trie-prefix-tree",
+          "/problems/number-of-islands",
+          "/problems/rotting-oranges",
+          "/problems/course-schedule",
+          "/problems/network-delay-time",
+          "/problems/redundant-connection",
+          "/problems/subsets",
+          "/problems/permutations",
+          "/problems/combination-sum",
+          "/problems/word-search",
+          "/problems/jump-game-ii",
+          "/problems/jump-game"
+        ],
+        "practice": [
+          {"title": "Test: Heaps, tries and design", "path": "/module-tests/dsa-heaps-tries-and-design"},
+          {"title": "Test: Backtracking and greedy", "path": "/module-tests/dsa-backtracking-and-greedy"},
+          {"title": "Test: Graphs", "path": "/module-tests/dsa-graphs"}
+        ]
+      },
+      {
+        "title": "Dynamic programming and practice",
+        "steps": [
+          "/lessons/dynamic-programming-one-dimension",
+          "/lessons/dynamic-programming-two-dimensions",
+          "/lessons/practical-coding-rounds-small-systems-in-an-hour",
+          "/problems/climbing-stairs",
+          "/problems/house-robber",
+          "/problems/coin-change",
+          "/problems/longest-increasing-subsequence",
+          "/problems/word-break",
+          "/problems/unique-paths",
+          "/problems/longest-common-subsequence",
+          "/problems/edit-distance",
+          "/problems/coin-change-ii",
+          "/problems/trapping-rain-water",
+          "/problems/minimum-window-substring",
+          "/problems/find-median-from-data-stream"
+        ],
+        "practice": [
+          {"title": "Test: Dynamic programming", "path": "/module-tests/dsa-dynamic-programming"},
+          {"title": "Mock: coding, mid level", "path": "/mock-interviews/coding-mid"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mid",
+    "title": "Mid level in 8 weeks",
+    "summary": "Coding every week, first designs, SQL and the basics of the back end.",
+    "weeks": [
+      {
+        "title": "Begin: method and arrays",
+        "steps": [
+          "/lessons/what-is-expected-at-mid-senior-and-architect-level",
+          "/lessons/the-system-design-framework",
+          "/lessons/how-to-approach-any-problem",
+          "/lessons/complexity-how-fast-is-fast-enough",
+          "/lessons/arrays-and-hashing",
+          "/lessons/two-pointers",
+          "/lessons/what-happens-when-you-type-a-url",
+          "/problems/two-sum",
+          "/problems/contains-duplicate",
+          "/problems/valid-anagram",
+          "/problems/group-anagrams",
+          "/problems/longest-consecutive-sequence",
+          "/problems/valid-palindrome",
+          "/problems/move-zeroes",
+          "/problems/3sum",
+          "/problems/container-with-most-water"
+        ],
+        "practice": [{"title": "Test: Arrays and lookups", "path": "/module-tests/dsa-arrays-and-lookups"}]
+      },
+      {
+        "title": "Windows, sums and the web",
+        "steps": [
+          "/lessons/sliding-window",
+          "/lessons/prefix-sums-and-intervals",
+          "/lessons/http-1-1-http-2-http-3-and-api-styles",
+          "/lessons/load-balancing",
+          "/lessons/caching-and-cdns",
+          "/problems/maximum-average-subarray-i",
+          "/problems/longest-substring-without-repeating-characters",
+          "/problems/minimum-size-subarray-sum",
+          "/problems/longest-repeating-character-replacement",
+          "/problems/find-pivot-index",
+          "/problems/product-of-array-except-self",
+          "/problems/subarray-sum-equals-k",
+          "/problems/valid-parentheses",
+          "/problems/min-stack"
+        ],
+        "practice": [{"title": "Test: Pointers and windows", "path": "/module-tests/dsa-pointers-and-windows"}]
+      },
+      {
+        "title": "Stacks, lists, databases",
+        "steps": [
+          "/lessons/stacks-and-monotonic-stacks",
+          "/lessons/linked-lists",
+          "/lessons/sql-and-nosql-data-models",
+          "/lessons/indexes-b-tree-and-lsm-tree",
+          "/lessons/transactions-acid-and-write-ahead-logs",
+          "/problems/daily-temperatures",
+          "/problems/next-greater-element-i",
+          "/problems/reverse-linked-list",
+          "/problems/merge-two-sorted-lists",
+          "/problems/linked-list-cycle",
+          "/problems/remove-nth-node-from-end-of-list",
+          "/problems/reorder-list"
+        ],
+        "practice": [{"title": "Test: Stacks, queues and lists", "path": "/module-tests/dsa-stacks-queues-and-lists"}]
+      },
+      {
+        "title": "Search, sorting, SQL",
+        "steps": [
+          "/lessons/binary-search",
+          "/lessons/sorting-and-intervals",
+          "/lessons/normalisation-and-when-to-break-it",
+          "/lessons/sql-in-interviews",
+          "/lessons/choosing-the-right-index-b-tree-gin-gist-brin",
+          "/problems/binary-search",
+          "/problems/search-insert-position",
+          "/problems/search-in-rotated-sorted-array",
+          "/problems/find-minimum-in-rotated-sorted-array",
+          "/problems/koko-eating-bananas",
+          "/problems/merge-intervals",
+          "/problems/insert-interval",
+          "/problems/meeting-rooms-ii"
+        ],
+        "practice": [
+          {"title": "Test: Search, sort and intervals", "path": "/module-tests/dsa-search-sort-and-intervals"},
+          {"title": "SQL problems", "path": "/sql"}
+        ]
+      },
+      {
+        "title": "Trees, heaps and the back end",
+        "steps": [
+          "/lessons/recursion-trust-the-smaller-problem",
+          "/lessons/binary-trees-and-bst",
+          "/lessons/heaps-and-priority-queues",
+          "/lessons/data-structure-design",
+          "/lessons/api-design-rest-graphql-grpc",
+          "/lessons/api-design-lists-filters-and-pages",
+          "/lessons/api-design-errors-time-outs-and-doing-it-twice",
+          "/lessons/authentication-sessions-jwt-oauth",
+          "/problems/invert-binary-tree",
+          "/problems/maximum-depth-of-binary-tree",
+          "/problems/symmetric-tree",
+          "/problems/binary-tree-level-order-traversal",
+          "/problems/validate-binary-search-tree",
+          "/problems/kth-smallest-element-in-a-bst",
+          "/problems/lowest-common-ancestor-of-a-binary-tree",
+          "/problems/kth-largest-element-in-a-stream",
+          "/problems/kth-largest-element-in-an-array",
+          "/problems/top-k-frequent-elements",
+          "/problems/implement-trie-prefix-tree",
+          "/problems/lru-cache"
+        ],
+        "practice": [
+          {"title": "Test: Trees", "path": "/module-tests/dsa-trees"},
+          {"title": "Test: Heaps, tries and design", "path": "/module-tests/dsa-heaps-tries-and-design"}
+        ]
+      },
+      {
+        "title": "Graphs, backtracking, greedy",
+        "steps": [
+          "/lessons/graph-traversal-bfs-and-dfs",
+          "/lessons/topological-sort-union-find-shortest-paths",
+          "/lessons/backtracking",
+          "/lessons/greedy-when-the-best-next-step-is-enough",
+          "/lessons/testing-strategy",
+          "/lessons/ci-cd-docker-and-kubernetes",
+          "/problems/flood-fill",
+          "/problems/number-of-islands",
+          "/problems/rotting-oranges",
+          "/problems/course-schedule",
+          "/problems/redundant-connection",
+          "/problems/subsets",
+          "/problems/permutations",
+          "/problems/combination-sum",
+          "/problems/jump-game-ii",
+          "/problems/jump-game"
+        ],
+        "practice": [
+          {"title": "Test: Backtracking and greedy", "path": "/module-tests/dsa-backtracking-and-greedy"},
+          {"title": "Test: Graphs", "path": "/module-tests/dsa-graphs"}
+        ]
+      },
+      {
+        "title": "Dynamic programming, low-level design",
+        "steps": [
+          "/lessons/dynamic-programming-one-dimension",
+          "/lessons/dynamic-programming-two-dimensions",
+          "/lessons/lld-or-hld-how-to-tell",
+          "/lessons/solid-and-design-patterns",
+          "/lessons/parking-lot",
+          "/lessons/lru-and-lfu-cache",
+          "/lessons/rate-limiter-library",
+          "/problems/climbing-stairs",
+          "/problems/min-cost-climbing-stairs",
+          "/problems/house-robber",
+          "/problems/coin-change",
+          "/problems/longest-increasing-subsequence",
+          "/problems/unique-paths",
+          "/problems/minimum-path-sum",
+          "/problems/longest-common-subsequence"
+        ],
+        "practice": [{"title": "Test: Dynamic programming", "path": "/module-tests/dsa-dynamic-programming"}]
+      },
+      {
+        "title": "System design and rehearsal",
+        "steps": [
+          "/lessons/design-a-url-shortener",
+          "/lessons/design-a-distributed-rate-limiter",
+          "/lessons/design-a-distributed-cache",
+          "/lessons/replication-partitioning-and-sharding",
+          "/lessons/timeouts-retries-circuit-breakers",
+          "/lessons/what-a-behavioural-round-decides",
+          "/lessons/seven-stories-told-in-two-minutes",
+          "/problems/trapping-rain-water",
+          "/problems/merge-k-sorted-lists",
+          "/problems/word-break"
+        ],
+        "practice": [
+          {"title": "Estimation", "path": "/drills/estimation"},
+          {"title": "Behavioural questions", "path": "/drills/behavioural-questions"},
+          {"title": "Mock: coding, mid level", "path": "/mock-interviews/coding-mid"},
+          {"title": "Mock: behavioural", "path": "/mock-interviews/behavioural"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "senior",
+    "title": "Senior back end in 12 weeks",
+    "summary": "Less coding, much more design: data, failure, consistency, and the stories for your level.",
+    "weeks": [
+      {
+        "title": "Level, method, numbers",
+        "steps": [
+          "/lessons/what-is-expected-at-mid-senior-and-architect-level",
+          "/lessons/the-system-design-framework",
+          "/lessons/jeff-dean",
+          "/lessons/complexity-how-fast-is-fast-enough",
+          "/lessons/what-happens-when-you-type-a-url",
+          "/lessons/http-1-1-http-2-http-3-and-api-styles",
+          "/lessons/load-balancing",
+          "/lessons/caching-and-cdns",
+          "/problems/group-anagrams",
+          "/problems/3sum",
+          "/problems/longest-substring-without-repeating-characters",
+          "/problems/subarray-sum-equals-k"
+        ],
+        "practice": [{"title": "Estimation", "path": "/drills/estimation"}]
+      },
+      {
+        "title": "Databases",
+        "steps": [
+          "/lessons/sql-and-nosql-data-models",
+          "/lessons/indexes-b-tree-and-lsm-tree",
+          "/lessons/transactions-acid-and-write-ahead-logs",
+          "/lessons/replication-partitioning-and-sharding",
+          "/lessons/sql-in-interviews",
+          "/lessons/choosing-the-right-index-b-tree-gin-gist-brin",
+          "/problems/valid-parentheses",
+          "/problems/daily-temperatures",
+          "/problems/lru-cache",
+          "/problems/reorder-list"
+        ],
+        "practice": [{"title": "SQL problems", "path": "/sql"}]
+      },
+      {
+        "title": "Distributed basics",
+        "steps": [
+          "/lessons/cap-theorem-and-consistency-models",
+          "/lessons/consensus-raft-and-quorums",
+          "/lessons/distributed-transactions-sagas-and-idempotency",
+          "/lessons/timeouts-retries-circuit-breakers",
+          "/lessons/locks-semaphores-and-deadlock",
+          "/lessons/eight-concurrency-problems",
+          "/problems/search-in-rotated-sorted-array",
+          "/problems/koko-eating-bananas",
+          "/problems/merge-intervals",
+          "/problems/meeting-rooms-ii"
+        ],
+        "practice": [{"title": "Test: Search, sort and intervals", "path": "/module-tests/dsa-search-sort-and-intervals"}]
+      },
+      {
+        "title": "Interfaces and releases",
+        "steps": [
+          "/lessons/api-design-rest-graphql-grpc",
+          "/lessons/api-design-lists-filters-and-pages",
+          "/lessons/api-design-errors-time-outs-and-doing-it-twice",
+          "/lessons/api-design-changing-it-without-breaking-anybody",
+          "/lessons/authentication-sessions-jwt-oauth",
+          "/lessons/web-security-xss-csrf-injection-ssrf",
+          "/lessons/testing-strategy",
+          "/lessons/ci-cd-docker-and-kubernetes",
+          "/lessons/kubernetes-for-people-who-write-services",
+          "/problems/validate-binary-search-tree",
+          "/problems/lowest-common-ancestor-of-a-binary-tree",
+          "/problems/kth-smallest-element-in-a-bst"
+        ],
+        "practice": [{"title": "API drills", "path": "/drills/api-design"}, {"title": "Schema drills", "path": "/drills/schema-design"}]
+      },
+      {
+        "title": "First designs",
+        "steps": [
+          "/lessons/design-a-url-shortener",
+          "/lessons/design-a-distributed-rate-limiter",
+          "/lessons/design-a-unique-id-generator",
+          "/lessons/design-a-distributed-cache",
+          "/lessons/design-search-and-autocomplete",
+          "/problems/kth-largest-element-in-an-array",
+          "/problems/top-k-frequent-elements",
+          "/problems/merge-k-sorted-lists",
+          "/problems/find-median-from-data-stream"
+        ],
+        "practice": [{"title": "Test: Trees", "path": "/module-tests/dsa-trees"}]
+      },
+      {
+        "title": "Classic products",
+        "steps": [
+          "/lessons/design-a-news-feed",
+          "/lessons/design-a-chat-system",
+          "/lessons/design-file-storage-and-sync",
+          "/lessons/design-a-background-job-queue",
+          "/lessons/design-a-notification-service",
+          "/lessons/design-nearby-search-yelp-google-places",
+          "/problems/number-of-islands",
+          "/problems/course-schedule",
+          "/problems/network-delay-time",
+          "/problems/accounts-merge"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Inside databases and caches",
+        "steps": [
+          "/lessons/b-tree-internals",
+          "/lessons/isolation-levels-and-their-anomalies",
+          "/lessons/mvcc-snapshots-and-vacuum",
+          "/lessons/connection-pools",
+          "/lessons/online-schema-changes",
+          "/lessons/redis-internals",
+          "/lessons/cache-consistency-in-depth",
+          "/problems/subsets",
+          "/problems/combination-sum",
+          "/problems/jump-game-ii"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Queues, streams, locks",
+        "steps": [
+          "/lessons/kafka-internals-the-log",
+          "/lessons/kafka-consumers-rebalancing-and-exactly-once",
+          "/lessons/transactional-outbox-and-change-data-capture",
+          "/lessons/distributed-locks-leases-and-fencing-tokens",
+          "/lessons/consistent-hashing-and-virtual-nodes",
+          "/lessons/bloom-filter-count-min-sketch-hyperloglog",
+          "/lessons/design-a-distributed-message-queue-kafka",
+          "/problems/coin-change",
+          "/problems/longest-increasing-subsequence",
+          "/problems/word-break"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Money and booking",
+        "steps": [
+          "/lessons/design-a-payment-system",
+          "/lessons/design-checkout-with-inventory",
+          "/lessons/design-a-digital-wallet-with-a-double-entry-ledger",
+          "/lessons/design-a-booking-system",
+          "/lessons/design-a-flash-sale",
+          "/lessons/design-a-webhook-delivery-platform",
+          "/problems/longest-common-subsequence",
+          "/problems/edit-distance"
+        ],
+        "practice": [{"title": "Mock: system design", "path": "/mock-interviews/design-senior"}]
+      },
+      {
+        "title": "Reliability and data at scale",
+        "steps": [
+          "/lessons/overload",
+          "/lessons/observability",
+          "/lessons/google-sre-slos-and-error-budgets",
+          "/lessons/design-a-metrics-and-logging-platform",
+          "/lessons/design-ad-click-aggregation",
+          "/lessons/design-trending-topics-top-k",
+          "/lessons/design-a-web-crawler",
+          "/problems/trapping-rain-water",
+          "/problems/minimum-window-substring"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Architecture",
+        "steps": [
+          "/lessons/service-boundaries",
+          "/lessons/event-driven-architecture-event-sourcing-and-cqrs",
+          "/lessons/multi-region-architecture",
+          "/lessons/disaster-recovery-rpo-rto-and-backups",
+          "/lessons/capacity-planning-and-cost",
+          "/lessons/security-architecture",
+          "/lessons/the-architects-craft",
+          "/lessons/debugging-lab"
+        ],
+        "practice": [{"title": "Mock: coding, senior", "path": "/mock-interviews/coding-senior"}]
+      },
+      {
+        "title": "Stories and rehearsal",
+        "steps": [
+          "/lessons/what-a-behavioural-round-decides",
+          "/lessons/seven-stories-told-in-two-minutes",
+          "/lessons/conflict-feedback-and-saying-no",
+          "/lessons/scope-what-makes-a-story-senior-or-staff",
+          "/lessons/the-project-deep-dive",
+          "/lessons/design-object-storage-amazon-s3",
+          "/lessons/design-video-streaming"
+        ],
+        "practice": [
+          {"title": "Behavioural questions", "path": "/drills/behavioural-questions"},
+          {"title": "Mock: system design", "path": "/mock-interviews/design-senior"},
+          {"title": "Mock: behavioural", "path": "/mock-interviews/behavioural"},
+          {"title": "Mock: design, staff", "path": "/mock-interviews/design-staff"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "AI engineer in 8 weeks",
+    "summary": "For engineers who can already build services. Models, search, agents, evaluation, and some coding.",
+    "weeks": [
+      {
+        "title": "How models work",
+        "steps": [
+          "/lessons/what-is-expected-at-mid-senior-and-architect-level",
+          "/lessons/the-system-design-framework",
+          "/lessons/foundation-models-and-transformers",
+          "/lessons/tokens-embeddings-and-context-windows",
+          "/lessons/prompt-engineering",
+          "/lessons/llm-inference",
+          "/problems/group-anagrams",
+          "/problems/longest-substring-without-repeating-characters",
+          "/problems/subarray-sum-equals-k",
+          "/problems/valid-parentheses"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Search and answers",
+        "steps": [
+          "/lessons/retrieval-augmented-generation-rag",
+          "/lessons/document-chunking",
+          "/lessons/vector-indexes-hnsw-and-ivf",
+          "/lessons/hybrid-search-and-reranking",
+          "/lessons/prompting-rag-or-fine-tuning",
+          "/lessons/one-example-through-the-whole-rag-system",
+          "/problems/kth-largest-element-in-an-array",
+          "/problems/top-k-frequent-elements",
+          "/problems/lru-cache"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Is it good?",
+        "steps": [
+          "/lessons/evaluation-evals-llm-judges-rag-metrics",
+          "/lessons/statistics-for-evals",
+          "/lessons/structured-output",
+          "/lessons/design-a-rag-knowledge-assistant",
+          "/lessons/reranking-from-place-47-into-the-top-three",
+          "/problems/number-of-islands",
+          "/problems/course-schedule",
+          "/problems/search-in-rotated-sorted-array"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Agents",
+        "steps": [
+          "/lessons/ai-agents",
+          "/lessons/workflows-and-agents-choosing-the-simplest",
+          "/lessons/the-react-loop-and-tool-calling",
+          "/lessons/context-engineering",
+          "/lessons/model-context-protocol-mcp",
+          "/lessons/prompt-injection-and-ai-safety",
+          "/problems/merge-intervals",
+          "/problems/meeting-rooms-ii",
+          "/problems/koko-eating-bananas"
+        ],
+        "practice": []
+      },
+      {
+        "title": "In production",
+        "steps": [
+          "/lessons/llm-applications-in-production",
+          "/lessons/llm-tracing-cost-and-latency",
+          "/lessons/evaluating-agents",
+          "/lessons/model-routing",
+          "/lessons/design-a-customer-support-agent",
+          "/problems/binary-tree-level-order-traversal",
+          "/problems/lowest-common-ancestor-of-a-binary-tree",
+          "/problems/validate-binary-search-tree"
+        ],
+        "practice": []
+      },
+      {
+        "title": "The system around it",
+        "steps": [
+          "/lessons/load-balancing",
+          "/lessons/caching-and-cdns",
+          "/lessons/indexes-b-tree-and-lsm-tree",
+          "/lessons/replication-partitioning-and-sharding",
+          "/lessons/api-design-rest-graphql-grpc",
+          "/lessons/api-design-errors-time-outs-and-doing-it-twice",
+          "/lessons/design-a-distributed-rate-limiter",
+          "/lessons/design-a-distributed-cache",
+          "/problems/subsets",
+          "/problems/coin-change"
+        ],
+        "practice": [{"title": "Estimation", "path": "/drills/estimation"}, {"title": "API drills", "path": "/drills/api-design"}]
+      },
+      {
+        "title": "ML system design",
+        "steps": [
+          "/lessons/design-feed-ranking-with-machine-learning",
+          "/lessons/design-fraud-detection-for-payments",
+          "/lessons/design-a-recommendation-system",
+          "/lessons/design-a-news-feed",
+          "/lessons/bloom-filter-count-min-sketch-hyperloglog",
+          "/problems/longest-increasing-subsequence",
+          "/problems/implement-trie-prefix-tree"
+        ],
+        "practice": [{"title": "Mock: AI engineer", "path": "/mock-interviews/ai"}]
+      },
+      {
+        "title": "Stories and rehearsal",
+        "steps": [
+          "/lessons/what-a-behavioural-round-decides",
+          "/lessons/seven-stories-told-in-two-minutes",
+          "/lessons/the-project-deep-dive",
+          "/lessons/design-an-enterprise-copilot",
+          "/lessons/from-demo-to-production"
+        ],
+        "practice": [
+          {"title": "Behavioural questions", "path": "/drills/behavioural-questions"},
+          {"title": "Mock: AI engineer", "path": "/mock-interviews/ai"},
+          {"title": "Mock: behavioural", "path": "/mock-interviews/behavioural"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "front",
+    "title": "Front end in 8 weeks",
+    "summary": "JavaScript from the inside, React, speed, front-end design, and the coding that is asked there.",
+    "weeks": [
+      {
+        "title": "JavaScript from the inside",
+        "steps": [
+          "/lessons/execution-context-call-stack-and-hoisting",
+          "/lessons/closures-scope-and-this",
+          "/lessons/promises-and-async-await-from-the-inside",
+          "/lessons/the-javascript-event-loop",
+          "/lessons/javascript-coding-rounds",
+          "/problems/js-debounce",
+          "/problems/js-throttle",
+          "/problems/two-sum",
+          "/problems/contains-duplicate"
+        ],
+        "practice": [{"title": "JavaScript coding", "path": "/javascript"}]
+      },
+      {
+        "title": "Build it yourself",
+        "steps": [
+          "/lessons/how-to-approach-any-problem",
+          "/lessons/complexity-how-fast-is-fast-enough",
+          "/lessons/arrays-and-hashing",
+          "/lessons/two-pointers",
+          "/problems/js-promise-all",
+          "/problems/js-event-emitter",
+          "/problems/js-memoize",
+          "/problems/js-deep-clone",
+          "/problems/group-anagrams",
+          "/problems/valid-palindrome",
+          "/problems/3sum"
+        ],
+        "practice": []
+      },
+      {
+        "title": "The browser",
+        "steps": [
+          "/lessons/what-happens-when-you-type-a-url",
+          "/lessons/http-1-1-http-2-http-3-and-api-styles",
+          "/lessons/caching-and-cdns",
+          "/lessons/the-critical-rendering-path",
+          "/lessons/web-performance-core-web-vitals",
+          "/problems/js-flatten",
+          "/problems/js-curry",
+          "/problems/longest-substring-without-repeating-characters",
+          "/problems/valid-parentheses",
+          "/problems/min-stack"
+        ],
+        "practice": []
+      },
+      {
+        "title": "React and state",
+        "steps": [
+          "/lessons/react-components-state-and-reconciliation",
+          "/lessons/state-and-data-fetching-whose-data-is-it",
+          "/lessons/rendering-strategies-where-is-the-html-made",
+          "/problems/js-deep-equal",
+          "/problems/js-bind",
+          "/problems/reverse-linked-list",
+          "/problems/merge-two-sorted-lists",
+          "/problems/lru-cache"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Safe and for everybody",
+        "steps": [
+          "/lessons/web-security-xss-csrf-injection-ssrf",
+          "/lessons/authentication-sessions-jwt-oauth",
+          "/lessons/accessibility-pages-that-everybody-can-use",
+          "/lessons/typescript-that-prevents-errors",
+          "/lessons/api-design-rest-graphql-grpc",
+          "/lessons/api-design-lists-filters-and-pages",
+          "/problems/js-promise-pool",
+          "/problems/js-retry",
+          "/problems/invert-binary-tree",
+          "/problems/binary-tree-level-order-traversal",
+          "/problems/maximum-depth-of-binary-tree"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Front-end design",
+        "steps": [
+          "/lessons/what-is-expected-at-mid-senior-and-architect-level",
+          "/lessons/the-system-design-framework",
+          "/lessons/front-end-design-round",
+          "/lessons/front-end-architecture",
+          "/lessons/design-search-and-autocomplete",
+          "/lessons/design-a-chat-system",
+          "/problems/number-of-islands",
+          "/problems/clone-graph",
+          "/problems/merge-intervals"
+        ],
+        "practice": []
+      },
+      {
+        "title": "Practical coding",
+        "steps": [
+          "/lessons/practical-coding-rounds-small-systems-in-an-hour",
+          "/lessons/recursion-trust-the-smaller-problem",
+          "/lessons/testing-strategy",
+          "/lessons/ci-cd-docker-and-kubernetes",
+          "/problems/implement-trie-prefix-tree",
+          "/problems/word-search",
+          "/problems/climbing-stairs",
+          "/problems/coin-change"
+        ],
+        "practice": [{"title": "Mock: coding, mid level", "path": "/mock-interviews/coding-mid"}]
+      },
+      {
+        "title": "Stories and rehearsal",
+        "steps": [
+          "/lessons/what-a-behavioural-round-decides",
+          "/lessons/seven-stories-told-in-two-minutes",
+          "/lessons/conflict-feedback-and-saying-no",
+          "/lessons/the-project-deep-dive",
+          "/problems/top-k-frequent-elements",
+          "/problems/meeting-rooms-ii"
+        ],
+        "practice": [
+          {"title": "Behavioural questions", "path": "/drills/behavioural-questions"},
+          {"title": "Mock: coding, senior", "path": "/mock-interviews/coding-senior"},
+          {"title": "Mock: behavioural", "path": "/mock-interviews/behavioural"}
+        ]
+      }
+    ]
+  }
+]

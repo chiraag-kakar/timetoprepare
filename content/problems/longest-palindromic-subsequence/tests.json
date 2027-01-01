@@ -1,0 +1,20 @@
+{
+  "function": "longestPalindromeSubseq",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function longestPalindromeSubseq(s) {\n  \n}", "py": "class Solution:\n    def longestPalindromeSubseq(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int longestPalindromeSubseq(string s) {\n        \n    }\n};"},
+  "large": {"size": 2000, "pythonSize": 900, "input": "[text(n)]"},
+  "tests": [
+    [["bbbab"], 4],
+    [["cbbd"], 2],
+    [["a"], 1],
+    [["abcdcxa"], 5],
+    [["agbdba"], 5],
+    [["baccbbbbc"], 6],
+    [["bccacabbca"], 6],
+    [["bcacbabcb"], 7],
+    [["cbcabcabc"], 7]
+  ]
+}

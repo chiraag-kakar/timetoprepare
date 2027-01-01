@@ -1,0 +1,21 @@
+{
+  "function": "isAnagram",
+  "params": ["s", "t"],
+  "types": ["string", "string"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function isAnagram(s, t) {\n  \n}", "py": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isAnagram(string s, string t) {\n        \n    }\n};"},
+  "large": {"size": 110171, "pythonSize": 35248, "input": "[text(n),text(n)]", "randomInput": "(s=>[s,[...s].reverse().join(\"\")])(text(n))"},
+  "tests": [
+    [["anagram", "nagaram"], true],
+    [["rat", "car"], false],
+    [["a", "ab"], false],
+    [["b", "b"], true],
+    [["bb", "bb"], true],
+    [["abac", "caba"], true],
+    [["bbccab", "cbbaaa"], false],
+    [["cbcaaaba", "bcabacaa"], true],
+    [["bccbcbbbcaa", "cbccbcbbbaa"], true],
+    [["baabcacbabbbcbbbacabcabababacbbcccacaaab", "cbacaabcbacaccbbbaaabaaabcbbccbbcbababab"], true]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "tables": ["events", "meetings"],
+  "description": "events(user_id, step, at)            step: view, cart or buy. at: minute\nmeetings(id, start, stop)            minutes of the day",
+  "note": "A meeting runs from `start` up to, but not including, `stop`."
+}

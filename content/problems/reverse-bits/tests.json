@@ -1,0 +1,13 @@
+{
+  "function": "reverseBits",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function reverseBits(n) {\n  \n}", "py": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int reverseBits(int n) {\n        \n    }\n};"},
+  "tests": [
+    [[43261596], 964176192],
+    [[2147483644], 1073741822],
+    [[0], 0]
+  ]
+}

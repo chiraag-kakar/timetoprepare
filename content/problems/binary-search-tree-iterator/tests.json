@@ -1,0 +1,16 @@
+{
+  "function": "BSTIterator",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "// TreeNode has: val, left, right\nclass BSTIterator {\n  constructor(root) {\n    \n  }\n\n  next() {\n    \n  }\n\n  hasNext() {\n    \n  }\n}", "py": "# TreeNode has: val, left, right\nclass BSTIterator:\n    def __init__(self, root: Optional[TreeNode]):\n        pass\n\n    def next(self) -> int:\n        pass\n\n    def hasNext(self) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass BSTIterator {\npublic:\n    BSTIterator(TreeNode* root) {\n        \n    }\n    int next() {\n        \n    }\n    bool hasNext() {\n        \n    }\n};"},
+  "script": {"js": "const all = a => { const it = new $F(build.tree(a)), o = []; while (it.hasNext() && o.length < 99) o.push(it.next()); return o }; const it = new $F(build.tree([7, 3, 15, null, null, 9, 20])); return [all([7, 3, 15, null, null, 9, 20]), all([1]), all([1, null, 2, null, 3]), all([3, 2, null, 1]), [it.next(), it.next(), it.hasNext() ? \"more\" : \"end\"]];", "py": "def _t(a):\n    r = TreeNode(a[0]); q = [r]; i = 1\n    while i < len(a):\n        n = q.pop(0)\n        if a[i] is not None: n.left = TreeNode(a[i]); q.append(n.left)\n        i += 1\n        if i < len(a) and a[i] is not None: n.right = TreeNode(a[i]); q.append(n.right)\n        i += 1\n    return r\ndef _all(a):\n    it = $F(_t(a)); o = []\n    while it.hasNext() and len(o) < 99: o.append(it.next())\n    return o\n_i = $F(_t([7, 3, 15, None, None, 9, 20]))\nR += [_all([7, 3, 15, None, None, 9, 20]), _all([1]), _all([1, None, 2, None, 3]), _all([3, 2, None, 1]), [_i.next(), _i.next(), \"more\" if _i.hasNext() else \"end\"]]", "cpp": "auto all=[&](TreeNode*t){BSTIterator it(t);vector<int> o;while(it.hasNext()&&o.size()<99)o.push_back(it.next());R.push_back(D(o));};all(mkT({7,3,15,NUL,NUL,9,20}));all(mkT({1}));all(mkT({1,NUL,2,NUL,3}));all(mkT({3,2,NUL,1}));{BSTIterator it(mkT({7,3,15,NUL,NUL,9,20}));string s=\"[\"+D(it.next());s+=\",\"+D(it.next());s+=it.hasNext()?\",\\\"more\\\"]\":\",\\\"end\\\"]\";R.push_back(s);}"},
+  "tests": [
+    [[], [3, 7, 9, 15, 20]],
+    [[], [1]],
+    [[], [1, 2, 3]],
+    [[], [1, 2, 3]],
+    [[], [3, 7, "more"]]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "Leaderboard",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class Leaderboard {\n  constructor() {\n    \n  }\n\n  add(player, points) {\n    \n  }\n\n  top(k) {\n    \n  }\n\n  rank(player) {\n    \n  }\n}", "py": "class Leaderboard:\n    def __init__(self):\n        pass\n\n    def add(self, player: str, points: int) -> None:\n        pass\n\n    def top(self, k: int) -> List[str]:\n        pass\n\n    def rank(self, player: str) -> int:\n        pass", "cpp": "class Leaderboard {\npublic:\n    Leaderboard() {\n        \n    }\n    void add(string player, int points) {\n        \n    }\n    vector<string> top(int k) {\n        \n    }\n    int rank(string player) {\n        \n    }\n};"},
+  "large": {"size": 10000, "pythonSize": 400, "input": "calls(\"Leaderboard\",[],array(n,i=>[\"add\",[\"p\"+i,1+random(1000000)]]),array(n,i=>[\"rank\",[\"p\"+i]]))"},
+  "tests": [
+    [[["Leaderboard", "add", "add", "top", "rank", "rank"], [[], ["ann", 5], ["ben", 7], [2], ["ann"], ["zoe"]]], [null, null, null, ["ben", "ann"], 2, 0]],
+    [[["Leaderboard", "add", "add", "add", "top", "add", "top", "rank"], [[], ["c", 3], ["a", 3], ["b", 3], [2], ["c", 1], [5], ["b"]]], [null, null, null, null, ["a", "b"], null, ["c", "a", "b"], 3]],
+    [[["Leaderboard", "top", "add", "add", "add", "add", "rank", "add", "rank", "top", "add", "top", "rank"], [[], [3], ["ann", 10], ["ben", 20], ["cat", 30], ["dan", 20], ["dan"], ["ann", 25], ["ann"], [3], ["cat", -25], [4], ["cat"]]], [null, [], null, null, null, null, 3, null, 1, ["ann", "cat", "ben"], null, ["ann", "ben", "dan", "cat"], 4]]
+  ]
+}

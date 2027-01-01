@@ -1,0 +1,21 @@
+{
+  "function": "fullJustify",
+  "params": ["words", "maxWidth"],
+  "types": ["vector<string>", "int"],
+  "returns": "vector<string>",
+  "examples": 3,
+  "starter": {"js": "function fullJustify(words, maxWidth) {\n  \n}", "py": "class Solution:\n    def fullJustify(self, words: List[str], maxWidth: int) -> List[str]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<string> fullJustify(vector<string>& words, int maxWidth) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 9600, "input": "[array(n,()=>text(1+random(9))),40]"},
+  "tests": [
+    [[["This", "is", "an", "example", "of", "text", "justification."], 16], ["This    is    an", "example  of text", "justification.  "]],
+    [[["What", "must", "be", "acknowledgment", "shall", "be"], 16], ["What   must   be", "acknowledgment  ", "shall be        "]],
+    [[["a"], 2], ["a "]],
+    [[["aa"], 12], ["aa          "]],
+    [[["ffbe", "fabff"], 10], ["ffbe fabff"]],
+    [[["bb", "a", "fabbb", "a"], 12], ["bb a fabbb a"]],
+    [[["ab", "badeca", "e", "cfa", "a", "fbefb"], 14], ["ab   badeca  e", "cfa a fbefb   "]],
+    [[["fbf", "abbfae", "fcbe", "fabcad", "cfdabe", "ebf", "ffed", "abed"], 14], ["fbf     abbfae", "fcbe    fabcad", "cfdabe     ebf", "ffed abed     "]],
+    [[["cd", "b", "fbf", "beba", "bfadd", "fe", "faca", "e", "dc", "beeeeb", "ee"], 10], ["cd  b  fbf", "beba bfadd", "fe  faca e", "dc  beeeeb", "ee        "]],
+    [[["ac", "ffecdc", "dacaaf", "eac", "ffaa", "eafec", "bbbbd", "fc", "bddff", "a", "aaab", "ac", "eceba", "abfbd", "a", "dfcae", "aa", "eeada", "ee", "cfa", "dcfdc", "edaed", "d", "ad", "ecdfa", "affb", "eb", "e", "bc", "faa", "a", "eae", "aabf", "ccbaaa", "deefd", "ec", "cb", "fdd", "eaba", "cbdce"], 15], ["ac       ffecdc", "dacaaf eac ffaa", "eafec  bbbbd fc", "bddff a aaab ac", "eceba  abfbd  a", "dfcae  aa eeada", "ee   cfa  dcfdc", "edaed    d   ad", "ecdfa affb eb e", "bc  faa  a  eae", "aabf     ccbaaa", "deefd ec cb fdd", "eaba cbdce     "]]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "KvTransactions",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class KvTransactions {\n  constructor() {\n    \n  }\n\n  set(key, value) {\n    \n  }\n\n  get(key) {\n    \n  }\n\n  begin() {\n    \n  }\n\n  rollback() {\n    \n  }\n\n  commit() {\n    \n  }\n\n  count(value) {\n    \n  }\n\n  remove(key) {\n    \n  }\n}", "py": "class KvTransactions:\n    def __init__(self):\n        pass\n\n    def set(self, key: str, value: int) -> None:\n        pass\n\n    def get(self, key: str) -> int:\n        pass\n\n    def begin(self) -> None:\n        pass\n\n    def rollback(self) -> bool:\n        pass\n\n    def commit(self) -> bool:\n        pass\n\n    def count(self, value: int) -> int:\n        pass\n\n    def remove(self, key: str) -> None:\n        pass", "cpp": "class KvTransactions {\npublic:\n    KvTransactions() {\n        \n    }\n    void set(string key, int value) {\n        \n    }\n    int get(string key) {\n        \n    }\n    void begin() {\n        \n    }\n    bool rollback() {\n        \n    }\n    bool commit() {\n        \n    }\n    int count(int value) {\n        \n    }\n    void remove(string key) {\n        \n    }\n};"},
+  "large": {"size": 15000, "pythonSize": 2061, "input": "calls(\"KvTransactions\",[],array(n,i=>[\"set\",[\"k\"+i,i]]),array(n,i=>[[\"begin\",[]],[\"set\",[\"k1\",i]],[\"rollback\",[]]]).flat())", "randomInput": "calls(\"KvTransactions\",[],array(n>>1,i=>[[\"begin\",[]],[\"set\",[\"k\"+i%5,i]],[\"get\",[\"k\"+random(5)]],[i%2?\"commit\":\"rollback\",[]],[\"get\",[\"k\"+i%5]]]).flat())"},
+  "tests": [
+    [[["KvTransactions", "set", "get", "begin", "set", "get", "rollback", "get"], [[], ["a", 1], ["a"], [], ["a", 2], ["a"], [], ["a"]]], [null, null, 1, null, null, 2, true, 1]],
+    [[["KvTransactions", "commit", "rollback", "set", "set", "count", "remove", "count", "get"], [[], [], [], ["a", 5], ["b", 5], [5], ["a"], [5], ["a"]]], [null, false, false, null, null, 2, null, 1, -1]],
+    [[["KvTransactions", "set", "begin", "set", "begin", "remove", "set", "count", "commit", "get", "count", "rollback", "get", "get", "count", "begin", "set", "commit", "get", "rollback"], [[], ["x", 1], [], ["x", 2], [], ["x"], ["y", 2], [2], [], ["x"], [2], [], ["x"], ["y"], [1], [], ["z", 1], [], ["z"], []]], [null, null, null, null, null, null, null, 1, true, -1, 1, true, 1, -1, 1, null, null, true, 1, false]]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "tables": ["accounts", "movements"],
+  "description": "accounts(id, owner)\nmovements(id, account_id, day, amount)",
+  "note": "A positive amount comes in, a negative one goes out. Within a day, the order is that of `id`."
+}

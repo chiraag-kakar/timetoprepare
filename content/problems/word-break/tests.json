@@ -1,0 +1,21 @@
+{
+  "function": "wordBreak",
+  "params": ["s", "wordDict"],
+  "types": ["string", "vector<string>"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function wordBreak(s, wordDict) {\n  \n}", "py": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool wordBreak(string s, vector<string>& wordDict) {\n        \n    }\n};"},
+  "large": {"size": 38, "pythonSize": 38, "input": "[\"a\".repeat(n)+\"b\",[\"a\",\"aa\",\"aaa\"]]", "randomInput": "[array(n>>3,()=>[\"ab\",\"cab\",\"ca\",\"b\"][random(4)]).join(\"\"),[\"ab\",\"cab\",\"ca\",\"b\"]]"},
+  "tests": [
+    [["leetcode", ["leet", "code"]], true],
+    [["catsandog", ["cats", "dog", "sand", "and", "cat"]], false],
+    [["aaaaaaa", ["aaaa", "aaa"]], true],
+    [["abbbabbbabbbabbb", ["abbb"]], true],
+    [["aaaaaaaaaaaaaaa", ["aaa", "aaaa"]], true],
+    [["aaababa", ["aaa", "a", "b"]], true],
+    [["babbbabbaaaaa", ["bba", "b", "aa", "babb", "ab"]], true],
+    [["bbbbbababbbbbab", ["bab", "baba", "aaab", "bbbb"]], true],
+    [["abbbbbbab", ["bab", "bbb", "a", "ab", "bb"]], true],
+    [["abbababbba", ["ba", "ab", "bbb", "baba", "bb"]], true]
+  ]
+}

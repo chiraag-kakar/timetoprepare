@@ -1,0 +1,22 @@
+{
+  "function": "search",
+  "params": ["nums", "target"],
+  "types": ["vector<int>", "int"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "function search(nums, target) {\n  \n}", "py": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int search(vector<int>& nums, int target) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 200000, "input": "[array(n,i=>(i+(n>>2))%n),n-3]", "countedReads": 1},
+  "tests": [
+    [[[4, 5, 6, 7, 0, 1, 2], 0], 4],
+    [[[4, 5, 6, 7, 0, 1, 2], 3], -1],
+    [[[1], 0], -1],
+    [[[3, 1], 1], 1],
+    [[[21], 21], 0],
+    [[[-51, -3], -51], 0],
+    [[[-40, -21, 49, -67], -67], 3],
+    [[[29, -50, -35, -29, 0, 4], -29], 3],
+    [[[71, -38, -37, -32, -14, 31, 39, 58], -37], 2],
+    [[[13, 22, 40, 46, 60, 62, 65, 90, -27, -24, 4], 99], -1],
+    [[[-83, -74, -73, -68, -67, -63, -59, -58, -57, -53, -45, -42, -41, -33, -31, -21, -20, -18, -17, -14, -11, -8, 1, 2, 8, 9, 12, 13, 28, 38, 41, 48, 53, 55, 75, 76, 78, 79, 83, -87], 1], 22]
+  ]
+}

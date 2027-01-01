@@ -1,0 +1,21 @@
+{
+  "function": "partitionLabels",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "vector<int>",
+  "examples": 3,
+  "starter": {"js": "function partitionLabels(s) {\n  \n}", "py": "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> partitionLabels(string s) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 55384, "input": "[text(n)]", "randomInput": "[array(13,i=>text(1+random(90),()=>letter(2*i+random(2)))).join(\"\")]"},
+  "tests": [
+    [["ababcbacadefegdehijhklij"], [9, 7, 8]],
+    [["eccbbbbdec"], [10]],
+    [["abc"], [1, 1, 1]],
+    [["a"], [1]],
+    [["bb"], [2]],
+    [["aabb"], [2, 2]],
+    [["acccaa"], [6]],
+    [["ddddbbbc"], [4, 3, 1]],
+    [["caacadbddad"], [11]],
+    [["cbngaeglnkglgigahkbbjadamnolaoebfokioajk"], [1, 39]]
+  ]
+}

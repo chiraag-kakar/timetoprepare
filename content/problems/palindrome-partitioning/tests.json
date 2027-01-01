@@ -1,0 +1,21 @@
+{
+  "function": "partition",
+  "mode": "any-order",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "vector<vector<string>>",
+  "examples": 2,
+  "starter": {"js": "function partition(s) {\n  \n}", "py": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<string>> partition(string s) {\n        \n    }\n};"},
+  "large": {"size": 13, "pythonSize": 9, "input": "[text(n,()=>\"a\")]"},
+  "tests": [
+    [["aab"], [["a", "a", "b"], ["aa", "b"]]],
+    [["a"], [["a"]]],
+    [["aba"], [["a", "b", "a"], ["aba"]]],
+    [["abc"], [["a", "b", "c"]]],
+    [["aaaa"], [["a", "a", "a", "a"], ["a", "a", "aa"], ["a", "aa", "a"], ["a", "aaa"], ["aa", "a", "a"], ["aa", "aa"], ["aaa", "a"], ["aaaa"]]],
+    [["aababaa"], [["a", "a", "b", "a", "b", "a", "a"], ["a", "a", "b", "a", "b", "aa"], ["a", "a", "b", "aba", "a"], ["a", "a", "bab", "a", "a"], ["a", "a", "bab", "aa"], ["a", "aba", "b", "a", "a"], ["a", "aba", "b", "aa"], ["a", "ababa", "a"], ["aa", "b", "a", "b", "a", "a"], ["aa", "b", "a", "b", "aa"], ["aa", "b", "aba", "a"], ["aa", "bab", "a", "a"], ["aa", "bab", "aa"], ["aababaa"]]],
+    [["bbbabba"], [["b", "b", "b", "a", "b", "b", "a"], ["b", "b", "b", "a", "bb", "a"], ["b", "b", "b", "abba"], ["b", "b", "bab", "b", "a"], ["b", "bb", "a", "b", "b", "a"], ["b", "bb", "a", "bb", "a"], ["b", "bb", "abba"], ["b", "bbabb", "a"], ["bb", "b", "a", "b", "b", "a"], ["bb", "b", "a", "bb", "a"], ["bb", "b", "abba"], ["bb", "bab", "b", "a"], ["bbb", "a", "b", "b", "a"], ["bbb", "a", "bb", "a"], ["bbb", "abba"]]],
+    [["baabaaa"], [["b", "a", "a", "b", "a", "a", "a"], ["b", "a", "a", "b", "a", "aa"], ["b", "a", "a", "b", "aa", "a"], ["b", "a", "a", "b", "aaa"], ["b", "a", "aba", "a", "a"], ["b", "a", "aba", "aa"], ["b", "aa", "b", "a", "a", "a"], ["b", "aa", "b", "a", "aa"], ["b", "aa", "b", "aa", "a"], ["b", "aa", "b", "aaa"], ["b", "aabaa", "a"], ["baab", "a", "a", "a"], ["baab", "a", "aa"], ["baab", "aa", "a"], ["baab", "aaa"]]],
+    [["ababbbb"], [["a", "b", "a", "b", "b", "b", "b"], ["a", "b", "a", "b", "b", "bb"], ["a", "b", "a", "b", "bb", "b"], ["a", "b", "a", "b", "bbb"], ["a", "b", "a", "bb", "b", "b"], ["a", "b", "a", "bb", "bb"], ["a", "b", "a", "bbb", "b"], ["a", "b", "a", "bbbb"], ["a", "bab", "b", "b", "b"], ["a", "bab", "b", "bb"], ["a", "bab", "bb", "b"], ["a", "bab", "bbb"], ["aba", "b", "b", "b", "b"], ["aba", "b", "b", "bb"], ["aba", "b", "bb", "b"], ["aba", "b", "bbb"], ["aba", "bb", "b", "b"], ["aba", "bb", "bb"], ["aba", "bbb", "b"], ["aba", "bbbb"]]]
+  ]
+}

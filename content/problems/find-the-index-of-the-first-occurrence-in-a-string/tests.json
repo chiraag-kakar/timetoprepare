@@ -1,0 +1,21 @@
+{
+  "function": "strStr",
+  "params": ["haystack", "needle"],
+  "types": ["string", "string"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function strStr(haystack, needle) {\n  \n}", "py": "class Solution:\n    def strStr(self, haystack: str, needle: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int strStr(string haystack, string needle) {\n        \n    }\n};"},
+  "large": {"size": 73647, "pythonSize": 23560, "input": "[\"a\".repeat(n),\"a\".repeat(n>>1)+\"b\"]", "randomInput": "(s=>[s,s.slice(n-30,n-5)])(text(n,()=>\"ab\"[random(2)]))"},
+  "tests": [
+    [["sadbutsad", "sad"], 0],
+    [["leetcode", "leeto"], -1],
+    [["aabaaabaaac", "aabaaac"], 4],
+    [["a", "ba"], -1],
+    [["bb", "bb"], 0],
+    [["baaa", "bb"], -1],
+    [["aabbbb", "ab"], 1],
+    [["bbbaaaaa", "bab"], -1],
+    [["bbbaaaabbaa", "baa"], 2],
+    [["aaababababaabaaaababbabbabaababbbaababaa", "abb"], 18]
+  ]
+}

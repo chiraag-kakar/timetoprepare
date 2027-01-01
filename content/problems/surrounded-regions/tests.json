@@ -1,0 +1,22 @@
+{
+  "function": "solve",
+  "mode": "in-place",
+  "params": ["board"],
+  "types": ["vector<vector<char>>"],
+  "returns": "void",
+  "examples": 2,
+  "starter": {"js": "function solve(board) {\n  \n}", "py": "class Solution:\n    def solve(self, board: List[List[str]]) -> None:\n        pass", "cpp": "class Solution {\npublic:\n    void solve(vector<vector<char>>& board) {\n        \n    }\n};"},
+  "large": {"size": 250, "pythonSize": 90, "shownSize": 62500, "shownPythonSize": 8100, "input": "[array(n,i=>array(n,j=>i&&j&&i<n-1&&j<n-1?\"O\":\"X\"))]"},
+  "tests": [
+    [[[["X", "X", "X", "X"], ["X", "O", "O", "X"], ["X", "X", "O", "X"], ["X", "O", "X", "X"]]], [["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "O", "X", "X"]]],
+    [[[["X"]]], [["X"]]],
+    [[[["O"]]], [["O"]]],
+    [[[["O", "O", "O"], ["O", "O", "O"], ["O", "O", "O"]]], [["O", "O", "O"], ["O", "O", "O"], ["O", "O", "O"]]],
+    [[[["X", "O", "X"], ["O", "X", "O"], ["X", "O", "X"]]], [["X", "O", "X"], ["O", "X", "O"], ["X", "O", "X"]]],
+    [[[["X", "X", "X"], ["X", "O", "X"], ["X", "X", "X"]]], [["X", "X", "X"], ["X", "X", "X"], ["X", "X", "X"]]],
+    [[[["O", "O", "X", "O", "O", "O"], ["O", "X", "O", "O", "X", "O"], ["X", "O", "O", "O", "X", "X"], ["X", "O", "X", "O", "X", "O"]]], [["O", "O", "X", "O", "O", "O"], ["O", "X", "O", "O", "X", "O"], ["X", "O", "O", "O", "X", "X"], ["X", "O", "X", "O", "X", "O"]]],
+    [[[["O", "O", "X", "O", "X", "O"], ["O", "O", "O", "O", "X", "O"], ["O", "X", "X", "X", "X", "X"], ["X", "X", "O", "X", "O", "X"]]], [["O", "O", "X", "O", "X", "O"], ["O", "O", "O", "O", "X", "O"], ["O", "X", "X", "X", "X", "X"], ["X", "X", "O", "X", "O", "X"]]],
+    [[[["O", "O", "O", "O", "O", "X"], ["O", "X", "O", "O", "O", "O"], ["O", "O", "X", "O", "O", "O"], ["X", "O", "X", "O", "X", "O"]]], [["O", "O", "O", "O", "O", "X"], ["O", "X", "O", "O", "O", "O"], ["O", "O", "X", "O", "O", "O"], ["X", "O", "X", "O", "X", "O"]]],
+    [[[["O", "O", "O", "X", "O", "O"], ["X", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "X", "X"], ["X", "O", "O", "O", "O", "X"], ["O", "X", "O", "X", "X", "O"]]], [["O", "O", "O", "X", "O", "O"], ["X", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "X", "X"], ["X", "O", "O", "O", "O", "X"], ["O", "X", "O", "X", "X", "O"]]]
+  ]
+}

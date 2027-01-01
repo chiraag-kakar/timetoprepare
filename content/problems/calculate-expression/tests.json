@@ -1,0 +1,15 @@
+{
+  "function": "calculate",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "function calculate(s) {\n  \n}", "py": "class Solution:\n    def calculate(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int calculate(string s) {\n        \n    }\n};"},
+  "large": {"size": 10000, "pythonSize": 3200, "input": "[array(n,i=>(i%9+1)+\" * (2 + \"+i%7+\")\").join(\" - \")]"},
+  "tests": [
+    [["1 + 2 * 3"], 7],
+    [["-(2 + 3) * 4 / 3"], -6],
+    [["(1 + (4 + 5 * 2) - 3) * (6 / -4) - -7"], -5],
+    [["100 / 10 / 3 - 2 * -3 * (2 - 5)"], -15]
+  ]
+}

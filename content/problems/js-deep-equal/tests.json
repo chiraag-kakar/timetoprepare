@@ -1,0 +1,20 @@
+{
+  "function": "deepEqual",
+  "params": ["a", "b"],
+  "examples": 2,
+  "starter": {"js": "function deepEqual(a, b) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst q=deepEqual;return [q({a:1,b:[2,3]},{b:[2,3],a:1}),q({a:1},{a:1,b:undefined}),q([1],{0:1}),q(NaN,NaN),q({a:undefined},{b:1}),q(null,{}),q([1,2],[2,1]),q(new Date(5),new Date(5)),q(new Date(5),new Date(6)),q({x:{y:{z:1}}},{x:{y:{z:2}}}),q(1,'1')];"},
+  "tests": [
+    [[], true],
+    [[], false],
+    [[], false],
+    [[], true],
+    [[], false],
+    [[], false],
+    [[], false],
+    [[], true],
+    [[], false],
+    [[], false],
+    [[], false]
+  ]
+}

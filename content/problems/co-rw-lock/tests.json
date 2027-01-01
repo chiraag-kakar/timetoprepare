@@ -1,0 +1,11 @@
+{
+  "function": "ReadWriteLock",
+  "examples": 2,
+  "starter": {"js": "class ReadWriteLock {\n  constructor() {\n    \n  }\n\n  read() {\n    \n  }\n\n  write() {\n    \n  }\n\n  doneReading() {\n    \n  }\n\n  doneWriting() {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const l=new ReadWriteLock();let r=0,w=0,mostR=0,bad=0;const R=(n,t,ms)=>at(t,async()=>{await l.read();r++;mostR=Math.max(mostR,r);if(w)bad++;say(n);await wait(ms);r--;l.doneReading()}),W=(n,t,ms)=>at(t,async()=>{await l.write();w++;if(r||w>1)bad++;say(n);await wait(ms);w--;l.doneWriting()});R('r1',0,30);R('r2',5,30);W('w1',10,20);R('r3',15,10);R('r4',16,10);W('w2',17,5);return run(1000).then(()=>[log,mostR,bad]);"},
+  "tests": [
+    [[], [[0, "r1"], [5, "r2"], [35, "w1"], [55, "r3"], [55, "r4"], [65, "w2"]]],
+    [[], 2],
+    [[], 0]
+  ]
+}

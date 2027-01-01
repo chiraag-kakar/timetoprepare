@@ -1,0 +1,5 @@
+{
+  "tables": ["departments", "employees"],
+  "description": "departments(id, name)\nemployees(id, name, salary, department_id, manager_id)",
+  "note": "`manager_id` points to another row of `employees`. The boss of everybody has no manager."
+}

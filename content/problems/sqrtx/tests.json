@@ -1,0 +1,21 @@
+{
+  "function": "mySqrt",
+  "params": ["x"],
+  "types": ["int"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function mySqrt(x) {\n  \n}", "py": "class Solution:\n    def mySqrt(self, x: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int mySqrt(int x) {\n        \n    }\n};"},
+  "large": {"size": 46340, "pythonSize": 46340, "input": "[n*n-1]"},
+  "tests": [
+    [[4], 2],
+    [[8], 2],
+    [[0], 0],
+    [[1], 1],
+    [[2147483647], 46340],
+    [[2147395600], 46340],
+    [[636343332], 25225],
+    [[1553226921], 39411],
+    [[323483687], 17985],
+    [[970879260], 31158]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "function": "firstMissingPositive",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 5,
+  "starter": {"js": "function firstMissingPositive(nums) {\n  \n}", "py": "class Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int firstMissingPositive(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 388256, "pythonSize": 71457, "input": "[mixed(array(n,i=>i+1))]"},
+  "tests": [
+    [[[1, 2, 0]], 3],
+    [[[3, 4, -1, 1]], 2],
+    [[[7, 8, 9, 11, 12]], 1],
+    [[[1, 1]], 2],
+    [[[2, 1]], 3],
+    [[[-2]], 1],
+    [[[0, -2]], 1],
+    [[[3, -1, 1, -2]], 2],
+    [[[1, -3, 4, 5, -3, 3]], 2],
+    [[[3, 8, 4, -2, 8, 7, 4, -1]], 1],
+    [[[0, -2, 1, 0, 7, -3, -2, 2, 11, 8, 11]], 3],
+    [[[13, 0, 14, 37, 32, 40, 24, 40, 30, 13, 15, 38, 10, 2, 29, -3, 7, 13, 12, 9, 7, 17, 9, 21, 18, 35, 12, 21, 37, 39, 31, 27, 27, 30, -3, -2, 24, 11, 33, 16]], 1]
+  ]
+}

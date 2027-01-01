@@ -1,0 +1,22 @@
+{
+  "function": "maxPathSum",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction maxPathSum(root) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    int maxPathSum(TreeNode* root) {\n        \n    }\n};"},
+  "large": {"size": 18, "pythonSize": 9600, "shownSize": 265145, "input": "[((d,k)=>[1,...array(d,i=>[1+i%9,null]).flat(),...array(2**k-2,i=>1+i%9)])(3000,n)]", "pythonInput": "[array(n,()=>random(200)-100)]"},
+  "tests": [
+    [[[1, 2, 3]], 6],
+    [[[-10, 9, 20, null, null, 15, 7]], 42],
+    [[[-3]], -3],
+    [[[2, -1]], 2],
+    [[[1]], 1],
+    [[[0, null, -7]], 0],
+    [[[7, 4, null, 9, -4]], 20],
+    [[[4, 5, -1, -7, null, 5, null, -2]], 13],
+    [[[4, -7, -7, -5, -8, null, -3, null, -7, null, 8]], 8],
+    [[[-1, -4, -4, 5, 5, null, -9, -7, 8, -5, null, 4, -2]], 14],
+    [[[-3, -2, -2, 9, 9, 6, null, -8, null, -6, 1, -2, null, -7, -6, -2, 9, 1, 7, null, null, -2, 5, -6, null, null, -8, null, 1, null, null, 2, -9, 7, null, null, -3, null, 9, null, null, 7, 4, 0, null, 3, null, null, null, 0, 3, null, null, 5, -2, 1, null, -1, null, null, null, null, null, null, null, 6, null, 4, null, null, 8, null, null, null, null, -2]], 41]
+  ]
+}

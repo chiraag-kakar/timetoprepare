@@ -1,0 +1,21 @@
+{
+  "function": "largestRectangleArea",
+  "params": ["heights"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function largestRectangleArea(heights) {\n  \n}", "py": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        \n    }\n};"},
+  "large": {"size": 88893, "pythonSize": 27845, "input": "[array(n,()=>5)]", "randomInput": "[array(n,()=>random(1000))]"},
+  "tests": [
+    [[[2, 1, 5, 6, 2, 3]], 10],
+    [[[2, 4]], 4],
+    [[[2, 2, 2]], 6],
+    [[[12]], 12],
+    [[[10, 6]], 12],
+    [[[10, 5, 0, 3]], 10],
+    [[[9, 6, 6, 6, 10, 10]], 36],
+    [[[3, 0, 4, 0, 4, 11, 6, 3]], 12],
+    [[[3, 5, 3, 5, 12, 6, 10, 4, 4, 7, 3]], 33],
+    [[[9, 12, 2, 7, 12, 4, 12, 2, 4, 4, 1, 5, 0, 7, 3, 2, 5, 10, 9, 9, 7, 3, 9, 0, 12, 3, 11, 5, 0, 12, 12, 7, 2, 6, 2, 4, 10, 0, 12, 1]], 28]
+  ]
+}

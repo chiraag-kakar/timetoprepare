@@ -1,0 +1,21 @@
+{
+  "function": "canPartition",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function canPartition(nums) {\n  \n}", "py": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool canPartition(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 28, "pythonSize": 28, "input": "[array(n,()=>4).concat(2)]", "randomInput": "(a=>[a.reduce((x,y)=>x+y)%2?[...a,1]:a])(array(60,()=>1+random(50)))"},
+  "tests": [
+    [[[1, 5, 11, 5]], true],
+    [[[1, 2, 3, 5]], false],
+    [[[2, 2]], true],
+    [[[3]], false],
+    [[[2, 6]], false],
+    [[[8, 6, 9, 7]], true],
+    [[[3, 3, 3, 5, 7, 1]], true],
+    [[[10, 8, 2, 2, 2, 7, 3, 4]], true],
+    [[[12, 2, 4, 4, 1, 6, 2, 11, 2, 7, 9]], true],
+    [[[6, 2, 12, 12, 1, 9, 3, 9, 9, 2, 8, 10, 12, 8]], false]
+  ]
+}

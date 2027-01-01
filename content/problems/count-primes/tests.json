@@ -1,0 +1,22 @@
+{
+  "function": "countPrimes",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "int",
+  "examples": 4,
+  "starter": {"js": "function countPrimes(n) {\n  \n}", "py": "class Solution:\n    def countPrimes(self, n: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int countPrimes(int n) {\n        \n    }\n};"},
+  "large": {"size": 276000, "pythonSize": 63570, "input": "[n]"},
+  "tests": [
+    [[10], 4],
+    [[0], 0],
+    [[2], 0],
+    [[100], 25],
+    [[22], 8],
+    [[59], 16],
+    [[230], 50],
+    [[341], 68],
+    [[68], 19],
+    [[136], 32],
+    [[455], 87]
+  ]
+}

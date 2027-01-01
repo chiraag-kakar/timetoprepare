@@ -1,0 +1,14 @@
+{
+  "function": "deepClone",
+  "params": ["value"],
+  "examples": 2,
+  "starter": {"js": "function deepClone(value) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst a={n:1,l:[1,{x:2}],u:undefined,z:null};const b=deepClone(a);b.l[1].x=9;b.l.push(3);const c={name:'loop'};c.me=c;const d=deepClone(c);const e=deepClone({d:new Date(5),m:new Map([['k',{v:1}]]),s:new Set([1,2])});const sh={v:1},f=deepClone({p:sh,q:sh});return [[a.l.length,a.l[1].x,b.l.length,'u' in b,b.z],[d!==c,d.me===d,d.name],[e.d instanceof Date&&e.d.getTime(),e.m instanceof Map&&e.m.get('k').v,e.s instanceof Set&&e.s.size],[f.p===f.q,f.p!==sh],deepClone(7)];"},
+  "tests": [
+    [[], [2, 2, 3, true, null]],
+    [[], [true, true, "loop"]],
+    [[], [5, 1, 2]],
+    [[], [true, true]],
+    [[], 7]
+  ]
+}

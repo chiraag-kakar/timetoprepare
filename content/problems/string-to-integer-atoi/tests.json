@@ -1,0 +1,24 @@
+{
+  "function": "myAtoi",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "int",
+  "examples": 6,
+  "starter": {"js": "function myAtoi(s) {\n  \n}", "py": "class Solution:\n    def myAtoi(self, s: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int myAtoi(string s) {\n        \n    }\n};"},
+  "large": {"size": 200000, "pythonSize": 8000, "input": "[\"   -\"+\"0\".repeat(n)+\"42 apples\"]"},
+  "tests": [
+    [["42"], 42],
+    [["   -042"], -42],
+    [["1337c0d3"], 1337],
+    [["words 9"], 0],
+    [["-91283472332"], -2147483648],
+    [["+-12"], 0],
+    [["+0 5"], 0],
+    [[" 465453747345 5"], 2147483647],
+    [["  +246815 5"], 246815],
+    [["-6755766852x"], -2147483648],
+    [["3x"], 3],
+    [[" 77263350540"], 2147483647],
+    [["  -36200 5"], -36200]
+  ]
+}

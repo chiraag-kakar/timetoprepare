@@ -1,0 +1,18 @@
+{
+  "function": "climbStairs",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function climbStairs(n) {\n  \n}", "py": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int climbStairs(int n) {\n        \n    }\n};"},
+  "large": {"size": 43, "pythonSize": 43, "input": "[n]"},
+  "tests": [
+    [[2], 2],
+    [[3], 3],
+    [[10], 89],
+    [[29], 832040],
+    [[12], 233],
+    [[1], 1],
+    [[25], 121393]
+  ]
+}

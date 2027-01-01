@@ -1,0 +1,14 @@
+{
+  "function": "buildOrder",
+  "params": ["needs"],
+  "types": ["vector<vector<string>>"],
+  "returns": "vector<string>",
+  "examples": 3,
+  "starter": {"js": "function buildOrder(needs) {\n  \n}", "py": "class Solution:\n    def buildOrder(self, needs: List[List[str]]) -> List[str]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<string> buildOrder(vector<vector<string>>& needs) {\n        \n    }\n};"},
+  "large": {"size": 3000, "pythonSize": 3000, "input": "[array(n,i=>i?[\"t\"+(n-i),\"t\"+(n-i-1)]:[\"t\"+n,\"t\"+(n-1)]).slice(0,n-1)]"},
+  "tests": [
+    [[[["app", "lib", "log"], ["lib", "log"]]], ["log", "lib", "app"]],
+    [[[["a", "b"], ["b", "c"], ["c", "a"]]], []],
+    [[[["web", "auth", "ui"], ["auth", "db", "crypto"], ["ui", "icons"], ["db"], ["worker", "db", "queue"], ["admin", "web", "worker"]]], ["crypto", "db", "auth", "icons", "queue", "ui", "web", "worker", "admin"]]
+  ]
+}

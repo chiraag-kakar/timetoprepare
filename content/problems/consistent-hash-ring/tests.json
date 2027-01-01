@@ -1,0 +1,12 @@
+{
+  "function": "ConsistentHashRing",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class ConsistentHashRing {\n  constructor(replicas) {\n    \n  }\n\n  get(key) {\n    \n  }\n\n  add(node) {\n    \n  }\n\n  remove(node) {\n    \n  }\n}", "py": "class ConsistentHashRing:\n    def __init__(self, replicas: int):\n        pass\n\n    def get(self, key: str) -> str:\n        pass\n\n    def add(self, node: str) -> None:\n        pass\n\n    def remove(self, node: str) -> None:\n        pass", "cpp": "class ConsistentHashRing {\npublic:\n    ConsistentHashRing(int replicas) {\n        \n    }\n    string get(string key) {\n        \n    }\n    void add(string node) {\n        \n    }\n    void remove(string node) {\n        \n    }\n};"},
+  "large": {"size": 20000, "pythonSize": 800, "input": "calls(\"ConsistentHashRing\",[20],array(40,i=>[\"add\",[\"node\"+i]]),array(n,i=>[\"get\",[\"user:\"+i]]))"},
+  "tests": [
+    [[["ConsistentHashRing", "get", "add", "get", "add", "get", "get", "remove", "get"], [[2], ["k"], ["a"], ["k"], ["b"], ["k"], ["user:1"], ["a"], ["k"]]], [null, "", null, "a", null, "a", "a", null, "b"]],
+    [[["ConsistentHashRing", "add", "add", "add", "get", "get", "get", "get", "get", "get"], [[3], ["alpha"], ["beta"], ["gamma"], ["1"], ["2"], ["order-77"], ["cart"], ["zz"], ["photo.png"]]], [null, null, null, null, "alpha", "alpha", "alpha", "beta", "alpha", "alpha"]],
+    [[["ConsistentHashRing", "add", "add", "add", "get", "get", "get", "get", "remove", "get", "get", "get", "get", "add", "get", "get", "get", "get"], [[4], ["n1"], ["n2"], ["n3"], ["apple"], ["banana"], ["cherry"], ["date"], ["n2"], ["apple"], ["banana"], ["cherry"], ["date"], ["n2"], ["apple"], ["banana"], ["cherry"], ["date"]]], [null, null, null, null, "n1", "n1", "n1", "n1", null, "n1", "n1", "n1", "n1", null, "n1", "n1", "n1", "n1"]]
+  ]
+}

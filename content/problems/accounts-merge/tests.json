@@ -1,0 +1,14 @@
+{
+  "function": "accountsMerge",
+  "mode": "any-order",
+  "params": ["accounts"],
+  "types": ["vector<vector<string>>"],
+  "returns": "vector<vector<string>>",
+  "examples": 2,
+  "starter": {"js": "function accountsMerge(accounts) {\n  \n}", "py": "class Solution:\n    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<string>> accountsMerge(vector<vector<string>>& accounts) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 2400, "input": "[array(n,i=>[\"J\",\"e\"+i])]", "randomInput": "[array(n,()=>[\"J\",...new Set([\"e\"+random(2*n),\"e\"+random(2*n)])])]"},
+  "tests": [
+    [[[["John", "a@m", "b@m"], ["John", "c@m"], ["John", "a@m", "d@m"], ["Mary", "e@m"]]], [["John", "a@m", "b@m", "d@m"], ["John", "c@m"], ["Mary", "e@m"]]],
+    [[[["A", "1", "2"], ["A", "3", "4"], ["A", "2", "3"]]], [["A", "1", "2", "3", "4"]]]
+  ]
+}

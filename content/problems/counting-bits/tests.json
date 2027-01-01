@@ -1,0 +1,18 @@
+{
+  "function": "countBits",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "vector<int>",
+  "examples": 3,
+  "starter": {"js": "function countBits(n) {\n  \n}", "py": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> countBits(int n) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 24906, "input": "[n]"},
+  "tests": [
+    [[5], [0, 1, 1, 2, 1, 2]],
+    [[2], [0, 1, 1]],
+    [[0], [0]],
+    [[8], [0, 1, 1, 2, 1, 2, 2, 3, 1]],
+    [[15], [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4]],
+    [[30], [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4]],
+    [[35], [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 1, 2, 2, 3]]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "function": "solveNQueens",
+  "mode": "any-order",
+  "params": ["n"],
+  "types": ["int"],
+  "returns": "vector<vector<string>>",
+  "examples": 2,
+  "starter": {"js": "function solveNQueens(n) {\n  \n}", "py": "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<vector<string>> solveNQueens(int n) {\n        \n    }\n};"},
+  "large": {"size": 9, "pythonSize": 9, "input": "[n]"},
+  "tests": [
+    [[4], [[".Q..", "...Q", "Q...", "..Q."], ["..Q.", "Q...", "...Q", ".Q.."]]],
+    [[1], [["Q"]]],
+    [[5], [["Q....", "..Q..", "....Q", ".Q...", "...Q."], ["Q....", "...Q.", ".Q...", "....Q", "..Q.."], [".Q...", "...Q.", "Q....", "..Q..", "....Q"], [".Q...", "....Q", "..Q..", "Q....", "...Q."], ["..Q..", "Q....", "...Q.", ".Q...", "....Q"], ["..Q..", "....Q", ".Q...", "...Q.", "Q...."], ["...Q.", "Q....", "..Q..", "....Q", ".Q..."], ["...Q.", ".Q...", "....Q", "..Q..", "Q...."], ["....Q", ".Q...", "...Q.", "Q....", "..Q.."], ["....Q", "..Q..", "Q....", "...Q.", ".Q..."]]],
+    [[3], []]
+  ]
+}

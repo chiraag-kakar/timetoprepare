@@ -1,0 +1,11 @@
+{
+  "function": "MyCircularQueue",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class MyCircularQueue {\n  constructor(k) {\n    \n  }\n\n  enQueue(value) {\n    \n  }\n\n  Rear() {\n    \n  }\n\n  isFull() {\n    \n  }\n\n  deQueue() {\n    \n  }\n\n  Front() {\n    \n  }\n\n  isEmpty() {\n    \n  }\n}", "py": "class MyCircularQueue:\n    def __init__(self, k: int):\n        pass\n\n    def enQueue(self, value: int) -> bool:\n        pass\n\n    def Rear(self) -> int:\n        pass\n\n    def isFull(self) -> bool:\n        pass\n\n    def deQueue(self) -> bool:\n        pass\n\n    def Front(self) -> int:\n        pass\n\n    def isEmpty(self) -> bool:\n        pass", "cpp": "class MyCircularQueue {\npublic:\n    MyCircularQueue(int k) {\n        \n    }\n    bool enQueue(int value) {\n        \n    }\n    int Rear() {\n        \n    }\n    bool isFull() {\n        \n    }\n    bool deQueue() {\n        \n    }\n    int Front() {\n        \n    }\n    bool isEmpty() {\n        \n    }\n};"},
+  "large": {"size": 92142, "pythonSize": 3685, "input": "calls(\"MyCircularQueue\",[n],array(n,i=>[\"enQueue\",[i]]),array(n,()=>[\"deQueue\",[]]))", "randomInput": "calls(\"MyCircularQueue\",[7],array(n>>2,i=>[[\"enQueue\",[i]],[\"enQueue\",[i+1]],[\"deQueue\",[]],[\"Front\",[]],[\"Rear\",[]],[\"isFull\",[]]]).flat())"},
+  "tests": [
+    [[["MyCircularQueue", "enQueue", "enQueue", "enQueue", "enQueue", "Rear", "isFull", "deQueue", "enQueue", "Rear", "Front", "isEmpty"], [[3], [1], [2], [3], [4], [], [], [], [4], [], [], []]], [null, true, true, true, false, 3, true, true, true, 4, 2, false]],
+    [[["MyCircularQueue", "Front", "deQueue", "isEmpty"], [[1], [], [], []]], [null, -1, false, true]]
+  ]
+}

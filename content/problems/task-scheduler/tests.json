@@ -1,0 +1,21 @@
+{
+  "function": "leastInterval",
+  "params": ["tasks", "n"],
+  "types": ["vector<char>", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function leastInterval(tasks, n) {\n  \n}", "py": "class Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int leastInterval(vector<char>& tasks, int n) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 50000, "input": "[array(n,()=>\"A\"),3000]", "pythonInput": "[array(n,()=>\"A\"),100]", "randomInput": "[array(n,()=>String.fromCharCode(65+random(1+random(9)))),7]"},
+  "tests": [
+    [[["A", "A", "A", "B", "B", "B"], 2], 8],
+    [[["A", "C", "A", "B", "D", "B"], 1], 6],
+    [[["A", "A", "A", "B", "B", "B"], 3], 10],
+    [[["D"], 4], 1],
+    [[["C", "A"], 2], 2],
+    [[["B", "C", "B", "A"], 2], 4],
+    [[["A", "D", "C", "B", "C", "A"], 0], 6],
+    [[["B", "A", "B", "D", "C", "A", "C", "D"], 1], 8],
+    [[["B", "A", "C", "C", "B", "C", "D", "B", "B", "B", "B"], 0], 11],
+    [[["A", "A", "A", "D", "B", "B", "A", "B", "B", "C", "A", "D", "D", "A", "C", "A", "A", "B", "B", "B", "A", "B", "A", "C", "A", "A", "B", "B", "C", "C", "A", "D", "B", "A", "C", "D", "D", "A", "A", "B"], 1], 40]
+  ]
+}

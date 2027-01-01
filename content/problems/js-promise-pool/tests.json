@@ -1,0 +1,13 @@
+{
+  "function": "promisePool",
+  "params": ["tasks", "limit"],
+  "examples": 2,
+  "starter": {"js": "async function promisePool(tasks, limit) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst go=(T,l)=>{let on=0,most=0;const o=[];return promisePool(T.map(([ms,v])=>async()=>{on++;most=Math.max(most,on);await wait(ms);on--;return v}),l).then(v=>{o.push(now,most,v);return o})};const R=[];const see=(i,p)=>p.then(v=>R[i]=v,e=>R[i]=['error',String(e)]);see(0,go([[100,'a'],[300,'b'],[100,'c'],[100,'d']],2));see(1,go([],3));see(2,go([[50,1],[50,2]],9));see(3,promisePool([()=>wait(10,'bad',1),()=>wait(99,1)],1));return run(5000).then(()=>R);"},
+  "tests": [
+    [[], [300, 2, ["a", "b", "c", "d"]]],
+    [[], [0, 0, []]],
+    [[], [50, 2, [1, 2]]],
+    [[], ["error", "bad"]]
+  ]
+}

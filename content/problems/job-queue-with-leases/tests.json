@@ -1,0 +1,12 @@
+{
+  "function": "JobQueue",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class JobQueue {\n  constructor(timeout) {\n    \n  }\n\n  push(id, priority, readyAt) {\n    \n  }\n\n  pop(now) {\n    \n  }\n\n  done(id, now) {\n    \n  }\n}", "py": "class JobQueue:\n    def __init__(self, timeout: int):\n        pass\n\n    def push(self, id: int, priority: int, readyAt: int) -> None:\n        pass\n\n    def pop(self, now: int) -> int:\n        pass\n\n    def done(self, id: int, now: int) -> bool:\n        pass", "cpp": "class JobQueue {\npublic:\n    JobQueue(int timeout) {\n        \n    }\n    void push(int id, int priority, int readyAt) {\n        \n    }\n    int pop(int now) {\n        \n    }\n    bool done(int id, int now) {\n        \n    }\n};"},
+  "large": {"size": 20000, "pythonSize": 800, "input": "calls(\"JobQueue\",[n],array(n,i=>[\"push\",[i,random(1000),random(n)]]),array(n,i=>[\"pop\",[n+i]]))"},
+  "tests": [
+    [[["JobQueue", "push", "push", "pop", "done", "pop", "pop"], [[10], [1, 1, 0], [2, 5, 0], [0], [2, 3], [4], [5]]], [null, null, null, 2, true, 1, -1]],
+    [[["JobQueue", "push", "pop", "pop", "pop", "done", "done"], [[10], [7, 1, 0], [0], [9], [10], [7, 20], [7, 21]]], [null, null, 7, -1, 7, false, false]],
+    [[["JobQueue", "push", "push", "push", "pop", "pop", "pop", "done", "pop", "pop", "done", "pop", "done", "pop"], [[5], [1, 1, 0], [2, 9, 4], [3, 1, 0], [0], [1], [2], [1, 3], [4], [6], [3, 6], [9], [2, 10], [30]]], [null, null, null, null, 1, 3, -1, true, 2, 3, true, 2, true, -1]]
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "mockInterviews": [
+    {
+      "id": "coding-mid",
+      "title": "Coding interview, mid level",
+      "level": "Mid",
+      "summary": "Two problems in 45 minutes, with questions in between.",
+      "minutes": 45
+    },
+    {
+      "id": "coding-senior",
+      "title": "Coding interview, senior",
+      "level": "Senior",
+      "summary": "One problem that grows three times. Design counts as much as the code.",
+      "minutes": 60
+    },
+    {
+      "id": "design-senior",
+      "title": "System design, senior",
+      "level": "Senior",
+      "summary": "A notification service, in 45 minutes.",
+      "minutes": 45
+    },
+    {
+      "id": "design-staff",
+      "title": "System design, staff",
+      "level": "Staff",
+      "summary": "An existing system must change while it runs. There is no perfect answer.",
+      "minutes": 60
+    },
+    {
+      "id": "ai",
+      "title": "AI engineer",
+      "level": "Mid to senior",
+      "summary": "A question-and-answer system over company documents, and how you know that it is good.",
+      "minutes": 45
+    },
+    {
+      "id": "behavioural",
+      "title": "Behavioural interview, senior",
+      "level": "Senior",
+      "summary": "Five stories in 45 minutes. This round decides more offers than people think.",
+      "minutes": 45
+    }
+  ],
+  "drills": [
+    {"id": "estimation", "title": "Estimation drills"},
+    {"id": "behavioural-questions", "title": "Behavioural questions"},
+    {"id": "api-design", "title": "API design drills"},
+    {"id": "schema-design", "title": "Schema design drills"}
+  ],
+  "sql": [
+    {
+      "id": "never-ordered",
+      "title": "Customers who never ordered",
+      "difficulty": "easy",
+      "group": "Joins and groups",
+      "dataset": "shop",
+      "task": "Find what is missing."
+    },
+    {
+      "id": "revenue-per-customer",
+      "title": "Revenue per customer",
+      "difficulty": "easy",
+      "group": "Joins and groups",
+      "dataset": "shop",
+      "task": "Join three tables and add up."
+    },
+    {
+      "id": "all-customers-order-count",
+      "title": "Number of orders, including zero",
+      "difficulty": "easy",
+      "group": "Joins and groups",
+      "dataset": "shop",
+      "task": "COUNT(*) counts the empty row, too."
+    },
+    {
+      "id": "big-categories",
+      "title": "Categories with a high average price",
+      "difficulty": "easy",
+      "group": "Joins and groups",
+      "dataset": "shop",
+      "task": "WHERE filters rows, HAVING filters groups."
+    },
+    {
+      "id": "earn-more-than-manager",
+      "title": "Who earns more than the manager?",
+      "difficulty": "easy",
+      "group": "Joins and groups",
+      "dataset": "staff",
+      "task": "Join a table with itself."
+    },
+    {
+      "id": "bought-both",
+      "title": "Customers who bought both products",
+      "difficulty": "medium",
+      "group": "Joins and groups",
+      "dataset": "shop",
+      "task": "“Both” is a question about a group."
+    },
+    {
+      "id": "empty-departments",
+      "title": "Departments with head count and pay",
+      "difficulty": "medium",
+      "group": "Joins and groups",
+      "dataset": "staff",
+      "task": "Every department, and NULL for no data."
+    },
+    {
+      "id": "second-highest-salary",
+      "title": "Second highest salary",
+      "difficulty": "easy",
+      "group": "Ranking and windows",
+      "dataset": "staff",
+      "task": "Distinct first, then the second."
+    },
+    {
+      "id": "top-two-per-department",
+      "title": "Top two salaries per department",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "staff",
+      "task": "DENSE_RANK keeps ties together."
+    },
+    {
+      "id": "latest-order",
+      "title": "Latest order of each customer",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "shop",
+      "task": "One row per group: number them."
+    },
+    {
+      "id": "running-balance",
+      "title": "Running balance",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "bank",
+      "task": "Add up from the first row to this one."
+    },
+    {
+      "id": "ever-overdrawn",
+      "title": "Accounts that were ever below zero",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "bank",
+      "task": "First the running sum, then the filter."
+    },
+    {
+      "id": "change-from-last-month",
+      "title": "Revenue change from month to month",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "shop",
+      "task": "LAG looks one row back.",
+      "ordered": true
+    },
+    {
+      "id": "share-of-total",
+      "title": "Share of the category",
+      "difficulty": "medium",
+      "group": "Ranking and windows",
+      "dataset": "shop",
+      "task": "A window without order is a total next to each row."
+    },
+    {
+      "id": "median-salary",
+      "title": "Median salary",
+      "difficulty": "hard",
+      "group": "Ranking and windows",
+      "dataset": "staff",
+      "task": "The middle one, or the average of the two in the middle."
+    },
+    {
+      "id": "active-three-days",
+      "title": "Three days in a row",
+      "difficulty": "hard",
+      "group": "Days, gaps and sequences",
+      "dataset": "visits",
+      "task": "Day minus row number stays the same in a row."
+    },
+    {
+      "id": "returned-next-day",
+      "title": "Who came back the next day?",
+      "difficulty": "medium",
+      "group": "Days, gaps and sequences",
+      "dataset": "visits",
+      "task": "Retention is a join with a date rule."
+    },
+    {
+      "id": "days-between-logins",
+      "title": "Longest break between logins",
+      "difficulty": "medium",
+      "group": "Days, gaps and sequences",
+      "dataset": "visits",
+      "task": "Look back one row, subtract."
+    },
+    {
+      "id": "fill-missing-days",
+      "title": "Fill the missing days",
+      "difficulty": "medium",
+      "group": "Days, gaps and sequences",
+      "dataset": "visits",
+      "task": "Make the calendar yourself.",
+      "ordered": true
+    },
+    {
+      "id": "new-users-per-month",
+      "title": "First login per month",
+      "difficulty": "medium",
+      "group": "Days, gaps and sequences",
+      "dataset": "visits",
+      "task": "The first time is a minimum."
+    },
+    {
+      "id": "reporting-chain",
+      "title": "Everybody below a manager",
+      "difficulty": "medium",
+      "group": "Trees, funnels and overlaps",
+      "dataset": "staff",
+      "task": "Recursion walks down the tree."
+    },
+    {
+      "id": "funnel",
+      "title": "A purchase funnel",
+      "difficulty": "hard",
+      "group": "Trees, funnels and overlaps",
+      "dataset": "flow",
+      "task": "Each step must come after the one before."
+    },
+    {
+      "id": "overlapping-meetings",
+      "title": "Meetings that overlap",
+      "difficulty": "medium",
+      "group": "Trees, funnels and overlaps",
+      "dataset": "flow",
+      "task": "Two ranges overlap if each begins before the other ends."
+    },
+    {
+      "id": "rooms-needed",
+      "title": "How many rooms are needed?",
+      "difficulty": "hard",
+      "group": "Trees, funnels and overlaps",
+      "dataset": "flow",
+      "task": "+1 at the start, -1 at the end."
+    },
+    {
+      "id": "often-together",
+      "title": "Products often bought together",
+      "difficulty": "medium",
+      "group": "Trees, funnels and overlaps",
+      "dataset": "shop",
+      "task": "Join the items of the same order."
+    }
+  ]
+}

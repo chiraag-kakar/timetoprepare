@@ -1,0 +1,21 @@
+{
+  "function": "minEatingSpeed",
+  "params": ["piles", "h"],
+  "types": ["vector<int>", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function minEatingSpeed(piles, h) {\n  \n}", "py": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int minEatingSpeed(vector<int>& piles, int h) {\n        \n    }\n};"},
+  "large": {"size": 60000, "pythonSize": 5856, "input": "[array(n,i=>1e9-i),n]", "randomInput": "[array(n,()=>1+random(1000000)),3*n]"},
+  "tests": [
+    [[[3, 6, 7, 11], 8], 4],
+    [[[30, 11, 23, 4, 20], 5], 30],
+    [[[30, 11, 23, 4, 20], 6], 23],
+    [[[3], 2], 2],
+    [[[12, 35], 2], 35],
+    [[[50, 41, 16, 35], 6], 35],
+    [[[16, 4, 11, 23, 23, 27], 6], 27],
+    [[[13, 41, 20, 9, 9, 44, 46, 32], 15], 20],
+    [[[16, 46, 16, 1, 33, 45, 29, 9, 60, 42, 23], 22], 20],
+    [[[20, 9, 57, 46, 10, 38, 37, 16, 22, 41, 53, 8, 36, 28, 49, 11, 44, 43, 10, 39, 30, 54, 50, 26, 54, 14, 8, 45, 19, 1, 24, 32, 14, 3, 4, 58, 18, 20, 13, 8], 59], 29]
+  ]
+}

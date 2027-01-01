@@ -1,0 +1,19 @@
+{
+  "function": "longestCommonPrefix",
+  "params": ["strs"],
+  "types": ["vector<string>"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function longestCommonPrefix(strs) {\n  \n}", "py": "class Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string longestCommonPrefix(vector<string>& strs) {\n        \n    }\n};"},
+  "large": {"size": 900, "pythonSize": 250, "input": "[array(n,i=>text(n,()=>\"a\"))]"},
+  "tests": [
+    [[["flower", "flow", "flight"]], "fl"],
+    [[["dog", "racecar", "car"]], ""],
+    [[["a"]], "a"],
+    [[["", "b"]], ""],
+    [[["ab", "abc", "abcd"]], "ab"],
+    [[["bbbb", "aabba", "bbba", "abb"]], ""],
+    [[["bbaaa", "b", "b", "bba"]], "b"],
+    [[["bbaa", "bb", "bbbbb", "ba"]], "b"]
+  ]
+}

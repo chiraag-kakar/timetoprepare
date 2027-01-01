@@ -1,0 +1,433 @@
+/* lists: a box to tick, a name, a sentence */
+.item {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  line-height: 1.45;
+  border-top: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+.item a {
+  flex: 1;
+  text-decoration: none;
+}
+.item a:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--half);
+}
+.item b {
+  font-weight: 600;
+}
+.item small {
+  display: block;
+  color: var(--mute);
+  font-size: 16px;
+}
+.item em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 3px;
+  text-align: right;
+  flex: none;
+}
+.mark-box {
+  flex: none;
+  margin: -8px 0 0 -10px;
+}
+.mark-box input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 10px;
+  border: 2px solid var(--half);
+  border-radius: 7px;
+  background: var(--bg);
+  display: block;
+  cursor: pointer;
+}
+.mark-box input:hover {
+  border-color: var(--clay);
+}
+.mark-box input:checked {
+  background: var(--btn)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.8 7.4-8.6' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--btn);
+}
+.mark-flag span {
+  display: block;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin-bottom: 3px;
+  color: #3f2208;
+  background: var(--hot);
+}
+.mark-flag .is-in-progress {
+  background: var(--half);
+  color: light-dark(#4a2015, #fff);
+}
+.module {
+  scroll-margin-top: calc(var(--top-height, 110px) + 14px);
+}
+.module-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding-bottom: 6px;
+}
+.module > p {
+  padding-bottom: 10px;
+}
+.module h3 {
+  font-size: 20px;
+}
+.track {
+  display: grid;
+  gap: 40px;
+}
+.track-title {
+  font-size: clamp(27px, 3.8vw, 36px);
+}
+section > .track-title + .module {
+  margin-top: 22px;
+}
+.module + .module {
+  margin-top: 36px;
+}
+#filter-results,
+.track {
+  display: grid;
+  gap: 44px;
+}
+#filter-results .module + .module,
+.track .module + .module {
+  margin-top: 0;
+}
+
+.count {
+  font-size: 15px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.progress-bar {
+  display: block;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress-bar u {
+  display: block;
+  height: 100%;
+  background: var(--clay);
+  border-radius: 9px;
+}
+/* reading */
+.story {
+  display: grid;
+  gap: 44px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.prose {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  font-size: 18px;
+  line-height: 1.65;
+  scroll-margin-top: calc(var(--top-height, 110px) + 14px);
+}
+.prose p,
+.prose li {
+  max-width: 68ch;
+}
+.prose h2 {
+  font-size: 27px;
+  padding-top: 18px;
+  scroll-margin-top: calc(var(--top-height, 110px) + 10px);
+}
+section.prose > h2:first-child,
+.prose > h2:first-child {
+  padding-top: 0;
+}
+.prose h3 {
+  font-size: 20px;
+  padding-top: 10px;
+}
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 26px;
+  display: grid;
+  gap: 9px;
+}
+.prose li::marker {
+  color: var(--clay);
+  font-weight: 600;
+}
+.prose li > ul {
+  padding-top: 8px;
+}
+.prose b,
+p b {
+  font-weight: 600;
+}
+.prose i {
+  font-style: italic;
+}
+.examples {
+  display: grid;
+  gap: 10px;
+}
+.examples h3 {
+  padding: 0;
+}
+.examples * + h3 {
+  padding-top: 12px;
+}
+.examples i,
+#test-results pre i {
+  color: var(--mute);
+  font-style: normal;
+}
+.examples pre,
+#test-results pre,
+.is-wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cost {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--clay);
+}
+.code-block {
+  background: var(--soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.code-block pre {
+  padding-top: 4px;
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 20px 0;
+}
+.code-head .link-button {
+  font-size: 15px;
+}
+.callout {
+  border-radius: 16px;
+  background: var(--soft);
+  padding: 20px 22px;
+  max-width: none;
+}
+.prose.callout h2 {
+  font-size: 20px;
+}
+.mark-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: grid;
+  gap: 10px;
+}
+.mark-panel input[type='date'] {
+  border: 0;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  color-scheme: inherit;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.choices button {
+  border: 0;
+  background: var(--soft);
+  border-radius: 99px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+.choices button:hover {
+  background: var(--line);
+}
+.choices [aria-pressed='true'],
+.choices [aria-pressed='true']:hover {
+  background: var(--btn);
+  color: #fff;
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.neighbours a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 0;
+  line-height: 1.4;
+}
+.neighbours a:last-child {
+  text-align: right;
+}
+.neighbours a:hover {
+  color: var(--clay);
+}
+.neighbours small {
+  display: block;
+  font-weight: 400;
+  color: var(--mute);
+  font-size: 15px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: none;
+}
+.tags span {
+  background: var(--soft);
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.tags .difficulty-easy,
+.tags .level-mid,
+.tags .difficulty-medium,
+.tags .level-senior,
+.tags .difficulty-hard,
+.tags .level-architect {
+  font-weight: 600;
+}
+.tags .difficulty-easy,
+.tags .level-mid {
+  background: var(--half);
+  color: light-dark(#4a2015, #fff);
+}
+.tags .difficulty-medium,
+.tags .level-senior {
+  background: var(--hot);
+  color: #3f2208;
+}
+.tags .difficulty-hard,
+.tags .level-architect {
+  background: var(--btn);
+  color: #fff;
+}
+.editor {
+  gap: 12px;
+  scroll-margin-top: calc(var(--top-height, 110px) + 14px);
+}
+textarea {
+  width: 100%;
+  font: 15px/1.6 var(--mono);
+  background: var(--soft);
+  border: 0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  resize: none;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+@media (pointer: coarse) {
+  textarea {
+    font-size: 16px;
+  }
+}
+.error-text {
+  color: var(--clay);
+}
+#test-results {
+  display: grid;
+  gap: 14px;
+}
+.verdict {
+  font-size: 22px;
+  font-weight: 600;
+}
+.verdict.is-good {
+  color: var(--clay);
+}
+.test-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.test-dots span {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 5px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.test-dots .is-passed {
+  background: var(--clay);
+  color: light-dark(#fff, #2a1610);
+}
+.test-dots .is-failed {
+  background: var(--hot);
+  color: #3f2208;
+}
+.diagram {
+  margin: 0;
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 16px;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  height: auto;
+  font: 600 12.5px var(--font);
+}
+.diagram svg rect {
+  fill: var(--bg);
+  stroke: light-dark(#d8ab97, #8a6758);
+  stroke-width: 1.2;
+}
+.diagram svg text {
+  text-anchor: middle;
+  fill: currentColor;
+}
+.diagram svg line {
+  stroke: light-dark(#d8ab97, #8a6758);
+  stroke-width: 1.5;
+}
+.diagram svg marker path {
+  fill: light-dark(#c98f77, #a07a6a);
+}
+.diagram svg .is-dashed {
+  stroke-dasharray: 4 4;
+}
+.diagram svg marker .triangle {
+  fill: var(--soft);
+  stroke: light-dark(#b07560, #c09a88);
+  stroke-width: 1.2;
+}
+.diagram figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 15px;
+  color: var(--mute);
+  padding-top: 8px;
+}

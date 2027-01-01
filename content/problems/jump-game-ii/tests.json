@@ -1,0 +1,20 @@
+{
+  "function": "jump",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function jump(nums) {\n  \n}", "py": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int jump(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 2500, "shownSize": 50000, "shownPythonSize": 10000, "input": "[array(n,i=>n-i)]"},
+  "tests": [
+    [[[2, 3, 1, 1, 4]], 2],
+    [[[2, 3, 0, 1, 4]], 2],
+    [[[0]], 0],
+    [[[1, 1, 1, 1]], 3],
+    [[[5, 9, 3, 2, 1, 0, 2, 3, 3, 1, 0, 0]], 3],
+    [[[4, 3, 2, 2, 2, 2, 1, 4, 1, 4, 4, 4]], 4],
+    [[[1, 3, 2, 4, 3, 3, 4, 3, 4, 3, 4]], 4],
+    [[[3, 3, 1, 1, 4, 1, 1, 1, 1, 1, 1]], 5],
+    [[[2, 4, 1, 1, 2, 1, 3, 1, 3, 4, 4]], 5]
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "function": "canJump",
+  "params": ["nums"],
+  "types": ["vector<int>"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "function canJump(nums) {\n  \n}", "py": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool canJump(vector<int>& nums) {\n        \n    }\n};"},
+  "large": {"size": 38, "pythonSize": 38, "input": "[array(n,i=>i<n-5?3:0)]", "randomInput": "[array(n,i=>i%4==3?0:3)]"},
+  "tests": [
+    [[[2, 3, 1, 1, 4]], true],
+    [[[3, 2, 1, 0, 4]], false],
+    [[[0]], true],
+    [[[2]], true],
+    [[[2, 0]], true],
+    [[[2, 0, 2, 2]], true],
+    [[[3, 0, 2, 2, 2, 2]], true],
+    [[[1, 1, 0, 0, 3, 2, 1, 0]], false],
+    [[[0, 2, 1, 3, 2, 2, 2, 0, 0, 2, 2]], false],
+    [[[0, 3, 2, 0, 2, 3, 0, 2, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 2, 0, 1, 0, 3, 3, 1, 1, 2, 2, 3, 2, 3, 1, 0, 0, 0, 1, 3, 2, 1]], false]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "function": "copyRandomList",
+  "params": ["head"],
+  "types": ["Node*"],
+  "returns": "Node*",
+  "examples": 2,
+  "starter": {"js": "// Node has: val, next, random\nfunction copyRandomList(head) {\n  \n}", "py": "# Node has: val, next, random\nclass Solution:\n    def copyRandomList(self, head: Optional[Node]) -> Optional[Node]:\n        pass", "cpp": "// Node has: val, next, random\nclass Solution {\npublic:\n    Node* copyRandomList(Node* head) {\n        \n    }\n};"},
+  "script": {"js": "const b = a => { const n = a.map(x => new Node(x[0])); n.forEach((x, i) => { x.next = n[i + 1] || null; x.random = a[i][1] === null ? null : n[a[i][1]] }); return n }; const n = b([[7, null], [13, 0], [11, 2]]); const c = $F(n[0]); const l = []; for (let x = c; x; x = x.next) l.push(x); return [l.some(x => n.includes(x)) || n[0].next !== n[1] ? 'shared' : l.map(x => [x.val, x.random ? l.indexOf(x.random) : null]), $F(null)];", "py": "a = [[7, None], [13, 0], [11, 2]]\nn = [Node(x[0]) for x in a]\nfor i, x in enumerate(n):\n    x.next = n[i + 1] if i + 1 < len(n) else None\n    x.random = None if a[i][1] is None else n[a[i][1]]\nc = $F(n[0]); l = []\nwhile c: l.append(c); c = c.next\nR += ['shared' if any(x in n for x in l) or n[0].next is not n[1] else [[x.val, l.index(x.random) if x.random else None] for x in l], $F(None)]", "cpp": "vector<Node*> n{new Node(7), new Node(13), new Node(11)}; n[0]->next = n[1]; n[1]->next = n[2]; n[1]->random = n[0]; n[2]->random = n[2];\nNode* c = Solution().copyRandomList(n[0]); vector<Node*> l; for (; c; c = c->next) l.push_back(c); string o = \"[\"; for (auto x : l) { if (o.size() > 1) o += \",\"; auto it = find(l.begin(), l.end(), x->random); o += \"[\" + D(x->val) + \",\" + (x->random ? D((int)(it - l.begin())) : \"null\") + \"]\"; } if (n[0]->next != n[1]) o = \"bad\"; R.push_back(o + \"]\"); R.push_back(Solution().copyRandomList(nullptr) ? \"1\" : \"null\");"},
+  "large": {"size": 300000, "pythonSize": 5000, "script": {"js": "const n=[];for(let i=0;i<N;i++)n.push(new Node(i));n.forEach((x,i)=>{x.next=n[i+1]||null;x.random=n[N-1-i]});let c=$F(n[0]),i=0;const l=[];for(let x=c;x;x=x.next)l.push(x);return [l.length===N&&l.every((x,i)=>x!==n[i]&&x.val===i&&x.random===l[N-1-i])]", "py": "n = [Node(i) for i in range(N)]\nfor i in range(N):\n    n[i].next = n[i + 1] if i + 1 < N else None\n    n[i].random = n[N - 1 - i]\nx = $F(n[0]); l = []\nwhile x: l.append(x); x = x.next\nR.append(len(l) == N and all(l[i].val == i and l[i] is not n[i] and l[i].random is l[N - 1 - i] for i in range(N)))"}, "expected": [true]},
+  "tests": [
+    [[], [[7, null], [13, 0], [11, 2]]],
+    [[], null]
+  ]
+}

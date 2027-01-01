@@ -1,0 +1,12 @@
+{
+  "function": "TtlCache",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class TtlCache {\n  constructor() {\n    \n  }\n\n  set(key, value, ttl, now) {\n    \n  }\n\n  get(key, now) {\n    \n  }\n\n  size(now) {\n    \n  }\n}", "py": "class TtlCache:\n    def __init__(self):\n        pass\n\n    def set(self, key: str, value: int, ttl: int, now: int) -> None:\n        pass\n\n    def get(self, key: str, now: int) -> int:\n        pass\n\n    def size(self, now: int) -> int:\n        pass", "cpp": "class TtlCache {\npublic:\n    TtlCache() {\n        \n    }\n    void set(string key, int value, int ttl, int now) {\n        \n    }\n    int get(string key, int now) {\n        \n    }\n    int size(int now) {\n        \n    }\n};"},
+  "large": {"size": 20000, "pythonSize": 2919, "input": "calls(\"TtlCache\",[],array(n,i=>[\"set\",[\"k\"+i,i,n+1+random(n),i]]),array(n,i=>[\"size\",[n+i]]))"},
+  "tests": [
+    [[["TtlCache", "set", "get", "get", "size"], [[], ["a", 1, 10, 0], ["a", 9], ["a", 10], [10]]], [null, null, 1, -1, 0]],
+    [[["TtlCache", "set", "set", "set", "size", "get", "size", "get"], [[], ["a", 1, 5, 0], ["b", 2, 20, 0], ["a", 7, 30, 3], [6], ["a", 6], [25], ["b", 25]]], [null, null, null, null, 2, 7, 1, -1]],
+    [[["TtlCache", "get", "set", "set", "set", "size", "size", "set", "get", "size", "get", "get", "size"], [[], ["x", 0], ["x", 1, 3, 0], ["y", 2, 4, 0], ["z", 3, 5, 0], [2], [3], ["x", 9, 10, 3], ["x", 5], [5], ["y", 5], ["x", 13], [13]]], [null, -1, null, null, null, 3, 2, null, 9, 1, -1, -1, 0]]
+  ]
+}

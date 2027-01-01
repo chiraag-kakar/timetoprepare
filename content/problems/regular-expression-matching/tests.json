@@ -1,0 +1,21 @@
+{
+  "function": "isMatch",
+  "params": ["s", "p"],
+  "types": ["string", "string"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "function isMatch(s, p) {\n  \n}", "py": "class Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool isMatch(string s, string p) {\n        \n    }\n};"},
+  "large": {"size": 17, "pythonSize": 17, "input": "[\"a\".repeat(n),\"a*\".repeat(n)+\"b\"]", "randomInput": "[\"aab\".repeat(6),\"a*b\".repeat(6)]"},
+  "tests": [
+    [["aa", "a"], false],
+    [["aa", "a*"], true],
+    [["ab", ".*"], true],
+    [["aab", "c*a*b"], true],
+    [["mississippi", "mis*is*p*."], false],
+    [["a", "ab*"], true],
+    [["aaa", "a*a"], true],
+    [["ab", ".*c"], false],
+    [["b", "a*"], false],
+    [["aaa", "ab*ac*a"], true]
+  ]
+}

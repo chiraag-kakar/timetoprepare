@@ -1,0 +1,21 @@
+{
+  "function": "buildTree",
+  "params": ["preorder", "inorder"],
+  "types": ["vector<int>", "vector<int>"],
+  "returns": "TreeNode*",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction buildTree(preorder, inorder) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 3331, "input": "(()=>{const p=[],f=(a,b)=>{if(a>b)return;const m=(a+b)>>1;p.push(m);f(a,m-1);f(m+1,b)};f(1,n);return [p,array(n,i=>i+1)]})()"},
+  "tests": [
+    [[[3, 9, 20, 15, 7], [9, 3, 15, 20, 7]], [3, 9, 20, null, null, 15, 7]],
+    [[[-1], [-1]], [-1]],
+    [[[1, 2, 3], [3, 2, 1]], [1, 2, null, 3]],
+    [[[0], [0]], [0]],
+    [[[0, 2], [0, 2]], [0, null, 2]],
+    [[[3, 7, 1, 17], [7, 3, 1, 17]], [3, 7, 1, null, null, null, 17]],
+    [[[5, 0, 20, 17, 3, 18], [5, 0, 18, 3, 17, 20]], [5, null, 0, null, 20, 17, null, 3, null, 18]],
+    [[[25, 10, 22, 5, 23, 7, 17, 8], [23, 7, 5, 22, 10, 8, 17, 25]], [25, 10, null, 22, 17, 5, null, 8, null, 23, null, null, null, null, 7]],
+    [[[19, 38, 10, 13, 9, 36, 3, 28, 5, 12, 18], [10, 38, 9, 36, 3, 13, 19, 28, 12, 5, 18]], [19, 38, 28, 10, 13, null, 5, null, null, 9, null, 12, 18, null, 36, null, null, null, null, null, 3]],
+    [[[112, 2, 81, 43, 84, 63, 110, 6, 71, 22, 20, 64, 90, 85, 117, 88, 66, 89, 103, 24, 0, 61, 76, 100, 114, 72, 108, 82, 50, 118, 52, 18, 53, 48, 49, 65, 46, 42, 74, 120], [63, 84, 20, 85, 90, 64, 22, 71, 117, 88, 6, 66, 110, 89, 43, 24, 103, 81, 61, 0, 2, 114, 72, 100, 108, 82, 76, 118, 52, 50, 48, 53, 18, 49, 112, 42, 46, 74, 65, 120]], [112, 2, 65, 81, 76, 46, 120, 43, 0, 100, 50, 42, 74, null, null, 84, 103, 61, null, 114, 108, 118, 18, null, null, null, null, 63, 110, 24, null, null, null, null, 72, null, 82, null, 52, 53, 49, null, null, 6, 89, null, null, null, null, null, null, null, null, 48, null, null, null, 71, 66, null, null, null, null, 22, 117, null, null, 20, null, null, 88, null, 64, null, null, 90, null, 85]]
+  ]
+}

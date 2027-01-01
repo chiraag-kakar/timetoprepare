@@ -1,0 +1,4 @@
+WARN slow
+ERROR broken
+level=warn msg=slow
+level=error msg=broken

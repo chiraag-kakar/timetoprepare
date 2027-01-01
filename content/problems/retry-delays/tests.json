@@ -1,0 +1,14 @@
+{
+  "function": "retryDelays",
+  "params": ["base", "factor", "cap", "budget", "attempts"],
+  "types": ["int", "int", "int", "int", "int"],
+  "returns": "vector<int>",
+  "examples": 3,
+  "starter": {"js": "function retryDelays(base, factor, cap, budget, attempts) {\n  \n}", "py": "class Solution:\n    def retryDelays(self, base: int, factor: int, cap: int, budget: int, attempts: int) -> List[int]:\n        pass", "cpp": "class Solution {\npublic:\n    vector<int> retryDelays(int base, int factor, int cap, int budget, int attempts) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 41775, "input": "[1,2,1000,1000000000,n]"},
+  "tests": [
+    [[100, 2, 1000, 100000, 5], [100, 200, 400, 800, 1000]],
+    [[100, 3, 1000, 1500, 10], [100, 300, 900]],
+    [[7, 10, 2000000000, 2147483647, 14], [7, 70, 700, 7000, 70000, 700000, 7000000, 70000000, 700000000]]
+  ]
+}

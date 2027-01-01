@@ -1,0 +1,16 @@
+{
+  "function": "alienOrder",
+  "params": ["words"],
+  "types": ["vector<string>"],
+  "returns": "string",
+  "examples": 4,
+  "starter": {"js": "function alienOrder(words) {\n  \n}", "py": "class Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string alienOrder(vector<string>& words) {\n        \n    }\n};"},
+  "large": {"size": 37, "pythonSize": 37, "input": "[array(n,i=>letter(n-1-i))]", "randomInput": "(()=>{const o=mixed(array(26,letter)),w=[...new Set(array(n>>2,()=>text(4,()=>o[random(26)])))];return [w.sort((a,b)=>{for(let i=0;i<4;i++){const d=o.indexOf(a[i])-o.indexOf(b[i]);if(d)return d}return 0})]})()"},
+  "accepts": {"js": "const sorted = text => [...text].sort().join(''); if (sorted(got) !== sorted(expected)) return false; return args[0].slice(1).every((word, i) => { const before = args[0][i], k = [...before].findIndex((c, j) => c !== word[j]); return k < 0 || k >= word.length ? before.length <= word.length : got.indexOf(before[k]) < got.indexOf(word[k]); });"},
+  "tests": [
+    [[["wrt", "wrf", "er", "ett", "rftt"]], "wertf"],
+    [[["z", "x"]], "zx"],
+    [[["z", "x", "z"]], ""],
+    [[["abc", "ab"]], ""]
+  ]
+}

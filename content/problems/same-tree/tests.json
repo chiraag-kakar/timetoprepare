@@ -1,0 +1,21 @@
+{
+  "function": "isSameTree",
+  "params": ["p", "q"],
+  "types": ["TreeNode*", "TreeNode*"],
+  "returns": "bool",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction isSameTree(p, q) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    bool isSameTree(TreeNode* p, TreeNode* q) {\n        \n    }\n};"},
+  "large": {"size": 30000, "pythonSize": 8053, "input": "[array(n,i=>i%100),array(n,i=>i%100)]", "randomInput": "[array(n,i=>i%100),array(n,i=>i==n-1?-1:i%100)]"},
+  "tests": [
+    [[[1, 2, 3], [1, 2, 3]], true],
+    [[[1, 2], [1, null, 2]], false],
+    [[[], []], true],
+    [[[7], [7]], true],
+    [[[-6, 5], [-6, 5]], true],
+    [[[1, null, -5, -1, -7], [1, null, -5, -1, -7]], true],
+    [[[-1, 4, null, -4, null, 8, null, 7, null, 0], [2, null, 9, -6, 5, null, null, 7, null, -6]], false],
+    [[[-5, null, -4, 4, -3, null, null, null, 7, -5, null, null, -4, null, -4], [-5, null, -4, 4, -3, null, null, null, 7, -5, null, null, -4, null, -4]], true],
+    [[[3, 2, null, 7, 6, null, 0, 3, null, null, null, null, -1, 8, 1, -6, null, null, null, -1], [3, 2, null, 7, 6, null, 0, 3, null, null, null, null, -1, 8, 1, -6, null, null, null, -1]], true],
+    [[[5, -7, -2, 0, -9, -7, -7, 9, 2, -9, 4, -8, -5, null, -6, 3, null, 8, null, -9, -3, 2, -6, null, 4, null, -6, null, null, null, null, 5, null, -1, -3, null, null, -6, 6, null, -6, null, null, null, null, null, null, null, -1, null, null, null, -7, -6, null, 3, -2, null, null, 2, 4, null, 2, 0, 6, -1, null, null, null, null, null, null, null, null, 1], [5, 4, -6, null, null, -7, -3, -6, -5, 9, -6, null, null, -8, -2, null, -8, 9, 8, 3, 7, -8, null, 8, null, -8, null, null, null, -1, 3, null, null, -1, -7, null, null, null, null, null, null, null, 0, null, 2, 7, -5, -5, null, null, 7, null, null, 6, 4, null, 3, null, 6, null, null, -2, 0, null, null, null, -4, 5, null, 5, null, null, null, null, null, -5, null, 0]], false]
+  ]
+}

@@ -1,0 +1,30 @@
+<svg viewBox="0 0 520 250" role="img" aria-label="A desk with a clock, books, a laptop and a cup of tea">
+<circle cx="260" cy="124" r="112" fill="var(--soft)"/>
+<path d="M34 226H486" stroke="var(--half)" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(-22 0)">
+<rect x="70" y="204" width="92" height="19" rx="4" fill="var(--clay)"/>
+<rect x="78" y="186" width="80" height="18" rx="4" fill="var(--hot)"/>
+<rect x="72" y="169" width="86" height="17" rx="4" fill="var(--half)"/>
+<path d="M82 213h30M90 195h22M84 177h34" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/>
+<path d="M112 169c-2-24 4-38 18-46-1 18-4 32-14 46zM108 169c-6-18-16-26-28-28 2 14 10 24 24 28z" fill="#8a8f5c"/>
+</g>
+<g>
+<circle cx="260" cy="118" r="78" fill="var(--bg)" stroke="var(--clay)" stroke-width="9"/>
+<path d="M260 24v12M244 24h32" stroke="var(--clay)" stroke-width="9" stroke-linecap="round"/>
+<path d="M206 190l-12 32M314 190l12 32" stroke="var(--clay)" stroke-width="9" stroke-linecap="round"/>
+<path d="M260 54v9M260 173v9M196 118h9M315 118h9" stroke="var(--half)" stroke-width="5" stroke-linecap="round"/>
+<path class="tick" d="M224 116l28 31 50-58" fill="none" stroke="var(--hot)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="second-hand" d="M260 118V66" stroke="var(--clay)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+</g>
+<g>
+<rect x="352" y="158" width="88" height="58" rx="7" fill="var(--ink)"/>
+<rect x="359" y="165" width="74" height="44" rx="3" fill="var(--bg)"/>
+<path d="M366 176h22M372 185h34M372 194h20" stroke="var(--clay)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M396 176h14M398 194h24" stroke="var(--hot)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M340 219h112" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g transform="translate(-26 4)">
+<path d="M174 196h26v18a8 8 0 01-8 8h-10a8 8 0 01-8-8z" fill="var(--hot)"/>
+<path d="M200 201h5a6 6 0 010 13h-5" fill="none" stroke="var(--hot)" stroke-width="4"/>
+<path class="steam" d="M182 188c-4-6 4-8 0-15M192 188c-4-6 4-8 0-15" fill="none" stroke="var(--half)" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

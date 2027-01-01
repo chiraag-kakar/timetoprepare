@@ -1,0 +1,12 @@
+{
+  "function": "Codec",
+  "mode": "class",
+  "examples": 2,
+  "starter": {"js": "class Codec {\n  constructor() {\n    \n  }\n\n  encode(strs) {\n    \n  }\n\n  decode(text) {\n    \n  }\n}", "py": "class Codec:\n    def __init__(self):\n        pass\n\n    def encode(self, strs: List[str]) -> str:\n        pass\n\n    def decode(self, text: str) -> List[str]:\n        pass", "cpp": "class Codec {\npublic:\n    Codec() {\n        \n    }\n    string encode(vector<string>& strs) {\n        \n    }\n    vector<string> decode(string text) {\n        \n    }\n};"},
+  "script": {"js": "return [[\"lint\", \"co#de\", \"\", \"4#x\"], []].map(a => new Codec().decode(new Codec().encode(a)));", "py": "for a in [[\"lint\", \"co#de\", \"\", \"4#x\"], []]: R.append(Codec().decode(Codec().encode(a)))", "cpp": "for (auto a : vector<vector<string>>{{\"lint\", \"co#de\", \"\", \"4#x\"}, {}}) { Codec c; R.push_back(D(c.decode(c.encode(a)))); }"},
+  "large": {"size": 100000, "pythonSize": 10000, "script": {"js": "const a=[];for(let i=0;i<N;i++)a.push(i%3?i+\"#x\":\"\");const d=new Codec().decode(new Codec().encode(a));return [d.length===N&&d.every((x,i)=>x===a[i])]", "py": "a = [str(i) + \"#x\" if i % 3 else \"\" for i in range(N)]\nR.append(Codec().decode(Codec().encode(a)) == a)"}, "expected": [true]},
+  "tests": [
+    [[], ["lint", "co#de", "", "4#x"]],
+    [[], []]
+  ]
+}

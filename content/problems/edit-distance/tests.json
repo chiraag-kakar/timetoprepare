@@ -1,0 +1,21 @@
+{
+  "function": "minDistance",
+  "params": ["word1", "word2"],
+  "types": ["string", "string"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function minDistance(word1, word2) {\n  \n}", "py": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        \n    }\n};"},
+  "large": {"size": 13, "pythonSize": 13, "input": "[\"a\".repeat(n),\"b\".repeat(n)]", "randomInput": "[text(300,()=>letter(random(4))),text(300,()=>letter(random(4)))]"},
+  "tests": [
+    [["horse", "ros"], 3],
+    [["intention", "execution"], 5],
+    [["", "a"], 1],
+    [["b", "acaacbb"], 6],
+    [["cc", "bcababa"], 6],
+    [["caca", "babbba"], 4],
+    [["bcbaba", ""], 6],
+    [["acbbcbb", "abba"], 4],
+    [["acbcaaa", "abcc"], 4],
+    [["cbbccbb", ""], 7]
+  ]
+}

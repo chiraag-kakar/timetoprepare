@@ -1,0 +1,13 @@
+{
+  "function": "WorkerPool",
+  "params": ["n"],
+  "examples": 2,
+  "starter": {"js": "class WorkerPool {\n  constructor(n) {\n    \n  }\n\n  submit(task) {\n    \n  }\n\n  stop() {\n    \n  }\n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nconst log=[],say=x=>log.push([now,x]);const p=new WorkerPool(2);const T=(n,ms,bad)=>p.submit(()=>wait(ms,n,bad)).then(v=>say(v),e=>say('failed '+e));T('a',30);T('b',10,1);T('c',10);T('d',20);let end=-1,late='';at(5,()=>{p.stop().then(()=>end=now);p.submit(()=>1).catch(e=>late=e.message)});let quick=-1;new WorkerPool(1).stop().then(()=>quick=now);return run(1000).then(()=>[log,end,late,quick]);"},
+  "tests": [
+    [[], [[10, "failed b"], [20, "c"], [30, "a"], [40, "d"]]],
+    [[], 40],
+    [[], "closed"],
+    [[], 0]
+  ]
+}

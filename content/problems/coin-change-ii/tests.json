@@ -1,0 +1,20 @@
+{
+  "function": "change",
+  "params": ["amount", "coins"],
+  "types": ["int", "vector<int>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function change(amount, coins) {\n  \n}", "py": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int change(int amount, vector<int>& coins) {\n        \n    }\n};"},
+  "large": {"size": 5000, "pythonSize": 2400, "input": "[n,[2,5,10,50,1000]]"},
+  "tests": [
+    [[5, [1, 2, 5]], 4],
+    [[3, [2]], 0],
+    [[0, [7]], 1],
+    [[10, [10]], 1],
+    [[12, [2, 3, 7]], 4],
+    [[9, [5, 2, 3, 1]], 16],
+    [[15, [3, 2, 8, 7]], 7],
+    [[13, [2, 3, 8, 7]], 5],
+    [[12, [6, 1, 3, 2]], 27]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "TopicLog",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class TopicLog {\n  constructor() {\n    \n  }\n\n  publish(topic, message) {\n    \n  }\n\n  poll(topic, group, limit) {\n    \n  }\n\n  commit(topic, group, offset) {\n    \n  }\n\n  lag(topic, group) {\n    \n  }\n}", "py": "class TopicLog:\n    def __init__(self):\n        pass\n\n    def publish(self, topic: str, message: str) -> int:\n        pass\n\n    def poll(self, topic: str, group: str, limit: int) -> List[str]:\n        pass\n\n    def commit(self, topic: str, group: str, offset: int) -> bool:\n        pass\n\n    def lag(self, topic: str, group: str) -> int:\n        pass", "cpp": "class TopicLog {\npublic:\n    TopicLog() {\n        \n    }\n    int publish(string topic, string message) {\n        \n    }\n    vector<string> poll(string topic, string group, int limit) {\n        \n    }\n    bool commit(string topic, string group, int offset) {\n        \n    }\n    int lag(string topic, string group) {\n        \n    }\n};"},
+  "large": {"size": 15000, "pythonSize": 2354, "input": "calls(\"TopicLog\",[],array(n,i=>[\"publish\",[\"t\",\"m\"+i]]),array(n,i=>[[\"poll\",[\"t\",\"g\",3]],[\"commit\",[\"t\",\"g\",i]]]).flat())"},
+  "tests": [
+    [[["TopicLog", "publish", "publish", "poll", "poll", "commit", "poll"], [[], ["t", "a"], ["t", "b"], ["t", "g", 1], ["t", "g", 5], ["t", "g", 0], ["t", "g", 5]]], [null, 0, 1, ["a"], ["a", "b"], true, ["b"]]],
+    [[["TopicLog", "poll", "lag", "publish", "commit", "commit", "lag", "commit"], [[], ["t", "g", 3], ["t", "g"], ["t", "x"], ["t", "g", 1], ["t", "g", 0], ["t", "g"], ["t", "g", 0]]], [null, [], 0, 0, false, true, 0, false]],
+    [[["TopicLog", "publish", "publish", "publish", "publish", "poll", "commit", "lag", "lag", "poll", "commit", "commit", "poll", "publish", "poll", "lag"], [[], ["o", "1"], ["o", "2"], ["p", "9"], ["o", "3"], ["o", "mail", 2], ["o", "mail", 1], ["o", "mail"], ["o", "stats"], ["o", "stats", 10], ["o", "stats", 2], ["o", "mail", 0], ["o", "mail", 5], ["o", "4"], ["o", "stats", 5], ["p", "mail"]]], [null, 0, 1, 0, 2, ["1", "2"], true, 1, 3, ["1", "2", "3"], true, false, ["3"], 3, ["4"], 1]]
+  ]
+}

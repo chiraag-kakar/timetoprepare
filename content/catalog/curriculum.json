@@ -1,0 +1,1163 @@
+{
+  "areas": [
+    {
+      "id": "dsa",
+      "title": "DSA",
+      "shortTitle": "DSA",
+      "path": "/dsa",
+      "lead": "{problems} problems and the concepts behind them, from easy to hard, in groups by pattern. Read the concept first, then go down the list. **Core** is what is asked most. Leave “Deep dive” for the end."
+    },
+    {
+      "id": "system-design",
+      "title": "System design",
+      "shortTitle": "System design",
+      "path": "/system-design",
+      "lead": "In order, from the basics to architect questions. After the architect level come full stack, AWS, security and data engineering. Every page explains its topic from the start and ends with interview questions and full answers."
+    },
+    {
+      "id": "ai",
+      "title": "AI engineering",
+      "shortTitle": "AI engineering",
+      "path": "/ai-engineering",
+      "lead": "From tokens to agents in production. The module “AI system design questions” answers twelve typical interview questions, and one small example goes through a whole RAG system."
+    },
+    {
+      "id": "fde",
+      "title": "Forward deployed engineer",
+      "shortTitle": "Forward deployed",
+      "path": "/forward-deployed-engineer",
+      "lead": "How to find the real problem at a customer, connect to their systems, and launch. With a sample brief, an integration map and a pilot agreement."
+    },
+    {
+      "id": "behavioural",
+      "title": "Behavioural",
+      "shortTitle": "Behavioural",
+      "path": "/behavioural",
+      "lead": "Technical rounds decide whether you can do the work. This one decides at which level, and whether they want to work with you. Read these five pages, then practise with the [fifteen questions](/drills/behavioural-questions) and the [mock interview](/mock-interviews/behavioural)."
+    }
+  ],
+  "dsaLevels": [
+    {
+      "id": "dsa0",
+      "title": "Arrays and lookups",
+      "summary": "Store what you have seen, and stop scanning twice.",
+      "groups": [
+        {"title": "How to begin", "lessons": ["how-to-approach-any-problem", "complexity-how-fast-is-fast-enough"], "problems": []},
+        {
+          "title": "Hashing and counting",
+          "lessons": ["arrays-and-hashing"],
+          "problems": [
+            "contains-duplicate",
+            "valid-anagram",
+            "two-sum",
+            "design-hashmap",
+            "majority-element",
+            "happy-number",
+            "group-anagrams",
+            "longest-consecutive-sequence",
+            "valid-sudoku",
+            "first-missing-positive"
+          ]
+        },
+        {
+          "title": "Arrays, step by step",
+          "lessons": [],
+          "problems": [
+            "best-time-to-buy-and-sell-stock",
+            "string-to-integer-atoi",
+            "encode-and-decode-strings",
+            "set-matrix-zeroes",
+            "rotate-image",
+            "spiral-matrix",
+            "next-permutation",
+            "multiply-strings",
+            "text-justification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa1",
+      "title": "Pointers and windows",
+      "summary": "Move two markers over the data in place of nested loops.",
+      "groups": [
+        {
+          "title": "Two pointers",
+          "lessons": ["two-pointers"],
+          "problems": [
+            "valid-palindrome",
+            "move-zeroes",
+            "merge-sorted-array",
+            "remove-duplicates-from-sorted-array",
+            "valid-palindrome-ii",
+            "sort-colors",
+            "container-with-most-water",
+            "3sum",
+            "two-sum-ii-input-array-is-sorted",
+            "rotate-array",
+            "trapping-rain-water"
+          ]
+        },
+        {
+          "title": "Sliding window",
+          "lessons": ["sliding-window"],
+          "problems": [
+            "maximum-average-subarray-i",
+            "find-all-anagrams-in-a-string",
+            "longest-substring-without-repeating-characters",
+            "longest-repeating-character-replacement",
+            "minimum-size-subarray-sum",
+            "minimum-window-substring",
+            "minimum-window-subsequence",
+            "subarrays-with-k-different-integers"
+          ]
+        },
+        {
+          "title": "Prefix sums",
+          "lessons": ["prefix-sums-and-intervals"],
+          "problems": ["find-pivot-index", "product-of-array-except-self", "subarray-sum-equals-k", "car-pooling"]
+        }
+      ]
+    },
+    {
+      "id": "dsa2",
+      "title": "Stacks, queues and lists",
+      "summary": "Handle nested work, waiting items and links between nodes.",
+      "groups": [
+        {
+          "title": "Stacks and queues",
+          "lessons": ["stacks-and-monotonic-stacks"],
+          "problems": [
+            "valid-parentheses",
+            "implement-queue-using-stacks",
+            "min-stack",
+            "design-circular-queue",
+            "decode-string",
+            "asteroid-collision",
+            "basic-calculator-ii",
+            "evaluate-reverse-polish-notation",
+            "minimum-remove-to-make-valid-parentheses",
+            "simplify-path"
+          ]
+        },
+        {
+          "title": "Monotonic stacks",
+          "lessons": [],
+          "problems": [
+            "next-greater-element-i",
+            "daily-temperatures",
+            "remove-k-digits",
+            "sum-of-subarray-minimums",
+            "largest-rectangle-in-histogram"
+          ]
+        },
+        {
+          "title": "Linked lists",
+          "lessons": ["linked-lists"],
+          "problems": [
+            "reverse-linked-list",
+            "merge-two-sorted-lists",
+            "linked-list-cycle",
+            "palindrome-linked-list",
+            "remove-nth-node-from-end-of-list",
+            "add-two-numbers",
+            "reorder-list",
+            "copy-list-with-random-pointer",
+            "linked-list-cycle-ii",
+            "find-the-duplicate-number",
+            "sort-list",
+            "reverse-linked-list-ii",
+            "reverse-nodes-in-k-group"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa3",
+      "title": "Search, sort and intervals",
+      "summary": "Halve the problem, or put it in a helpful order.",
+      "groups": [
+        {
+          "title": "Binary search",
+          "lessons": ["binary-search"],
+          "problems": [
+            "binary-search",
+            "search-insert-position",
+            "find-first-and-last-position-of-element-in-sorted-array",
+            "find-minimum-in-rotated-sorted-array",
+            "search-in-rotated-sorted-array",
+            "random-pick-with-weight",
+            "search-a-2d-matrix",
+            "find-peak-element",
+            "median-of-two-sorted-arrays"
+          ]
+        },
+        {
+          "title": "Searching for the answer",
+          "lessons": [],
+          "problems": ["sqrtx", "koko-eating-bananas", "capacity-to-ship-packages-within-d-days", "split-array-largest-sum"]
+        },
+        {
+          "title": "Sorting",
+          "lessons": ["sorting-and-intervals"],
+          "problems": ["relative-sort-array", "sort-an-array", "largest-number", "count-of-smaller-numbers-after-self"]
+        },
+        {
+          "title": "Intervals",
+          "lessons": [],
+          "problems": [
+            "meeting-rooms",
+            "merge-intervals",
+            "insert-interval",
+            "non-overlapping-intervals",
+            "meeting-rooms-ii",
+            "my-calendar-i",
+            "my-calendar-iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa4",
+      "title": "Trees",
+      "summary": "Trust the recursion: solve one node, combine two answers.",
+      "groups": [
+        {
+          "title": "Trees",
+          "lessons": ["recursion-trust-the-smaller-problem", "binary-trees-and-bst"],
+          "problems": [
+            "maximum-depth-of-binary-tree",
+            "invert-binary-tree",
+            "same-tree",
+            "subtree-of-another-tree",
+            "symmetric-tree",
+            "balanced-binary-tree",
+            "path-sum",
+            "binary-tree-level-order-traversal",
+            "lowest-common-ancestor-of-a-binary-tree",
+            "construct-binary-tree-from-preorder-and-inorder-traversal",
+            "binary-tree-right-side-view",
+            "path-sum-iii",
+            "binary-tree-vertical-order-traversal",
+            "serialize-and-deserialize-binary-tree"
+          ]
+        },
+        {
+          "title": "Search trees",
+          "lessons": [],
+          "problems": [
+            "search-in-a-binary-search-tree",
+            "lowest-common-ancestor-of-a-binary-search-tree",
+            "validate-binary-search-tree",
+            "kth-smallest-element-in-a-bst",
+            "binary-search-tree-iterator"
+          ]
+        },
+        {
+          "title": "Best choices on a tree",
+          "lessons": [],
+          "problems": ["diameter-of-binary-tree", "house-robber-iii", "longest-univalue-path", "binary-tree-maximum-path-sum"]
+        }
+      ]
+    },
+    {
+      "id": "dsa5",
+      "title": "Heaps, tries and design",
+      "summary": "Pick the structure that makes every operation fast.",
+      "groups": [
+        {
+          "title": "Heaps",
+          "lessons": ["heaps-and-priority-queues"],
+          "problems": [
+            "kth-largest-element-in-a-stream",
+            "kth-largest-element-in-an-array",
+            "top-k-frequent-elements",
+            "k-closest-points-to-origin",
+            "task-scheduler",
+            "reorganize-string",
+            "merge-k-sorted-lists",
+            "find-median-from-data-stream"
+          ]
+        },
+        {
+          "title": "Tries",
+          "lessons": [],
+          "problems": ["longest-common-prefix", "implement-trie-prefix-tree", "design-add-and-search-words-data-structure"]
+        },
+        {
+          "title": "Designing a data structure",
+          "lessons": ["data-structure-design"],
+          "problems": ["lru-cache", "insert-delete-getrandom-o1", "time-based-key-value-store", "lfu-cache"]
+        }
+      ]
+    },
+    {
+      "id": "dsa6",
+      "title": "Backtracking and greedy",
+      "summary": "List every option, or prove that the best local choice is enough.",
+      "groups": [
+        {
+          "title": "Backtracking",
+          "lessons": ["backtracking"],
+          "problems": [
+            "subsets",
+            "combination-sum",
+            "permutations",
+            "generate-parentheses",
+            "word-search",
+            "letter-combinations-of-a-phone-number",
+            "subsets-ii",
+            "palindrome-partitioning",
+            "combination-sum-ii",
+            "n-queens",
+            "word-search-ii"
+          ]
+        },
+        {
+          "title": "Greedy",
+          "lessons": ["greedy-when-the-best-next-step-is-enough"],
+          "problems": [
+            "assign-cookies",
+            "jump-game",
+            "gas-station",
+            "partition-labels",
+            "jump-game-ii",
+            "best-time-to-buy-and-sell-stock-ii",
+            "valid-parenthesis-string",
+            "candy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa7",
+      "title": "Graphs",
+      "summary": "Turn grids, rules and friendships into nodes and links.",
+      "groups": [
+        {
+          "title": "Walking through a graph",
+          "lessons": ["graph-traversal-bfs-and-dfs"],
+          "problems": [
+            "flood-fill",
+            "number-of-islands",
+            "rotting-oranges",
+            "shortest-path-in-binary-matrix",
+            "clone-graph",
+            "pacific-atlantic-water-flow",
+            "is-graph-bipartite",
+            "max-area-of-island",
+            "surrounded-regions",
+            "evaluate-division",
+            "word-ladder",
+            "critical-connections-in-a-network"
+          ]
+        },
+        {
+          "title": "Order of tasks",
+          "lessons": ["topological-sort-union-find-shortest-paths"],
+          "problems": ["find-the-town-judge", "course-schedule", "course-schedule-ii", "alien-dictionary"]
+        },
+        {
+          "title": "Connected groups",
+          "lessons": [],
+          "problems": [
+            "find-if-path-exists-in-graph",
+            "number-of-connected-components-in-an-undirected-graph",
+            "graph-valid-tree",
+            "accounts-merge",
+            "redundant-connection"
+          ]
+        },
+        {
+          "title": "Shortest paths",
+          "lessons": [],
+          "problems": [
+            "network-delay-time",
+            "cheapest-flights-within-k-stops",
+            "min-cost-to-connect-all-points",
+            "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+            "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+            "longest-increasing-path-in-a-matrix",
+            "reconstruct-itinerary",
+            "shortest-path-in-a-grid-with-obstacles-elimination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa8",
+      "title": "Dynamic programming",
+      "summary": "Solve small versions once and build on them.",
+      "groups": [
+        {
+          "title": "One dimension",
+          "lessons": ["dynamic-programming-one-dimension"],
+          "problems": [
+            "climbing-stairs",
+            "min-cost-climbing-stairs",
+            "house-robber",
+            "house-robber-ii",
+            "maximum-subarray",
+            "maximum-product-subarray",
+            "decode-ways",
+            "coin-change",
+            "word-break",
+            "longest-increasing-subsequence",
+            "partition-equal-subset-sum",
+            "combination-sum-iv"
+          ]
+        },
+        {
+          "title": "Two dimensions",
+          "lessons": ["dynamic-programming-two-dimensions"],
+          "problems": [
+            "pascals-triangle",
+            "unique-paths",
+            "palindromic-substrings",
+            "longest-palindromic-substring",
+            "longest-common-subsequence",
+            "maximal-square",
+            "edit-distance",
+            "best-time-to-buy-and-sell-stock-with-cooldown",
+            "coin-change-ii",
+            "target-sum",
+            "minimum-path-sum",
+            "longest-palindromic-subsequence",
+            "regular-expression-matching",
+            "best-time-to-buy-and-sell-stock-iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa9",
+      "title": "Power tools",
+      "summary": "Bits, text search, range totals, and harder dynamic programming. Each part stands alone.",
+      "groups": [
+        {
+          "title": "Bits and maths",
+          "lessons": ["bits-and-number-theory"],
+          "problems": [
+            "single-number",
+            "number-of-1-bits",
+            "missing-number",
+            "counting-bits",
+            "reverse-bits",
+            "palindrome-number",
+            "sum-of-two-integers",
+            "powx-n",
+            "count-primes",
+            "max-points-on-a-line"
+          ]
+        },
+        {
+          "title": "Searching in text",
+          "lessons": ["searching-in-text-kmp-and-rolling-hash"],
+          "problems": [
+            "find-the-index-of-the-first-occurrence-in-a-string",
+            "repeated-substring-pattern",
+            "rotate-string",
+            "longest-duplicate-substring"
+          ]
+        },
+        {"title": "Totals of a range that changes", "lessons": [], "problems": ["range-sum-query-mutable"]},
+        {"title": "Window maximum", "lessons": [], "problems": ["sliding-window-maximum"]},
+        {
+          "title": "Harder dynamic programming",
+          "lessons": [],
+          "problems": [
+            "partition-to-k-equal-sum-subsets",
+            "maximum-profit-in-job-scheduling",
+            "burst-balloons",
+            "numbers-at-most-n-given-digit-set"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa10",
+      "title": "Practical coding",
+      "summary": "Build a small, real piece of a system. This is what senior rounds ask for.",
+      "groups": [
+        {
+          "title": "Practical coding",
+          "lessons": ["practical-coding-rounds-small-systems-in-an-hour"],
+          "problems": [
+            "bloom-filter",
+            "sliding-hit-counter",
+            "retry-delays",
+            "consistent-hash-ring",
+            "ttl-cache",
+            "token-bucket",
+            "snowflake-ids",
+            "leaderboard",
+            "autocomplete-top-three",
+            "build-order",
+            "topic-log",
+            "circuit-breaker",
+            "job-queue-with-leases",
+            "is-valid-json",
+            "calculate-expression",
+            "kv-store-with-transactions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsa11",
+      "title": "JavaScript and concurrency",
+      "summary": "Small tools that interviews ask you to build: debounce, Promise.all, a lock, a worker pool.",
+      "groups": [
+        {
+          "title": "JavaScript coding",
+          "lessons": ["javascript-coding-rounds"],
+          "problems": [
+            "js-debounce",
+            "js-flatten",
+            "js-throttle",
+            "js-promise-all",
+            "js-deep-clone",
+            "js-event-emitter",
+            "js-memoize",
+            "js-curry",
+            "js-deep-equal",
+            "js-promise-pool",
+            "js-retry",
+            "js-bind"
+          ]
+        },
+        {
+          "title": "Concurrency with async code",
+          "lessons": [],
+          "problems": [
+            "co-mutex",
+            "co-semaphore",
+            "co-bounded-queue",
+            "co-in-turns",
+            "co-single-flight",
+            "co-barrier",
+            "co-rw-lock",
+            "co-worker-pool"
+          ]
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Foundations",
+      "area": "system-design",
+      "isLevel": true,
+      "modules": [
+        {
+          "id": "m0",
+          "title": "Start here",
+          "summary": "What is expected at your level, how to answer, and the numbers you need",
+          "lessons": [
+            "what-is-expected-at-mid-senior-and-architect-level",
+            "the-system-design-framework",
+            "which-design-question-is-this",
+            "jeff-dean"
+          ]
+        },
+        {
+          "id": "m1",
+          "title": "Networking and the web tier",
+          "summary": "From a URL to a response",
+          "lessons": [
+            "what-happens-when-you-type-a-url",
+            "tcp-and-udp",
+            "http-1-1-http-2-http-3-and-api-styles",
+            "load-balancing",
+            "caching-and-cdns",
+            "network-security-and-tls"
+          ]
+        },
+        {
+          "id": "m2",
+          "title": "Operating systems",
+          "summary": "Processes, scheduling, memory, disks, failure",
+          "lessons": [
+            "processes-and-threads",
+            "cpu-scheduling",
+            "locks-semaphores-and-deadlock",
+            "virtual-memory-and-paging",
+            "file-systems-disks-and-the-memory-hierarchy",
+            "blocking-i-o-epoll-and-the-event-loop",
+            "timeouts-retries-circuit-breakers"
+          ]
+        },
+        {
+          "id": "m3",
+          "title": "Databases",
+          "summary": "Models, indexes, transactions, copies",
+          "lessons": [
+            "sql-and-nosql-data-models",
+            "indexes-b-tree-and-lsm-tree",
+            "transactions-acid-and-write-ahead-logs",
+            "replication-partitioning-and-sharding"
+          ]
+        },
+        {
+          "id": "m4",
+          "title": "SQL that you must be able to write",
+          "summary": "Joins, windows, recursion and the right index",
+          "lessons": [
+            "normalisation-and-when-to-break-it",
+            "sql-in-interviews",
+            "ctes-subqueries-and-recursive-queries",
+            "choosing-the-right-index-b-tree-gin-gist-brin"
+          ]
+        },
+        {
+          "id": "m5",
+          "title": "Distributed systems",
+          "summary": "Time, CAP, consensus, sagas",
+          "lessons": [
+            "time-order-and-logical-clocks",
+            "cap-theorem-and-consistency-models",
+            "consensus-raft-and-quorums",
+            "distributed-transactions-sagas-and-idempotency"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mid level",
+      "area": "system-design",
+      "isLevel": true,
+      "modules": [
+        {
+          "id": "m6",
+          "title": "Everyday back end",
+          "summary": "What every back-end interview expects: APIs, login, safety, tests and releases",
+          "lessons": [
+            "api-design-rest-graphql-grpc",
+            "api-design-lists-filters-and-pages",
+            "api-design-errors-time-outs-and-doing-it-twice",
+            "api-design-changing-it-without-breaking-anybody",
+            "authentication-sessions-jwt-oauth",
+            "web-security-xss-csrf-injection-ssrf",
+            "testing-strategy",
+            "ci-cd-docker-and-kubernetes",
+            "kubernetes-for-people-who-write-services"
+          ]
+        },
+        {
+          "id": "m7",
+          "title": "First designs",
+          "summary": "The framework and four building blocks",
+          "lessons": [
+            "design-a-url-shortener",
+            "design-a-distributed-rate-limiter",
+            "design-a-unique-id-generator",
+            "design-a-distributed-cache"
+          ]
+        },
+        {
+          "id": "m8",
+          "title": "Classic products",
+          "summary": "What everyone gets asked",
+          "lessons": [
+            "design-a-news-feed",
+            "design-a-chat-system",
+            "design-file-storage-and-sync",
+            "design-search-and-autocomplete",
+            "design-a-background-job-queue",
+            "design-a-notification-service",
+            "design-a-like-counter",
+            "design-a-real-time-leaderboard",
+            "design-a-media-processing-pipeline",
+            "design-nearby-search-yelp-google-places",
+            "design-an-online-judge-leetcode-hackerrank",
+            "design-a-webhook-delivery-platform",
+            "design-feature-flags-and-remote-configuration"
+          ]
+        },
+        {
+          "id": "m9",
+          "title": "Low-level design I",
+          "summary": "SOLID, patterns, machines, games, money",
+          "lessons": [
+            "lld-or-hld-how-to-tell",
+            "solid-and-design-patterns",
+            "parking-lot",
+            "elevator-system",
+            "vending-machine",
+            "tic-tac-toe",
+            "chess",
+            "splitwise",
+            "shopping-cart-with-offers",
+            "movie-ticket-booking"
+          ]
+        },
+        {
+          "id": "m10",
+          "title": "Low-level design II",
+          "summary": "The parts inside every program",
+          "lessons": [
+            "ride-sharing",
+            "lru-and-lfu-cache",
+            "rate-limiter-library",
+            "logger",
+            "notification-sender",
+            "in-memory-pub-sub",
+            "task-scheduler",
+            "key-value-store-with-transactions",
+            "in-memory-file-system",
+            "text-editor-with-undo"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Senior",
+      "area": "system-design",
+      "isLevel": true,
+      "modules": [
+        {
+          "id": "m11",
+          "title": "Database internals",
+          "summary": "Pages, B+ trees, LSM, MVCC, isolation, planner",
+          "lessons": [
+            "pages-buffer-pool-and-heap-files",
+            "b-tree-internals",
+            "lsm-trees-and-compaction",
+            "mvcc-snapshots-and-vacuum",
+            "isolation-levels-and-their-anomalies",
+            "query-planning-and-joins",
+            "connection-pools",
+            "online-schema-changes",
+            "column-stores-and-analytics",
+            "figma-scaling-postgres-step-by-step",
+            "discord-from-cassandra-to-scylladb",
+            "design-a-zero-downtime-data-migration"
+          ]
+        },
+        {
+          "id": "m12",
+          "title": "Cache, queue and search internals",
+          "summary": "Consistent hashing, Redis, Kafka, Lucene",
+          "lessons": [
+            "consistent-hashing-and-virtual-nodes",
+            "redis-internals",
+            "cache-consistency-in-depth",
+            "kafka-internals-the-log",
+            "kafka-consumers-rebalancing-and-exactly-once",
+            "bloom-filter-count-min-sketch-hyperloglog",
+            "lucene-and-elasticsearch-internals",
+            "geospatial-indexes-geohash-quadtree-s2-h3"
+          ]
+        },
+        {
+          "id": "m13",
+          "title": "Distributed internals",
+          "summary": "Raft, leases, CRDTs, outbox, streams",
+          "lessons": [
+            "raft-from-the-inside-log-replication-and-commit",
+            "distributed-locks-leases-and-fencing-tokens",
+            "leaderless-replication-dynamo-from-the-inside",
+            "crdts-data-that-merges-by-itself",
+            "clocks-in-depth-ntp-hybrid-clocks-and-truetime",
+            "transactional-outbox-and-change-data-capture",
+            "stream-processing-windows-watermarks-and-state",
+            "stripe-idempotency-and-api-versioning",
+            "consistency-models-with-histories-you-can-check"
+          ]
+        },
+        {
+          "id": "m14",
+          "title": "Linux and concurrency internals",
+          "summary": "epoll, containers, memory model, sockets",
+          "lessons": [
+            "system-calls-epoll-and-io-uring",
+            "containers",
+            "cpu-caches-atomics-and-lock-free-code",
+            "tcp-on-a-real-server",
+            "eight-concurrency-problems"
+          ]
+        },
+        {
+          "id": "m15",
+          "title": "Reliability",
+          "summary": "Overload, SLOs, chaos, postmortems",
+          "lessons": [
+            "overload",
+            "observability",
+            "google-sre-slos-and-error-budgets",
+            "netflix-designing-a-chaos-experiment",
+            "cloudflare-reading-a-postmortem",
+            "design-a-metrics-and-logging-platform",
+            "design-distributed-tracing",
+            "design-cluster-membership-and-health-checks",
+            "design-an-alerting-and-on-call-system",
+            "design-anomaly-detection-for-business-metrics"
+          ]
+        },
+        {
+          "id": "m16",
+          "title": "Money, booking and moving things",
+          "summary": "Where being wrong is expensive",
+          "lessons": [
+            "design-a-payment-system",
+            "design-checkout-with-inventory",
+            "design-a-digital-wallet-with-a-double-entry-ledger",
+            "design-a-booking-system",
+            "design-a-flash-sale",
+            "design-food-delivery-swiggy-zomato-doordash",
+            "design-ride-matching",
+            "design-live-location-and-eta",
+            "design-maps-and-routing-google-maps"
+          ]
+        },
+        {
+          "id": "m17",
+          "title": "Platforms",
+          "summary": "What other engineers build on",
+          "lessons": [
+            "design-a-multi-tenant-key-value-service",
+            "design-a-distributed-job-scheduler",
+            "design-an-a-b-testing-platform",
+            "design-collaborative-editing",
+            "design-single-sign-on-and-authorization",
+            "design-an-ad-serving-system",
+            "design-a-distributed-message-queue-kafka",
+            "design-object-storage-amazon-s3",
+            "design-an-api-gateway",
+            "design-a-ci-cd-platform",
+            "design-a-durable-workflow-engine-temporal"
+          ]
+        },
+        {
+          "id": "m18",
+          "title": "Media and data at scale",
+          "summary": "Video, crawling, clicks, recommendations",
+          "lessons": [
+            "design-video-streaming",
+            "design-video-conferencing-zoom-google-meet",
+            "design-live-comments",
+            "design-a-content-delivery-network",
+            "design-a-web-crawler",
+            "design-a-web-search-engine",
+            "design-ad-click-aggregation",
+            "design-trending-topics-top-k",
+            "design-a-product-analytics-system",
+            "design-a-recommendation-system",
+            "design-an-event-ingestion-pipeline",
+            "design-a-change-data-capture-analytics-platform",
+            "design-a-time-series-database"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Architect",
+      "area": "system-design",
+      "isLevel": true,
+      "modules": [
+        {
+          "id": "m19",
+          "title": "Architecture",
+          "summary": "Boundaries, events, regions, cost, security",
+          "lessons": [
+            "service-boundaries",
+            "event-driven-architecture-event-sourcing-and-cqrs",
+            "multi-region-architecture",
+            "cell-based-architecture-and-shuffle-sharding",
+            "multi-tenant-architecture",
+            "disaster-recovery-rpo-rto-and-backups",
+            "capacity-planning-and-cost",
+            "security-architecture",
+            "the-architects-craft"
+          ]
+        },
+        {
+          "id": "m20",
+          "title": "How teams decided",
+          "summary": "Monolith, small teams, boring tools, leaving the cloud",
+          "lessons": [
+            "shopify-the-modular-monolith",
+            "whatsapp-450-million-users-32-engineers",
+            "zerodha-scaling-with-common-sense",
+            "37signals-the-cloud-exit"
+          ]
+        },
+        {
+          "id": "m21",
+          "title": "Architect questions",
+          "summary": "Exchanges, instant payments, live sport, migrations",
+          "lessons": [
+            "design-a-stock-exchange-matching-engine",
+            "design-instant-bank-payments-upi",
+            "design-live-cricket-for-50-million-viewers",
+            "design-a-globally-distributed-sql-database-spanner",
+            "make-an-existing-product-active-in-several-regions",
+            "break-up-a-monolith-without-stopping",
+            "design-a-multi-tenant-saas-platform"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Full stack",
+      "area": "system-design",
+      "modules": [
+        {
+          "id": "m22",
+          "title": "JavaScript from the inside",
+          "summary": "Call stack, closures, promises, V8, memory",
+          "lessons": [
+            "execution-context-call-stack-and-hoisting",
+            "closures-scope-and-this",
+            "prototypes-and-classes",
+            "the-javascript-event-loop",
+            "promises-and-async-await-from-the-inside",
+            "v8-bytecode-jit-and-hidden-classes",
+            "garbage-collection-and-memory-leaks"
+          ]
+        },
+        {
+          "id": "m23",
+          "title": "Front end",
+          "summary": "Rendering, React, performance",
+          "lessons": ["the-critical-rendering-path", "react-components-state-and-reconciliation", "web-performance-core-web-vitals"]
+        },
+        {
+          "id": "m24",
+          "title": "Front end in depth",
+          "summary": "State, rendering, accessibility, types, and a design round",
+          "lessons": [
+            "state-and-data-fetching-whose-data-is-it",
+            "rendering-strategies-where-is-the-html-made",
+            "accessibility-pages-that-everybody-can-use",
+            "typescript-that-prevents-errors",
+            "front-end-design-round",
+            "front-end-architecture"
+          ]
+        },
+        {
+          "id": "m25",
+          "title": "Back end in depth",
+          "summary": "Stopping safely, lost changes, finding causes",
+          "lessons": [
+            "eight-performance-antipatterns-and-how-you-recognise",
+            "graceful-shutdown",
+            "concurrency-over-http",
+            "debugging-lab",
+            "infrastructure-as-code-terraform-and-its-state"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AI engineering",
+      "area": "ai",
+      "modules": [
+        {
+          "id": "m26",
+          "title": "LLM fundamentals",
+          "summary": "Tokens, attention, inference, tuning",
+          "lessons": [
+            "foundation-models-and-transformers",
+            "tokens-embeddings-and-context-windows",
+            "self-attention",
+            "prompt-engineering",
+            "lora-qlora-and-quantization",
+            "llm-inference",
+            "nvidia-inference-optimization",
+            "hugging-face-the-open-source-ecosystem"
+          ]
+        },
+        {
+          "id": "m27",
+          "title": "Retrieval and RAG",
+          "summary": "Chunking, vectors, hybrid search, evaluation",
+          "lessons": [
+            "retrieval-augmented-generation-rag",
+            "prompting-rag-or-fine-tuning",
+            "document-chunking",
+            "vector-indexes-hnsw-and-ivf",
+            "hybrid-search-and-reranking",
+            "evaluation-evals-llm-judges-rag-metrics",
+            "one-example-through-the-whole-rag-system",
+            "openai-eval-driven-development",
+            "perplexity-a-rag-architecture-at-scale",
+            "design-a-rag-knowledge-assistant"
+          ]
+        },
+        {
+          "id": "m28",
+          "title": "Agents",
+          "summary": "Tools, context, memory, MCP, orchestration",
+          "lessons": [
+            "ai-agents",
+            "workflows-and-agents-choosing-the-simplest",
+            "the-react-loop-and-tool-calling",
+            "context-engineering",
+            "agent-memory-and-the-harness",
+            "model-context-protocol-mcp",
+            "multi-agent-systems",
+            "anthropic-context-engineering",
+            "cursor-coding-agents-and-codebase-indexing",
+            "langchain-and-langgraph-orchestration",
+            "microsoft-from-autogen-to-agent-framework"
+          ]
+        },
+        {
+          "id": "m29",
+          "title": "AI in production",
+          "summary": "Safety, tracing, cost, voice, fraud",
+          "lessons": [
+            "llm-applications-in-production",
+            "prompt-injection-and-ai-safety",
+            "llm-tracing-cost-and-latency",
+            "choosing-a-model",
+            "voice-agents",
+            "elevenlabs-voice-agents",
+            "vercel-the-ai-sdk",
+            "stripe-radar-fraud-detection",
+            "deepmind-alphaevolve",
+            "design-a-customer-support-agent"
+          ]
+        },
+        {
+          "id": "m30",
+          "title": "Evaluation and output in depth",
+          "summary": "Statistics, agents, valid JSON, thinking models",
+          "lessons": ["statistics-for-evals", "evaluating-agents", "structured-output", "reasoning-models-pictures-and-documents"]
+        },
+        {
+          "id": "m31",
+          "title": "AI system design questions",
+          "summary": "Twelve interview questions about speed, cost and finding the right text",
+          "lessons": [
+            "kv-caching-what-can-the-next-token-reuse",
+            "embedding-generation-how-sofa-finds-couch",
+            "semantic-caching",
+            "continuous-batching",
+            "speculative-decoding",
+            "model-routing",
+            "hybrid-retrieval-when-words-and-meaning-disagree",
+            "reranking-from-place-47-into-the-top-three",
+            "context-compression",
+            "quantization-14-gb-of-weights-on-an-8-gb-card",
+            "prompt-caching",
+            "inference-autoscaling",
+            "design-an-llm-serving-platform-with-a-gateway",
+            "design-a-safe-platform-for-ai-agents-that-act-for-users",
+            "design-feed-ranking-with-machine-learning",
+            "design-fraud-detection-for-payments"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Forward deployed engineer",
+      "area": "fde",
+      "modules": [
+        {
+          "id": "m32",
+          "title": "Forward deployed engineer",
+          "summary": "Discovery, decomposition, integration, launch",
+          "lessons": [
+            "the-forward-deployed-engineer-role",
+            "the-decomposition-interview",
+            "enterprise-integration",
+            "from-demo-to-production",
+            "design-an-enterprise-copilot"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AWS",
+      "area": "system-design",
+      "modules": [
+        {
+          "id": "m33",
+          "title": "AWS in practice",
+          "summary": "Rights, network, compute, data, messages, accounts, cost",
+          "lessons": [
+            "iam-who-may-do-what-in-aws",
+            "vpc-a-network-that-contains-the-damage",
+            "lambda-containers-or-servers",
+            "choosing-a-database-on-aws",
+            "sqs-sns-eventbridge-or-kinesis",
+            "multi-account-setup-and-guardrails",
+            "cost-on-aws-four-lines-that-decide-the-bill",
+            "five-designs-from-this-site-built-on-aws"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Security",
+      "area": "system-design",
+      "modules": [
+        {
+          "id": "m34",
+          "title": "Security in depth",
+          "summary": "Threat models, OAuth attacks, SSRF, supply chain",
+          "lessons": [
+            "a-complete-threat-model-of-a-payment-page",
+            "oauth-attacks-and-what-stops-each-one",
+            "ssrf-and-cloud-keys",
+            "software-supply-chain",
+            "personal-data-design-for-deletion"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data engineering",
+      "area": "system-design",
+      "modules": [
+        {
+          "id": "m35",
+          "title": "History and open tables",
+          "summary": "SQL patterns, history, quality, open tables, a lakehouse",
+          "lessons": [
+            "data-that-changes",
+            "data-quality-contracts-and-safe-backfills",
+            "iceberg-from-the-inside-a-table-made-of-files",
+            "design-a-lakehouse-for-a-company-with-40-teams"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Advanced algorithms",
+      "area": "dsa",
+      "modules": [
+        {
+          "id": "m36",
+          "title": "Beyond the core",
+          "summary": "For very hard rounds: lazy trees, components, flow, hashing",
+          "lessons": [
+            "segment-tree-with-lazy-updates",
+            "strongly-connected-parts-and-maximum-flow",
+            "string-hashing-and-searching-over-the-answer"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Behavioural",
+      "area": "behavioural",
+      "modules": [
+        {
+          "id": "m37",
+          "title": "Behavioural interviews",
+          "summary": "What is asked, how it is graded, and seven stories of your own",
+          "lessons": [
+            "what-a-behavioural-round-decides",
+            "seven-stories-told-in-two-minutes",
+            "conflict-feedback-and-saying-no",
+            "scope-what-makes-a-story-senior-or-staff",
+            "the-project-deep-dive"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "function": "validPalindrome",
+  "params": ["s"],
+  "types": ["string"],
+  "returns": "bool",
+  "examples": 2,
+  "starter": {"js": "function validPalindrome(s) {\n  \n}", "py": "class Solution:\n    def validPalindrome(self, s: str) -> bool:\n        pass", "cpp": "class Solution {\npublic:\n    bool validPalindrome(string s) {\n        \n    }\n};"},
+  "large": {"size": 100000, "pythonSize": 40000, "input": "[text(n>>1,()=>\"a\")+\"bc\"+text(n>>1,()=>\"a\")]"},
+  "tests": [
+    [["abca"], true],
+    [["abc"], false],
+    [["aba"], true],
+    [["deeee"], true],
+    [["cbbcc"], true],
+    [["aabbabbabaa"], true],
+    [["babbaacbbabc"], false]
+  ]
+}

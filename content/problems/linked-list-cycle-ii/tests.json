@@ -1,0 +1,17 @@
+{
+  "function": "detectCycle",
+  "params": ["head"],
+  "types": ["ListNode*"],
+  "returns": "ListNode*",
+  "examples": 2,
+  "starter": {"js": "// ListNode has: val, next\nfunction detectCycle(head) {\n  \n}", "py": "# ListNode has: val, next\nclass Solution:\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass", "cpp": "// ListNode has: val, next\nclass Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        \n    }\n};"},
+  "script": {"js": "const b = (a, p) => { const n = a.map(v => new ListNode(v)); n.forEach((x, i) => x.next = n[i + 1] || (p >= 0 ? n[p] : null)); return n.indexOf($F(n[0] || null)) }; return [b([3, 2, 0, -4], 1), b([1, 2], 0), b([1], -1), b([], -1), b([7, 7, 7, 7, 7, 7, 7], 2), b([1, 2, 3, 4, 5], 4)];", "py": "def _b(a, p):\n    n = [ListNode(v) for v in a]\n    for i in range(len(n)): n[i].next = n[i + 1] if i + 1 < len(n) else (n[p] if p >= 0 else None)\n    z = $F(n[0] if n else None)\n    return next((i for i, x in enumerate(n) if x is z), -1)\nR += [_b([3, 2, 0, -4], 1), _b([1, 2], 0), _b([1], -1), _b([], -1), _b([7] * 7, 2), _b([1, 2, 3, 4, 5], 4)]", "cpp": "auto b=[&](vector<int> a,int p){vector<ListNode*> n;for(int v:a)n.push_back(new ListNode(v));for(size_t i=0;i<n.size();i++)n[i]->next=i+1<n.size()?n[i+1]:p>=0?n[p]:nullptr;ListNode*z=Solution().detectCycle(n.empty()?nullptr:n[0]);int at=-1;for(size_t i=0;i<n.size();i++)if(n[i]==z)at=i;R.push_back(D(at));};b({3,2,0,-4},1);b({1,2},0);b({1},-1);b({},-1);b({7,7,7,7,7,7,7},2);b({1,2,3,4,5},4);"},
+  "tests": [
+    [[], 1],
+    [[], 0],
+    [[], -1],
+    [[], -1],
+    [[], 2],
+    [[], 4]
+  ]
+}

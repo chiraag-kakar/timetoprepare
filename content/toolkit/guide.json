@@ -1,0 +1,138 @@
+{
+  "decisionTree": {
+    "question": "What are you given?",
+    "options": {
+      "An array or a string": {
+        "question": "What must you return?",
+        "options": {
+          "Something about one contiguous part": {
+            "question": "What is the rule about?",
+            "options": {
+              "A sum, and values can be negative": ["prefix"],
+              "Something that only gets worse as the part grows": ["window"],
+              "The max or min of every window": ["deque"],
+              "The largest sum": ["dp1"],
+              "Being a palindrome": ["dp2"]
+            }
+          },
+          "A pair, a triplet or one position": {
+            "question": "Is the data sorted?",
+            "options": {
+              "Yes, and O(log n) is expected": ["bs"],
+              "Yes, or I may sort it": ["twoptr", "sort"],
+              "No, and I need O(n) or the original positions": ["hash"]
+            }
+          },
+          "Every possible result": ["back"],
+          "The best total, or the number of ways": {
+            "question": "What does each choice depend on?",
+            "options": {
+              "Only how far along I am": ["dp1"],
+              "Two positions, or a position and a mode": ["dp2"],
+              "A range, a small set (n up to 20) or the digits of n": ["advdp"],
+              "Nothing: the best local choice is always safe": ["greedy"]
+            }
+          },
+          "The k-th, the top k or the most frequent": ["heap"],
+          "The next greater or smaller item": ["monostack"],
+          "The value of nested or bracketed text": ["stack"],
+          "Something about overlapping intervals": ["interval"],
+          "The smallest limit that still works": ["bsans"],
+          "The same items moved around or parsed": ["twoptr", "sim"],
+          "Where some text or word appears": {
+            "question": "What are you searching for?",
+            "options": {"One pattern in one text": ["string"], "Many words, or words by prefix": ["trie"]}
+          }
+        }
+      },
+      "A grid": {
+        "question": "What happens on the grid?",
+        "options": {
+          "Count areas, spread out, or fewest steps": ["graph"],
+          "Steps have different costs": ["path"],
+          "Only move right or down; count or optimise": ["dp2"],
+          "Trace a path without reusing cells": ["back", "trie"],
+          "Walk or rotate it in a set order": ["sim"]
+        }
+      },
+      "A linked list": ["list"],
+      "A tree": {
+        "question": "What kind of tree question?",
+        "options": {
+          "It is a binary search tree": ["bst"],
+          "Levels, depth, ancestors, or building it": ["tree"],
+          "A best path or a take-or-skip choice": ["treedp"]
+        }
+      },
+      "Links, pairs or a graph": {
+        "question": "What do you need?",
+        "options": {
+          "A valid order": ["topo"],
+          "Who belongs together": ["dsu"],
+          "The cheapest way": ["path"],
+          "What can be reached, in equal steps": ["graph"]
+        }
+      },
+      "A class with operations to support": {
+        "question": "Which operation is hard?",
+        "options": {
+          "Everything in O(1)": ["design"],
+          "Words by prefix": ["trie"],
+          "Range totals while values change": ["range"],
+          "Median or top values of a stream": ["heap"]
+        }
+      },
+      "Only a number or two": {
+        "question": "What about the number?",
+        "options": {"Cancel pairs, or treat it as a set": ["bits"], "Powers, primes or digits": ["math"], "Count all numbers up to it": ["advdp"]}
+      }
+    }
+  },
+  "limits": [
+    ["up to 10", "n!", "Try every order"],
+    ["up to 20", "2ⁿ", "Subsets, bitmask"],
+    ["up to 500", "n³", "Interval DP"],
+    ["up to 5,000", "n²", "Grid DP, all pairs"],
+    ["up to 100,000", "n log n", "Sort, heap, binary search"],
+    ["up to 1,000,000", "n", "Map, pointers, window"],
+    ["about a billion", "log n", "Binary search, math"]
+  ],
+  "mistakes": [
+    {
+      "language": "js",
+      "rules": ["`sort()` without a comparator sorts as text.", "`shift()` can be slow in a loop.", "`fill([])` repeats the same inner array."]
+    },
+    {
+      "language": "cpp",
+      "rules": [
+        "`int` overflows near 2.1 billion. Use `long long`.",
+        "`size() - 1` on an empty vector is huge.",
+        "Pass vectors with `&` to avoid copies."
+      ]
+    },
+    {
+      "language": "py",
+      "rules": ["`[[0] * n] * m` repeats the same row.", "Recursion stops near 1,000 calls.", "`list.pop(0)` is slow. Use `deque`."]
+    }
+  ],
+  "templates": [
+    "two-pointers-on-sorted-data",
+    "sliding-window-longest-valid",
+    "sliding-window-shortest-valid",
+    "binary-search",
+    "monotonic-stack",
+    "heap",
+    "bfs-by-level",
+    "union-find-class",
+    "dijkstra",
+    "backtracking",
+    "dp-top-down",
+    "knapsack",
+    "segment-tree",
+    "build-a-heap-from-scratch",
+    "build-a-search-tree-from-scratch",
+    "build-a-linked-list-from-scratch",
+    "build-a-graph-and-walk-it",
+    "raw-input"
+  ]
+}

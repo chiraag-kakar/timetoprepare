@@ -1,0 +1,20 @@
+{
+  "function": "getSum",
+  "params": ["a", "b"],
+  "types": ["int", "int"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "function getSum(a, b) {\n  \n}", "py": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int getSum(int a, int b) {\n        \n    }\n};"},
+  "tests": [
+    [[1, 2], 3],
+    [[-2, 3], 1],
+    [[-5, -7], -12],
+    [[-550, -719], -1269],
+    [[-968, 721], -247],
+    [[-496, 632], 136],
+    [[-110, 978], 868],
+    [[380, 815], 1195],
+    [[-670, 435], -235],
+    [[-135, -481], -616]
+  ]
+}

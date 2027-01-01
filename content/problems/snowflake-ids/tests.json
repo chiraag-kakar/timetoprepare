@@ -1,0 +1,12 @@
+{
+  "function": "SnowflakeIds",
+  "mode": "class",
+  "examples": 3,
+  "starter": {"js": "class SnowflakeIds {\n  constructor(machine) {\n    \n  }\n\n  next(now) {\n    \n  }\n}", "py": "class SnowflakeIds:\n    def __init__(self, machine: int):\n        pass\n\n    def next(self, now: int) -> int:\n        pass", "cpp": "class SnowflakeIds {\npublic:\n    SnowflakeIds(int machine) {\n        \n    }\n    long long next(long long now) {\n        \n    }\n};"},
+  "large": {"size": 50000, "pythonSize": 6629, "input": "calls(\"SnowflakeIds\",[1],array(n,i=>[\"next\",[1+(i>>5)]]))"},
+  "tests": [
+    [[["SnowflakeIds", "next", "next", "next"], [[0], [1], [1], [2]]], [null, 64, 65, 128]],
+    [[["SnowflakeIds", "next", "next", "next"], [[5], [10], [9], [11]]], [null, 660, 661, 724]],
+    [[["SnowflakeIds", "next", "next", "next", "next", "next", "next", "next", "next"], [[3], [1700000000000], [1700000000000], [1700000000000], [1700000000000], [1700000000000], [1700000000001], [1700000000000], [1700000000005]]], [null, 108800000000012, 108800000000013, 108800000000014, 108800000000015, 108800000000076, 108800000000077, 108800000000078, 108800000000332]]
+  ]
+}

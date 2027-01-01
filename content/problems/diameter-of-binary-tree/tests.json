@@ -1,0 +1,21 @@
+{
+  "function": "diameterOfBinaryTree",
+  "params": ["root"],
+  "types": ["TreeNode*"],
+  "returns": "int",
+  "examples": 3,
+  "starter": {"js": "// TreeNode has: val, left, right\nfunction diameterOfBinaryTree(root) {\n  \n}", "py": "# TreeNode has: val, left, right\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        pass", "cpp": "// TreeNode has: val, left, right\nclass Solution {\npublic:\n    int diameterOfBinaryTree(TreeNode* root) {\n        \n    }\n};"},
+  "large": {"size": 18, "pythonSize": 7369, "shownSize": 265145, "input": "[((d,k)=>[1,...array(d,i=>[1+i%9,null]).flat(),...array(2**k-2,i=>1+i%9)])(3000,n)]", "pythonInput": "[array(n,i=>i%100)]"},
+  "tests": [
+    [[[1, 2, 3, 4, 5]], 3],
+    [[[1, 2]], 1],
+    [[[1]], 0],
+    [[[-4]], 0],
+    [[[-3, null, -1]], 1],
+    [[[1, -4, null, null, 9, null, 8]], 3],
+    [[[-9, 9, -7, null, null, -5, null, null, -6, null, 3]], 5],
+    [[[-1, -1, 7, 4, 2, null, null, null, null, 7, -3, null, 7]], 5],
+    [[[-1, -4, -1, 0, 3, null, -8, 8, null, -3, null, 5, -2, null, null, null, null, null, null, null, -7]], 7],
+    [[[7, -8, 9, null, null, -4, 9, null, null, -6, -9, 8, 6, -5, -2, 4, 5, -2, 4, 9, null, -7, -2, 8, null, -9, -8, null, null, 7, null, 4, 3, 6, null, -2, -2, 1, 6, 2, null, 1, -7, null, null, null, -7, null, -7, null, null, null, null, null, -8, -3, null, null, null, -2, null, null, null, null, null, -1, null, null, null, null, null, null, null, -8, 5]], 13]
+  ]
+}

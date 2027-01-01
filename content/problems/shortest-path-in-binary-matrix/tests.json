@@ -1,0 +1,21 @@
+{
+  "function": "shortestPathBinaryMatrix",
+  "params": ["grid"],
+  "types": ["vector<vector<int>>"],
+  "returns": "int",
+  "examples": 2,
+  "starter": {"js": "function shortestPathBinaryMatrix(grid) {\n  \n}", "py": "class Solution:\n    def shortestPathBinaryMatrix(self, grid: List[List[int]]) -> int:\n        pass", "cpp": "class Solution {\npublic:\n    int shortestPathBinaryMatrix(vector<vector<int>>& grid) {\n        \n    }\n};"},
+  "large": {"size": 132, "pythonSize": 132, "input": "[array(n,i=>array(n,j=>i%2==0||j==(i%4==1?n-1:0)?0:1))]", "randomInput": "[array(40,i=>array(40,j=>i+j==0||i+j==78?0:+(random(5)==0)))]"},
+  "tests": [
+    [[[[0, 1], [1, 0]]], 2],
+    [[[[0, 0, 0], [1, 1, 0], [1, 1, 0]]], 4],
+    [[[[1, 0, 0], [1, 1, 0], [1, 1, 0]]], -1],
+    [[[[0]]], 1],
+    [[[[1]]], -1],
+    [[[[0, 0], [0, 1]]], -1],
+    [[[[0, 0, 0], [0, 1, 0], [0, 0, 0]]], 4],
+    [[[[0, 1, 1], [1, 1, 1], [1, 1, 0]]], -1],
+    [[[[0, 1, 0, 0], [0, 1, 0, 1], [0, 1, 0, 0], [1, 0, 1, 0]]], 6],
+    [[[[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 1, 0, 1, 0], [0, 0, 1, 1, 0], [1, 1, 1, 1, 0]]], 11]
+  ]
+}

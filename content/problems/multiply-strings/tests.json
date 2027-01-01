@@ -1,0 +1,20 @@
+{
+  "function": "multiply",
+  "params": ["num1", "num2"],
+  "types": ["string", "string"],
+  "returns": "string",
+  "examples": 2,
+  "starter": {"js": "function multiply(num1, num2) {\n  \n}", "py": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        pass", "cpp": "class Solution {\npublic:\n    string multiply(string num1, string num2) {\n        \n    }\n};"},
+  "large": {"size": 1500, "pythonSize": 300, "input": "[text(n,i=>1+i%9),text(n,i=>1+i%8)]"},
+  "tests": [
+    [["2", "3"], "6"],
+    [["123", "456"], "56088"],
+    [["0", "52"], "0"],
+    [["99", "99"], "9801"],
+    [["123456789", "987654321"], "121932631112635269"],
+    [["5460194625", "97582993790"], "532822138183566378750"],
+    [["27192484830", "45631759"], "1240840914373715970"],
+    [["243768812101", "42387314"], "10332705181932086714"],
+    [["110738479", "3077696297"], "340819406753712263"]
+  ]
+}

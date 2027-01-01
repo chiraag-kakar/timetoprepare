@@ -1,0 +1,14 @@
+{
+  "function": "memoize",
+  "params": ["fn"],
+  "examples": 2,
+  "starter": {"js": "function memoize(fn) {\n  \n}", "py": "", "cpp": ""},
+  "script": {"js": "const self_=globalThis;let now=0,Q=[],nid=0;self_.setTimeout=(f,ms=0,...a)=>{Q.push({t:now+Math.max(0,+ms||0),i:++nid,f:()=>f(...a)});return nid};self_.clearTimeout=i=>{Q=Q.filter(x=>x.i!==i)};self_.setInterval=(f,ms,...a)=>{const i=++nid,go=()=>{f(...a);Q.push({t:now+ms,i,f:go})};Q.push({t:now+ms,i,f:go});return i};self_.clearInterval=self_.clearTimeout;Date.now=()=>now;performance.now=()=>now;\nconst soon=async()=>{for(let i=0;i<30;i++)await null};const run=async to=>{await soon();for(let g=0;g<5000;g++){const x=Q.filter(x=>x.t<=to).sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(!x)break;Q=Q.filter(y=>y!==x);now=x.t;x.f();await soon()}now=to;await soon()};const at=(t,f)=>setTimeout(f,t),wait=(ms,v,bad)=>new Promise((ok,no)=>setTimeout(()=>bad?no(v):ok(v),ms));\nlet n=0;const f=memoize((a,b)=>{n++;return a+b});const r=[f(1,2),f(1,2),f(2,1),n];let m=0;const g=memoize(x=>{m++;return undefined});g(1);g(1);const p=[m];let k=0;const h=memoize(o=>{k++;return o.v});const o={v:1},q={v:1};h(o);h(o);h(q);let c=0;const t=memoize((...a)=>{c++;return a.length});return [r,p,[k],[t(),t(),t(1),t(1,1),c],(()=>{let z=0;const y=memoize(x=>{z++;return typeof x});return [y(1),y('1'),y(NaN),y(NaN),z]})()];"},
+  "tests": [
+    [[], [3, 3, 3, 2]],
+    [[], [1]],
+    [[], [2]],
+    [[], [0, 0, 1, 2, 3]],
+    [[], ["number", "string", "number", "number", 3]]
+  ]
+}
