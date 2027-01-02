@@ -1,12 +1,13 @@
 # Time to prepare
 
-A study portal for mid-level, senior and staff engineering interviews: <https://timetoprepare.netlify.app>
+A study portal for mid-level, senior and staff engineering interviews: <https://timetoprepare.github.io>
 
-It is a static site. Nothing is compiled: the browser loads the modules in `src` and the texts in `content` as they are. Netlify publishes every push to `main`, if `npm run check` finds no mistake.
+It is a static site. Nothing is compiled: the browser loads the modules in `src` and the texts in `content` as they are. GitHub Actions publishes every push to `main` on GitHub Pages, if `npm run check` finds no mistake (`.github/workflows/publish.yml`).
 
 ```
 npm start               the site at http://127.0.0.1:8123
 npm run check           the quality gate: texts, links, order, and all tests of all problems (30 seconds)
+npm run build           writes the folder dist with one file for each address, as it is published
 npm run lint            code rules
 npm run format          formatting
 npm run preload         writes the list of modules into index.html, after an import changed

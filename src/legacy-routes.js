@@ -1,6 +1,6 @@
-/** Old addresses that may still be in bookmarks. Simple moves are in netlify.toml. */
+/** Old addresses that may still be in bookmarks. GitHub Pages cannot redirect, so it happens here. */
 import { fetchJson } from './lib/fetcher.js';
-import { findProblem, catalog } from './catalog.js';
+import { catalog } from './catalog.js';
 
 const NAMES = {
   home: '/',
@@ -47,16 +47,25 @@ async function fromHash(hash) {
   return modules[name] && `/module-tests/${modules[name]}`;
 }
 
+/** Pages that were removed lead to the nearest one that remains. */
+const REMOVED = {
+  library: '/dsa',
+  cses: '/dsa',
+  similar: '/dsa',
+  leetcode: '/dsa',
+  'structures-and-algorithms': '/toolkit',
+  about: '/quality',
+  'about-library': '/quality',
+};
+
 /** A LeetCode number leads to the problem, if it is here. */
-function fromNumber(path) {
-  const number = path.match(/^\/leetcode\/(\d+)/)?.[1];
-  if (!number) return undefined;
+function fromPath(path) {
+  const [, folder, number] = path.split('/');
   const problem = catalog.problems.find(item => String(item.number) === number);
-  return problem && findProblem(problem.slug) ? problem.path : '/dsa';
+  return folder === 'leetcode' && problem ? problem.path : REMOVED[folder];
 }
 
 export async function currentAddress() {
-  const moved = location.hash ? await fromHash(location.hash.slice(1)) : fromNumber(location.pathname);
-  if (moved) history.replaceState(null, '', moved);
-  return location.pathname;
+  const moved = location.hash ? await fromHash(location.hash.slice(1)) : fromPath(location.pathname);
+  return moved ?? (location.pathname.replace(/(\.html|\/index\.html|\/)$/, '') || '/');
 }

@@ -10,11 +10,6 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function checkShell({ catalog, addresses, contentFiles }, { need }) {
   const index = read('index.html');
   need(index.includes(preloadTags()), 'index.html', 'has an old list of modules. Run: npm run preload');
-  need(
-    /from = "\/\*"\s+to = "\/index.html"\s+status = 200/.test(read('netlify.toml')),
-    'netlify.toml',
-    'does not serve the page addresses',
-  );
   for (const [, path] of index.matchAll(/(?:href|src)="(\/[^"]+\.\w+)"/g))
     need(existsSync(join(ROOT, path)), 'index.html', `uses the missing file ${path}`);
 
