@@ -1,5 +1,5 @@
 /**
- * The quality gate: `npm run check`. Netlify runs it before every release.
+ * The quality gate: `npm run check`. GitHub Actions runs it before every release.
  * It checks what can be counted. Whether a text is good still needs a person.
  */
 import { createReport } from './lib/report.mjs';

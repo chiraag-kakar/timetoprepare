@@ -1,7 +1,7 @@
 /** Everything about the site that is a choice and not logic. Page texts live in /content. */
 
 export const SITE_NAME = 'Time to prepare';
-export const REPOSITORY = 'https://github.com/chiraag-kakar/timetoprepare';
+export const REPOSITORY = 'https://github.com/timetoprepare/timetoprepare.github.io';
 
 export const LANGUAGES = {
   js: { name: 'JavaScript', short: 'JS', indent: '  ' },
